@@ -3,6 +3,11 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getFaculties } from "@/lib/queries";
+import { Alert } from "@/components/ui/alert";
+import { buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
+import { StatStrip } from "@/components/ui/stat-strip";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -25,10 +30,13 @@ export default async function AdminPage() {
 
   if (profile?.role !== "admin") {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="text-xl font-semibold">Akses admin diperlukan</h1>
-        <Link href="/" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
-          ← Beranda
+      <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
+        <h1 className="font-serif text-h1 font-semibold">Akses admin diperlukan</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Halaman ini hanya untuk admin TidarShare.
+        </p>
+        <Link href="/" className={buttonVariants({ variant: "secondary" }) + " mt-5"}>
+          Kembali ke beranda
         </Link>
       </div>
     );
@@ -62,79 +70,77 @@ export default async function AdminPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Panel admin</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Statistik global dan pengelolaan katalog.
-          </p>
-        </div>
-        <Link href="/moderasi" className="rounded-lg border bg-card px-3 py-2 text-sm font-medium hover:bg-muted">
-          Buka moderasi
-        </Link>
-      </div>
+      <PageHeader
+        title="Panel admin"
+        description="Statistik global dan pengelolaan katalog TidarShare."
+        actions={
+          <Link href="/moderasi" className={buttonVariants({ variant: "secondary" })}>
+            Buka moderasi
+          </Link>
+        }
+      />
 
-      <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Pengguna" value={String(users ?? 0)} />
-        <Stat label="Materi tayang" value={String(published ?? 0)} />
-        <Stat label="Menunggu review" value={String(pending ?? 0)} />
-        <Stat label="Laporan terbuka" value={String(reports ?? 0)} />
-      </dl>
+      <StatStrip
+        className="mt-6"
+        items={[
+          { label: "Pengguna", value: String(users ?? 0) },
+          { label: "Materi tayang", value: String(published ?? 0) },
+          { label: "Menunggu review", value: String(pending ?? 0) },
+          { label: "Laporan terbuka", value: String(reports ?? 0) },
+        ]}
+      />
 
       {Number(aging ?? 0) > 0 ? (
-        <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
-          {aging} materi menunggu lebih dari 72 jam. Tinjau antrean{" "}
-          <Link href="/moderasi" className="font-medium underline">moderasi</Link>.
-        </div>
+        <Alert variant="warning" className="mt-4">
+          <p>
+            {aging} materi menunggu lebih dari 72 jam. Tinjau antrean{" "}
+            <Link href="/moderasi" className="font-semibold underline">
+              moderasi
+            </Link>
+            .
+          </p>
+        </Alert>
       ) : null}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border bg-card p-5">
-          <h2 className="font-semibold">Struktur akademik</h2>
+        <Card className="p-5 sm:p-6">
+          <h2 className="text-h3 font-semibold">Struktur akademik</h2>
           <p className="mt-1 text-xs text-muted-foreground">
             {faculties.length} fakultas ·{" "}
             {faculties.reduce((a, f) => a + f.prodis.length, 0)} prodi
           </p>
-          <ul className="mt-3 space-y-1.5 text-sm">
+          <ul className="mt-3 divide-y text-sm">
             {faculties.map((f) => (
-              <li key={f.code} className="flex justify-between gap-2">
-                <span>{f.name}</span>
-                <span className="text-muted-foreground">{f.prodis.length} prodi</span>
+              <li key={f.code} className="flex items-center justify-between gap-2 py-2.5">
+                <span className="font-medium">{f.name}</span>
+                <span className="shrink-0 text-muted-foreground">{f.prodis.length} prodi</span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-muted-foreground">
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             CRUD fakultas/prodi/matkul dikelola lewat Supabase Table Editor pada
             Sprint 1; UI khusus menyusul.
           </p>
-        </section>
+        </Card>
 
-        <section className="rounded-xl border bg-card p-5">
-          <h2 className="font-semibold">Moderator &amp; admin</h2>
-          <ul className="mt-3 space-y-2 text-sm">
+        <Card className="p-5 sm:p-6">
+          <h2 className="text-h3 font-semibold">Moderator &amp; admin</h2>
+          <ul className="mt-3 divide-y text-sm">
             {(moderators ?? []).map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-2">
-                <span>{m.display_name}</span>
-                <span className="text-xs text-muted-foreground">
+              <li key={m.id} className="flex items-center justify-between gap-2 py-2.5">
+                <span className="font-medium">{m.display_name}</span>
+                <span className="shrink-0 text-xs text-muted-foreground">
                   {(m.prodi as unknown as { name: string } | null)?.name ?? "—"} · {m.role}
                 </span>
               </li>
             ))}
             {(moderators ?? []).length === 0 ? (
-              <li className="text-muted-foreground">Belum ada moderator.</li>
+              <li className="py-2.5 text-muted-foreground">Belum ada moderator.</li>
             ) : null}
           </ul>
-        </section>
+        </Card>
       </div>
     </div>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg border bg-card px-4 py-3">
-      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 text-xl font-semibold tabular-nums">{value}</dd>
-    </div>
-  );
-}

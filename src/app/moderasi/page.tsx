@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { MATERIAL_TYPE_LABEL, type MaterialType } from "@/lib/catalog";
 import { ModerationQueue } from "@/components/moderation/moderation-queue";
+import { PageHeader } from "@/components/ui/page-header";
+import { buttonVariants } from "@/components/ui/button";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -26,13 +28,14 @@ export default async function ModerationPage() {
 
   if (!profile || (profile.role !== "moderator" && profile.role !== "admin")) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="text-xl font-semibold">Akses terbatas</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Halaman ini hanya untuk moderator dan admin.
+      <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
+        <h1 className="font-serif text-h1 font-semibold">Akses terbatas</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Halaman ini hanya untuk moderator dan admin. Jika kamu moderator
+          prodi, masuk dengan akun yang sudah ditetapkan oleh admin.
         </p>
-        <Link href="/" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
-          ← Beranda
+        <Link href="/" className={buttonVariants({ variant: "secondary" }) + " mt-5"}>
+          Kembali ke beranda
         </Link>
       </div>
     );
@@ -71,19 +74,17 @@ export default async function ModerationPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Moderasi</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {profile.display_name} · {profile.role === "admin" ? "Admin" : "Moderator prodi"}
-          </p>
-        </div>
-        {profile.role === "admin" ? (
-          <Link href="/admin" className="rounded-lg border bg-card px-3 py-2 text-sm font-medium hover:bg-muted">
-            Panel admin
-          </Link>
-        ) : null}
-      </div>
+      <PageHeader
+        title="Moderasi"
+        description={`${profile.display_name} · ${profile.role === "admin" ? "Admin" : "Moderator prodi"}. Tinjau materi yang menunggu, tangani laporan, dan setujui usulan mata kuliah.`}
+        actions={
+          profile.role === "admin" ? (
+            <Link href="/admin" className={buttonVariants({ variant: "secondary" })}>
+              Panel admin
+            </Link>
+          ) : null
+        }
+      />
 
       <ModerationQueue
         items={(queue ?? []).map((m) => ({
