@@ -10,4 +10,13 @@ function Skeleton({ className }: { className?: string }) {
   );
 }
 
-export { Skeleton };
+/** Pengumuman ramah pembaca layar bahwa halaman sedang dimuat. */
+function LoadingLabel() {
+  return (
+    <span role="status" className="sr-only">
+      Memuat halaman…
+    </span>
+  );
+}
+
+export { Skeleton, LoadingLabel };
