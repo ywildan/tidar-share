@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function DaftarPage() {
   return (
     <div className="mx-auto w-full max-w-md px-4 py-14 sm:px-6">
-      <h1 className="font-serif text-h1 font-semibold">Gabung TidarShare</h1>
+      <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Gabung TidarShare</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
         Gratis, hanya untuk mahasiswa aktif Universitas Tidar.
       </p>

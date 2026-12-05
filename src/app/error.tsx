@@ -18,7 +18,7 @@ export default function ErrorPage({
 
   return (
     <div className="mx-auto w-full max-w-xl px-4 py-20 sm:px-6">
-      <h1 className="font-serif text-h1 font-semibold">Halaman gagal dimuat</h1>
+      <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Halaman gagal dimuat</h1>
       <Alert variant="danger" className="mt-4" title="Terjadi kesalahan">
         <p>
           Halaman tidak dapat dimuat saat ini. Coba muat ulang; bila masih

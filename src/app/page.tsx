@@ -29,15 +29,15 @@ export default async function HomePage() {
   return (
     <>
       {/* Pencarian adalah jalur utama: pengguna datang untuk mencari berkas. */}
-      <section className="border-b">
+      <section className="bg-navy-800 text-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-          <p className="text-caption font-semibold uppercase tracking-wider text-primary-strong">
+          <p className="text-caption font-bold uppercase tracking-widest text-gold-200">
             Pustaka materi mahasiswa · inisiatif komunitas
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-h1 font-semibold sm:text-display">
+          <h1 className="mt-3 max-w-3xl font-sans text-h1 font-extrabold tracking-tight text-white sm:text-display">
             Semua materi kuliah UnTidar, terstruktur per mata kuliah.
           </h1>
-          <p className="mt-3 max-w-2xl text-lead leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-lead leading-relaxed text-navy-100">
             Slide, rangkuman, soal ujian, dan laporan praktikum dari mahasiswa.
             Ketik judul, nama mata kuliah, atau dosen — tidak perlu menggali
             grup chat angkatan yang sudah lama.
@@ -57,19 +57,19 @@ export default async function HomePage() {
                 className="h-12 text-base sm:text-base"
               />
             </div>
-            <Button type="submit" size="lg" className="shrink-0">
+            <Button type="submit" size="lg" className="shrink-0 bg-gold-500 font-bold text-navy-950 hover:bg-gold-400">
               <Search aria-hidden />
               Cari materi
             </Button>
           </form>
 
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-navy-200">
             <span>Populer:</span>
             {QUICK_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-11 items-center rounded-md border border-border-strong bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted sm:min-h-8"
+                className="inline-flex min-h-11 items-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1 text-xs font-medium text-white hover:bg-white/20 sm:min-h-8"
               >
                 {link.label}
               </Link>
@@ -93,7 +93,7 @@ export default async function HomePage() {
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <div className="flex items-end justify-between gap-3">
-              <h2 className="font-serif text-h2 font-semibold">Baru diunggah</h2>
+              <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Baru diunggah</h2>
               <Link
                 href="/materi"
                 className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md text-sm font-semibold text-primary-strong hover:underline sm:min-h-9"
@@ -119,7 +119,7 @@ export default async function HomePage() {
 
           <div>
             <div className="flex items-end justify-between gap-3">
-              <h2 className="font-serif text-h2 font-semibold">Paling diunduh</h2>
+              <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Paling diunduh</h2>
               <Link
                 href="/materi?sort=downloads"
                 className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md text-sm font-semibold text-primary-strong hover:underline sm:min-h-9"
@@ -150,7 +150,7 @@ export default async function HomePage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="font-serif text-h2 font-semibold">
+              <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">
                 Jelajahi berdasarkan fakultas
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -173,7 +173,7 @@ export default async function HomePage() {
                   href={`/fakultas/${faculty.code.toLowerCase()}`}
                   className="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-muted/60 sm:px-5"
                 >
-                  <span className="w-16 shrink-0 font-serif text-h3 font-semibold text-primary-strong sm:w-20">
+                  <span className="w-16 shrink-0 font-sans text-h3 font-semibold text-primary-strong sm:w-20">
                     {faculty.shortName}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -201,7 +201,7 @@ export default async function HomePage() {
       <section className="border-t">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2">
           <div>
-            <h2 className="font-serif text-h2 font-semibold">Cara kerjanya</h2>
+            <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Cara kerjanya</h2>
             <ol className="mt-2 divide-y">
               {[
                 {
@@ -220,7 +220,7 @@ export default async function HomePage() {
                 <li key={step.title} className="flex gap-4 py-4">
                   <span
                     aria-hidden
-                    className="w-8 shrink-0 font-serif text-h2 font-semibold text-primary-strong"
+                    className="w-8 shrink-0 font-sans text-h2 font-extrabold tracking-tight text-primary-strong"
                   >
                     {i + 1}
                   </span>

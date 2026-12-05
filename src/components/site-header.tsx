@@ -41,7 +41,7 @@ async function getSession(): Promise<Session> {
 }
 
 const navLinkClass =
-  "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
+  "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-navy-100 transition-colors hover:bg-white/10 hover:text-white";
 
 export async function SiteHeader() {
   const session = await getSession();
@@ -53,16 +53,16 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className="sticky top-0 z-40 border-b-[3px] border-gold-500 bg-primary text-white">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
         <Link
           href="/"
           className="flex min-h-11 items-center gap-2 rounded-md py-2 font-semibold tracking-tight"
         >
-          <span className="grid size-9 place-items-center rounded-md bg-primary text-primary-foreground">
+          <span className="grid size-9 place-items-center rounded-md bg-gold-500 text-navy-950">
             <BookOpen className="size-5" aria-hidden />
           </span>
-          <span className="font-serif text-lg">TidarShare</span>
+          <span className="text-lg font-extrabold tracking-tight text-white">TidarShare</span>
         </Link>
 
         <nav aria-label="Navigasi utama" className="ml-2 hidden items-center gap-1 md:flex">
@@ -105,11 +105,11 @@ export async function SiteHeader() {
                     ? `Akun ${session.displayName}, terverifikasi. Buka dashboard`
                     : `Akun ${session.displayName}, belum terverifikasi. Buka dashboard`
                 }
-                className="inline-flex min-h-11 max-w-[11rem] items-center gap-1.5 rounded-md border border-border-strong bg-card px-3 text-sm font-medium transition-colors hover:bg-muted"
+                className="inline-flex min-h-11 max-w-[11rem] items-center gap-1.5 rounded-md border border-white/40 bg-white/10 px-3 text-sm font-medium text-white transition-colors hover:bg-white/20"
               >
                 <span className="truncate">{session.displayName}</span>
                 {!session.isVerified ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-warning">
+                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-gold-300">
                     <TriangleAlert className="size-3.5" aria-hidden />
                     <span className="hidden xl:inline">Belum terverifikasi</span>
                   </span>
@@ -118,7 +118,7 @@ export async function SiteHeader() {
               <form action={signOut}>
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-navy-100 transition-colors hover:bg-white/10 hover:text-white"
                 >
                   Keluar
                 </button>
@@ -131,7 +131,7 @@ export async function SiteHeader() {
               </Link>
               <Link
                 href="/daftar"
-                className={cn(buttonVariants({ variant: "primary" }), "min-h-11 px-4")}
+                className={cn(buttonVariants({ variant: "primary" }), "min-h-11 bg-gold-500 px-4 font-bold text-navy-950 hover:bg-gold-400")}
               >
                 Gabung
               </Link>
@@ -143,32 +143,32 @@ export async function SiteHeader() {
       {/* Baris navigasi kedua di layar kecil — menu utama tetap terjangkau. */}
       <nav
         aria-label="Navigasi utama (layar kecil)"
-        className="border-t md:hidden"
+        className="border-t border-white/15 bg-navy-800 md:hidden"
       >
         <div className="mx-auto flex w-full max-w-6xl items-center gap-1 overflow-x-auto px-4 sm:px-6">
           {primaryNav.map((item) => (
-            <Link key={item.href} href={item.href} className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+            <Link key={item.href} href={item.href} className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-navy-100 hover:bg-white/10 hover:text-white">
               {item.label}
             </Link>
           ))}
           {session ? (
             <>
-              <Link href="/unggah" className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground sm:hidden">
+              <Link href="/unggah" className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-navy-100 hover:bg-white/10 hover:text-white sm:hidden">
                 Unggah
               </Link>
               {session.isModerator ? (
-                <Link href="/moderasi" className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden">
+                <Link href="/moderasi" className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-navy-100 hover:bg-white/10 hover:text-white lg:hidden">
                   Moderasi
                 </Link>
               ) : null}
               {session.isAdmin ? (
-                <Link href="/admin" className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden">
+                <Link href="/admin" className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-navy-100 hover:bg-white/10 hover:text-white lg:hidden">
                   Admin
                 </Link>
               ) : null}
             </>
           ) : (
-            <Link href="/masuk" className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground sm:hidden">
+            <Link href="/masuk" className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-sm font-medium text-navy-100 hover:bg-white/10 hover:text-white sm:hidden">
               Masuk
             </Link>
           )}

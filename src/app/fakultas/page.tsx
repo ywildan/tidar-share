@@ -36,7 +36,7 @@ export default async function FacultiesPage() {
               <div className="min-w-0">
                 <h2
                   id={`fakultas-${faculty.code}`}
-                  className="font-serif text-h2 font-semibold"
+                  className="font-sans text-h2 font-extrabold tracking-tight text-primary"
                 >
                   {faculty.name}
                 </h2>

@@ -41,7 +41,7 @@ export default async function FacultyPage({ params }: Props) {
         description={faculty.description}
       />
 
-      <h2 className="mt-10 font-serif text-h2 font-semibold">Program studi</h2>
+      <h2 className="mt-10 font-sans text-h2 font-extrabold tracking-tight text-primary">Program studi</h2>
       <ul className="mt-4 divide-y rounded-lg border bg-card">
         {faculty.prodis.map((prodi) => (
           <li key={prodi.code}>

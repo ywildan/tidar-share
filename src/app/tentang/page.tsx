@@ -31,7 +31,7 @@ export default function AboutPage() {
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-muted-foreground">
         <section>
-          <h2 className="font-serif text-h2 font-semibold text-foreground">
+          <h2 className="font-sans text-h2 font-extrabold tracking-tight text-foreground">
             Masalah yang kami lihat
           </h2>
           <p className="mt-2">
@@ -43,7 +43,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-h2 font-semibold text-foreground">
+          <h2 className="font-sans text-h2 font-extrabold tracking-tight text-foreground">
             Yang kami bangun
           </h2>
           <p className="mt-2">
@@ -54,7 +54,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-h2 font-semibold text-foreground">
+          <h2 className="font-sans text-h2 font-extrabold tracking-tight text-foreground">
             Prinsip kami
           </h2>
           <ul className="mt-2 list-disc space-y-1.5 pl-5">
@@ -67,7 +67,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-h2 font-semibold text-foreground">Kontak</h2>
+          <h2 className="font-sans text-h2 font-extrabold tracking-tight text-foreground">Kontak</h2>
           <p className="mt-2">
             Kanal kontak resmi (email/Instagram) akan dicantumkan di sini sebelum
             peluncuran. Sementara itu, gunakan halaman{" "}

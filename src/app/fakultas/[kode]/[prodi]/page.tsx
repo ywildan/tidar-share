@@ -62,7 +62,7 @@ export default async function ProdiPage({ params }: Props) {
 
       {general.length > 0 && (
         <section className="mt-10">
-          <h2 className="font-serif text-h2 font-semibold">Mata kuliah umum</h2>
+          <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Mata kuliah umum</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Berlaku lintas program studi.
           </p>
@@ -77,7 +77,7 @@ export default async function ProdiPage({ params }: Props) {
       )}
 
       <section className="mt-10">
-        <h2 className="font-serif text-h2 font-semibold">Mata kuliah per semester</h2>
+        <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Mata kuliah per semester</h2>
 
         {!hasAnyCourse ? (
           <EmptyState

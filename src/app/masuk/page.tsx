@@ -19,7 +19,7 @@ export default async function MasukPage({ searchParams }: Props) {
 function renderPage(mode: "tautan" | "sandi") {
   return (
     <div className="mx-auto w-full max-w-md px-4 py-14 sm:px-6">
-      <h1 className="font-serif text-h1 font-semibold">Masuk</h1>
+      <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Masuk</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
         Masuk dengan tautan sekali pakai ke email kampus, atau dengan kata sandi.
       </p>

@@ -7,7 +7,7 @@ export default function GlobalError() {
     <html lang="id">
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
         <main className="mx-auto w-full max-w-xl flex-1 px-4 py-20 sm:px-6">
-          <h1 className="font-serif text-h1 font-semibold">
+          <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">
             Terjadi kesalahan fatal
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

@@ -34,7 +34,7 @@ export default async function UploadPage() {
   if (!profile.is_verified || profile.status !== "active") {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
-        <h1 className="font-serif text-h1 font-semibold">Akun belum aktif</h1>
+        <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Akun belum aktif</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Verifikasi email kampus (@students.untidar.ac.id) diperlukan sebelum
           mengunggah materi. Akun yang ditangguhkan juga tidak dapat mengunggah

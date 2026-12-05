@@ -6,7 +6,7 @@ type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
 };
 
 const inputClass =
-  "h-11 w-full rounded-md border border-border-strong bg-card px-3 text-base text-foreground placeholder:text-stone-500 transition-colors hover:border-stone-400 focus:border-primary disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger aria-invalid:hover:border-danger sm:text-sm";
+  "h-11 w-full rounded-md border border-border-strong bg-card px-3 text-base text-foreground placeholder:text-slate-500 transition-colors hover:border-slate-400 focus:border-primary disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger aria-invalid:hover:border-danger sm:text-sm";
 
 function Input({ className, icon, ...props }: InputProps) {
   if (!icon) {

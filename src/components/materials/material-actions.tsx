@@ -43,7 +43,7 @@ export function MaterialActions({
 
   const toggleClass = (active: boolean) =>
     active
-      ? "border-primary bg-accent text-accent-foreground hover:bg-teal-100"
+      ? "border-primary bg-accent text-accent-foreground hover:bg-navy-100"
       : undefined;
 
   return (

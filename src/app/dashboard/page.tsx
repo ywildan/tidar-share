@@ -105,7 +105,7 @@ export default async function DashboardPage() {
         ]}
       />
 
-      <h2 className="mt-10 font-serif text-h2 font-semibold">Materi saya</h2>
+      <h2 className="mt-10 font-sans text-h2 font-extrabold tracking-tight text-primary">Materi saya</h2>
 
       {rows.length === 0 ? (
         <EmptyState
@@ -166,7 +166,7 @@ export default async function DashboardPage() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
         <section>
-          <h2 className="font-serif text-h2 font-semibold">Disimpan</h2>
+          <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Disimpan</h2>
           {(saved ?? []).length === 0 ? (
             <div className="mt-3 rounded-lg border border-dashed bg-card p-6 text-sm leading-relaxed text-muted-foreground">
               Belum ada materi tersimpan. Tekan tombol{" "}
@@ -207,7 +207,7 @@ export default async function DashboardPage() {
 
         <section>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-serif text-h2 font-semibold">Notifikasi</h2>
+            <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Notifikasi</h2>
             {(notifs ?? []).some((n) => !n.is_read) ? (
               <form action={markNotificationsRead}>
                 <button

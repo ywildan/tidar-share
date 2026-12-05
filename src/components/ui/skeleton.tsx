@@ -5,7 +5,7 @@ function Skeleton({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={cn("animate-pulse rounded-md bg-stone-200/80", className)}
+      className={cn("animate-pulse rounded-md bg-slate-200/80", className)}
     />
   );
 }

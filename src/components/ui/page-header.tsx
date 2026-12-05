@@ -13,7 +13,7 @@ function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string 
           return (
             <li key={`${item.label}-${i}`} className="flex items-center">
               {i > 0 ? (
-                <span aria-hidden className="mx-2 text-stone-400">
+                <span aria-hidden className="mx-2 text-slate-400">
                   /
                 </span>
               ) : null}
@@ -62,13 +62,14 @@ function PageHeader({
       <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0 max-w-2xl">
           {eyebrow ? (
-            <p className="text-caption font-semibold uppercase tracking-wider text-primary-strong">
+            <p className="text-caption font-bold uppercase tracking-widest text-gold-700">
               {eyebrow}
             </p>
           ) : null}
-          <h1 className="font-serif text-h1 font-semibold">{title}</h1>
+          <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">{title}</h1>
+          <span aria-hidden className="mt-3 block h-1 w-14 bg-gold-500" />
           {description ? (
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
           ) : null}

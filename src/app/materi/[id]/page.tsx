@@ -168,7 +168,7 @@ export default async function MaterialDetailPage({ params }: Props) {
       <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_320px]">
         <article className="min-w-0">
           <Badge variant="primary">{typeLabel}</Badge>
-          <h1 className="mt-3 font-serif text-h1 font-semibold sm:text-display">
+          <h1 className="mt-3 font-sans text-h1 font-extrabold tracking-tight text-primary sm:text-display">
             {material.title}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

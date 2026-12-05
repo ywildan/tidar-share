@@ -50,7 +50,7 @@ export default async function LengkapiProfilPage() {
 
   return (
     <div className="mx-auto w-full max-w-lg px-4 py-12 sm:px-6">
-      <h1 className="font-serif text-h1 font-semibold">Lengkapi profil</h1>
+      <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Lengkapi profil</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
         Email terverifikasi: <strong className="text-foreground">{user.email}</strong>
       </p>

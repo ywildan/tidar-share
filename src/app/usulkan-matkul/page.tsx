@@ -41,7 +41,7 @@ export default async function ProposeCoursePage() {
         <span className="text-foreground">Usulkan mata kuliah</span>
       </nav>
 
-      <h1 className="mt-4 font-serif text-h1 font-semibold">Usulkan mata kuliah</h1>
+      <h1 className="mt-4 font-sans text-h1 font-extrabold tracking-tight text-primary">Usulkan mata kuliah</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
         Gunakan bila matkul yang ingin kamu unggahi belum terdaftar. Moderator
         prodi meninjau usulan sebelum materi bisa menempel.

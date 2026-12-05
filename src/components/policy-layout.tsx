@@ -23,7 +23,7 @@ export function PolicyLayout({
       />
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">{intro}</p>
 
-      <div className="mt-6 border-t pt-6 text-sm leading-relaxed [&_a]:font-medium [&_a]:text-primary-strong [&_a]:underline [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-h2 [&_h2]:font-semibold [&_h2]:text-foreground [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_p]:text-muted-foreground [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
+      <div className="mt-6 border-t pt-6 text-sm leading-relaxed [&_a]:font-medium [&_a]:text-primary-strong [&_a]:underline [&_h2]:mt-8 [&_h2]:font-sans [&_h2]:text-h2 [&_h2]:font-extrabold [&_h2]:text-foreground [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_p]:text-muted-foreground [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
         {children}
       </div>
 
