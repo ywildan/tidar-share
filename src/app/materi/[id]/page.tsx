@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Download, Eye, FileText, Heart, ShieldAlert } from "lucide-react";
+import { Download, Eye, FileText, Heart } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { MATERIAL_TYPE_LABEL, type MaterialType } from "@/lib/catalog";
 import { formatCount } from "@/lib/utils";
 import { MaterialActions } from "@/components/materials/material-actions";
 import { ViewPing } from "@/components/materials/view-ping";
+import { Alert } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Breadcrumbs } from "@/components/ui/page-header";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -89,15 +93,19 @@ export default async function MaterialDetailPage({ params }: Props) {
 
   if (!isSupabaseConfigured()) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-16 text-center sm:px-6">
-        <h1 className="text-xl font-semibold">Backend belum terhubung</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Halaman detail materi memerlukan Supabase. Lihat README untuk langkah
-          penyiapan.
-        </p>
-        <Link href="/materi" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
-          ← Kembali ke pencarian
-        </Link>
+      <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
+        <Alert variant="warning" title="Backend belum terhubung">
+          <p>
+            Halaman detail materi memerlukan Supabase. Lihat README untuk
+            langkah penyiapan.
+          </p>
+          <Link
+            href="/materi"
+            className="mt-2 inline-flex min-h-11 items-center font-semibold underline sm:min-h-0"
+          >
+            Kembali ke pencarian materi
+          </Link>
+        </Alert>
       </div>
     );
   }
@@ -135,71 +143,62 @@ export default async function MaterialDetailPage({ params }: Props) {
   const typeLabel = MATERIAL_TYPE_LABEL[material.type as MaterialType] ?? material.type;
   const sizeMb = (Number(material.file_size_bytes) / 1024 / 1024).toFixed(2);
 
+  const crumbs = [
+    { label: "Beranda", href: "/" },
+    ...(course?.prodi?.faculty
+      ? [
+          {
+            label: course.prodi.faculty.code,
+            href: `/fakultas/${course.prodi.faculty.code.toLowerCase()}`,
+          },
+          {
+            label: course.prodi.name,
+            href: `/fakultas/${course.prodi.faculty.code.toLowerCase()}/${course.prodi.code.toLowerCase()}`,
+          },
+        ]
+      : []),
+    { label: typeLabel },
+  ];
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <ViewPing materialId={material.id} />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        {course?.prodi?.faculty ? (
-          <>
-            <span className="mx-2">/</span>
-            <Link
-              href={`/fakultas/${course.prodi.faculty.code.toLowerCase()}`}
-              className="hover:text-foreground hover:underline"
-            >
-              {course.prodi.faculty.code}
-            </Link>
-            <span className="mx-2">/</span>
-            <Link
-              href={`/fakultas/${course.prodi.faculty.code.toLowerCase()}/${course.prodi.code.toLowerCase()}`}
-              className="hover:text-foreground hover:underline"
-            >
-              {course.prodi.name}
-            </Link>
-          </>
-        ) : null}
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{typeLabel}</span>
-      </nav>
+      <Breadcrumbs items={crumbs} />
 
-      <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_320px]">
-        <article>
-          <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
-            {typeLabel}
-          </span>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+      <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_320px]">
+        <article className="min-w-0">
+          <Badge variant="primary">{typeLabel}</Badge>
+          <h1 className="mt-3 font-serif text-h1 font-semibold sm:text-display">
             {material.title}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {course?.name} · Semester {material.semester} · TA{" "}
             {material.academic_year}
             {material.lecturer_name ? ` · ${material.lecturer_name}` : ""}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
-              <Download className="size-3.5" aria-hidden />
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
+              <Download className="size-4" aria-hidden />
               {formatCount(material.download_count)} unduhan
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Eye className="size-3.5" aria-hidden />
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
+              <Eye className="size-4" aria-hidden />
               {formatCount(material.view_count)} dilihat
             </span>
-            <span className="inline-flex items-center gap-1">
-              <Heart className="size-3.5" aria-hidden />
+            <span className="inline-flex items-center gap-1.5 tabular-nums">
+              <Heart className="size-4" aria-hidden />
               {formatCount(material.like_count)} suka
             </span>
-          </div>
+          </p>
 
           {material.description ? (
-            <div className="mt-6">
-              <h2 className="text-sm font-semibold">Deskripsi</h2>
-              <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+            <section className="mt-8">
+              <h2 className="text-h3 font-semibold">Deskripsi</h2>
+              <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-muted-foreground">
                 {material.description}
               </p>
-            </div>
+            </section>
           ) : null}
 
           <MaterialActions
@@ -210,70 +209,68 @@ export default async function MaterialDetailPage({ params }: Props) {
             signedIn={Boolean(user)}
           />
 
-          <div className="mt-8 rounded-xl border bg-card p-5">
-            <h2 className="text-sm font-semibold">Berkas</h2>
+          <Card className="mt-8 p-5">
+            <h2 className="text-h3 font-semibold">Berkas</h2>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-lg bg-muted text-muted-foreground">
-                <FileText className="size-5" aria-hidden />
-              </span>
+              <FileText
+                className="size-6 shrink-0 text-muted-foreground"
+                aria-hidden
+              />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">
+                <p className="break-all text-sm font-medium">
                   {material.file_name_original}
                 </p>
                 <p className="text-xs text-muted-foreground">{sizeMb} MB</p>
               </div>
               <a
                 href={`/api/materials/${material.id}/download`}
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
               >
                 <Download className="size-4" aria-hidden />
-                Unduh
+                Unduh berkas
               </a>
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               Unduhan memerlukan akun terverifikasi. Tautan unduhan bertanda
               tangan dan kedaluwarsa dalam 5 menit.
             </p>
-          </div>
+          </Card>
 
-          <div className="mt-6 rounded-lg border bg-accent/40 p-4 text-xs leading-relaxed text-muted-foreground">
-            <p className="flex items-start gap-2">
-              <ShieldAlert className="mt-0.5 size-4 shrink-0 text-accent-foreground" aria-hidden />
-              <span>
-                Materi diunggah oleh mahasiswa dan bukan materi resmi universitas.
-                Lisensi: <strong className="text-foreground">{material.license}</strong>.
-                Jika kamu pemilik hak cipta dan merasa dirugikan, gunakan tombol
-                lapor atau halaman{" "}
-                <Link href="/kebijakan/pelaporan" className="underline hover:text-foreground">
-                  pelaporan
-                </Link>
-                .
-              </span>
+          <Alert variant="warning" className="mt-6">
+            <p>
+              Materi diunggah oleh mahasiswa dan bukan materi resmi universitas.
+              Lisensi: <strong className="font-semibold">{material.license}</strong>.
+              Jika kamu pemilik hak cipta dan merasa dirugikan, gunakan tombol
+              lapor atau halaman{" "}
+              <Link href="/kebijakan/pelaporan" className="font-semibold underline">
+                pelaporan
+              </Link>
+              .
             </p>
-          </div>
+          </Alert>
         </article>
 
         <aside className="space-y-4">
-          <div className="rounded-xl border bg-card p-5">
+          <Card className="p-5">
             <h2 className="text-sm font-semibold">Kontributor</h2>
             <p className="mt-2 font-medium">{uploader?.display_name ?? "Anonim"}</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="mt-0.5 text-sm text-muted-foreground">
               {uploader?.prodi_name ?? "—"} · Angkatan {uploader?.angkatan ?? "—"}
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               {uploader?.published_count ?? 0} materi tayang
             </p>
-          </div>
+          </Card>
 
-          <div className="rounded-xl border bg-card p-5">
+          <Card className="p-5">
             <h2 className="text-sm font-semibold">Detail</h2>
-            <dl className="mt-3 space-y-2 text-sm">
+            <dl className="mt-2 text-sm">
               <Row label="Jenis" value={typeLabel} />
               <Row label="Semester" value={String(material.semester)} />
               <Row label="Tahun akademik" value={material.academic_year} />
               <Row label="Lisensi" value={material.license} />
             </dl>
-          </div>
+          </Card>
         </aside>
       </div>
     </div>
@@ -282,7 +279,7 @@ export default async function MaterialDetailPage({ params }: Props) {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-3">
+    <div className="flex items-start justify-between gap-3 border-b py-2.5 last:border-b-0 last:pb-0">
       <dt className="text-muted-foreground">{label}</dt>
       <dd className="text-right font-medium">{value}</dd>
     </div>
