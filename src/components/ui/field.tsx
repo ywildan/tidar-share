@@ -19,7 +19,7 @@ function Field({
   id: string;
   label: string;
   required?: boolean;
-  hint?: string;
+  hint?: React.ReactNode;
   error?: string;
   className?: string;
   children: React.ReactNode;

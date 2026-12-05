@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { Check } from "lucide-react";
 import { MagicLinkForm } from "@/components/auth/magic-link-form";
+import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Gabung",
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
 export default function DaftarPage() {
   return (
     <div className="mx-auto w-full max-w-md px-4 py-14 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight">Gabung TidarShare</h1>
+      <h1 className="font-serif text-h1 font-semibold">Gabung TidarShare</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
         Gratis, hanya untuk mahasiswa aktif Universitas Tidar.
       </p>
 
-      <ul className="mt-5 space-y-2 rounded-xl border bg-accent/40 p-4 text-sm">
+      <ul className="mt-5 space-y-2.5 text-sm">
         {[
           "Verifikasi lewat email @students.untidar.ac.id",
           "Unduh materi setelah akun terverifikasi",
@@ -25,16 +26,16 @@ export default function DaftarPage() {
           "Data minimal: nama, NPM, email. Bisa dihapus kapan saja.",
         ].map((item) => (
           <li key={item} className="flex items-start gap-2">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            <Check className="mt-0.5 size-4 shrink-0 text-primary-strong" aria-hidden />
             <span>{item}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-6 rounded-xl border bg-card p-6 shadow-sm">
-        <p className="mb-4 text-sm font-medium">Langkah 1 — verifikasi email</p>
+      <Card className="mt-6 p-5 sm:p-6">
+        <p className="mb-4 text-sm font-semibold">Langkah 1 — verifikasi email</p>
         <MagicLinkForm />
-      </div>
+      </Card>
 
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
         Setelah mengklik tautan di email, kamu akan diminta melengkapi NPM,
@@ -43,7 +44,7 @@ export default function DaftarPage() {
           kebijakan privasi
         </Link>{" "}
         dulu bila perlu. Sudah punya akun?{" "}
-        <Link href="/masuk" className="font-medium text-primary hover:underline">
+        <Link href="/masuk" className="font-semibold text-primary-strong hover:underline">
           Masuk
         </Link>
         .

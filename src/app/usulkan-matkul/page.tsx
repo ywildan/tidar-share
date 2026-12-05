@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getFaculties } from "@/lib/queries";
 import { ProposeCourseForm } from "@/components/courses/propose-course-form";
+import { Alert } from "@/components/ui/alert";
+import { Card } from "@/components/ui/card";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -14,8 +16,10 @@ export const metadata: Metadata = { title: "Usulkan Mata Kuliah" };
 export default async function ProposeCoursePage() {
   if (!isSupabaseConfigured()) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="text-xl font-semibold">Backend belum terhubung</h1>
+      <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
+        <Alert variant="warning" title="Backend belum terhubung">
+          Lengkapi konfigurasi Supabase untuk melanjutkan.
+        </Alert>
       </div>
     );
   }
@@ -37,15 +41,15 @@ export default async function ProposeCoursePage() {
         <span className="text-foreground">Usulkan mata kuliah</span>
       </nav>
 
-      <h1 className="mt-4 text-2xl font-bold tracking-tight">Usulkan mata kuliah</h1>
+      <h1 className="mt-4 font-serif text-h1 font-semibold">Usulkan mata kuliah</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
         Gunakan bila matkul yang ingin kamu unggahi belum terdaftar. Moderator
         prodi meninjau usulan sebelum materi bisa menempel.
       </p>
 
-      <div className="mt-6 rounded-xl border bg-card p-6 shadow-sm">
+      <Card className="mt-6 p-5 sm:p-6">
         <ProposeCourseForm prodiOptions={prodiOptions} />
-      </div>
+      </Card>
     </div>
   );
 }

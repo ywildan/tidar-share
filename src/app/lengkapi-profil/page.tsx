@@ -4,6 +4,8 @@ import Link from "next/link";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getFaculties } from "@/lib/queries";
 import { ProfileForm } from "@/components/auth/profile-form";
+import { Alert } from "@/components/ui/alert";
+import { Card } from "@/components/ui/card";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -14,11 +16,10 @@ export const metadata: Metadata = { title: "Lengkapi Profil" };
 export default async function LengkapiProfilPage() {
   if (!isSupabaseConfigured()) {
     return (
-      <div className="mx-auto max-w-md px-4 py-16 text-center">
-        <h1 className="text-xl font-semibold">Backend belum terhubung</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+      <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
+        <Alert variant="warning" title="Backend belum terhubung">
           Lengkapi konfigurasi Supabase untuk melanjutkan.
-        </p>
+        </Alert>
       </div>
     );
   }
@@ -49,14 +50,14 @@ export default async function LengkapiProfilPage() {
 
   return (
     <div className="mx-auto w-full max-w-lg px-4 py-12 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight">Lengkapi profil</h1>
+      <h1 className="font-serif text-h1 font-semibold">Lengkapi profil</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
         Email terverifikasi: <strong className="text-foreground">{user.email}</strong>
       </p>
 
-      <div className="mt-6 rounded-xl border bg-card p-6 shadow-sm">
+      <Card className="mt-6 p-5 sm:p-6">
         <ProfileForm prodiOptions={prodiOptions} />
-      </div>
+      </Card>
 
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
         NPM tidak pernah ditampilkan ke publik. Dengan menyimpan, kamu menyetujui{" "}
