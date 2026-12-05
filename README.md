@@ -22,6 +22,11 @@ Sudah ada:
 - Uji RLS otomatis (negatif + jalur sah + penghitung) di `supabase/tests/`
 - Data + 9 akun demo siap pakai (`supabase/seed.sql`, lihat [DEMO.md](DEMO.md))
 
+Antarmuka memakai **app shell modern** (sidebar + pencarian global ⌘K) dengan
+sistem visual indigo/terang. Rincian perombakan ada di
+[REDESIGN-REPORT.md](REDESIGN-REPORT.md); gaya lama diarsipkan di
+[REDESIGN-REPORT-v2.md](REDESIGN-REPORT-v2.md).
+
 Belum dikerjakan (Sprint berikutnya): CRUD katalog lewat UI, halaman
 notifikasi mandiri, notifikasi email, pencarian lanjutan (filter tahun/tipe).
 

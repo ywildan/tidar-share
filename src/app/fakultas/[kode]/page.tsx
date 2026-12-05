@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { getFaculty } from "@/lib/queries";
-import { FACULTY_ACCENT, JENJANG_LABEL, catalog } from "@/lib/catalog";
+import { JENJANG_LABEL, catalog } from "@/lib/catalog";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 
 type Props = { params: Promise<{ kode: string }> };
 
@@ -26,67 +30,55 @@ export default async function FacultyPage({ params }: Props) {
   if (!faculty) notFound();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/fakultas" className="hover:text-foreground hover:underline">
-          Fakultas
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{faculty.shortName}</span>
-      </nav>
+    <PageContainer>
+      <PageHeader
+        breadcrumbs={[
+          { label: "Beranda", href: "/" },
+          { label: "Fakultas", href: "/fakultas" },
+          { label: faculty.shortName },
+        ]}
+        eyebrow={faculty.shortName}
+        title={faculty.name}
+        description={faculty.description}
+      />
 
-      <header className="mt-4 flex flex-wrap items-start gap-4">
-        <span
-          className={`rounded-lg px-3 py-1.5 text-sm font-semibold ring-1 ${
-            FACULTY_ACCENT[faculty.code] ?? "bg-muted text-foreground ring-border"
-          }`}
-        >
-          {faculty.shortName}
-        </span>
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {faculty.name}
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            {faculty.description}
-          </p>
-        </div>
-      </header>
-
-      <h2 className="mt-10 text-lg font-semibold tracking-tight">
+      <h2 className="mt-8 flex items-center gap-2 text-[15px] font-bold text-foreground">
+        <GraduationCap className="size-4 text-indigo-600" aria-hidden />
         Program studi
+        <Badge variant="secondary">{faculty.prodis.length}</Badge>
       </h2>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
         {faculty.prodis.map((prodi) => (
           <li key={prodi.code}>
             <Link
               href={`/fakultas/${faculty.code.toLowerCase()}/${prodi.code.toLowerCase()}`}
-              className="group flex h-full flex-col rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
+              className="group flex min-h-[68px] items-center gap-3 rounded-xl border bg-card px-4 py-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
             >
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-semibold leading-snug group-hover:text-primary">
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-[11px] font-extrabold text-muted-foreground">
+                {prodi.code.slice(0, 3)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold text-foreground group-hover:text-indigo-700">
                   {prodi.name}
-                </h3>
-                <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
-                  {JENJANG_LABEL[prodi.jenjang]}
                 </span>
-              </div>
-              <p className="mt-3 text-xs font-medium text-muted-foreground">
-                Lihat mata kuliah →
-              </p>
+                <span className="mt-0.5 block text-xs text-subtle">
+                  Jenjang {JENJANG_LABEL[prodi.jenjang]}
+                </span>
+              </span>
+              <ArrowUpRight
+                className="size-4 shrink-0 text-faint transition-colors group-hover:text-indigo-600"
+                aria-hidden
+              />
             </Link>
           </li>
         ))}
       </ul>
 
-      <p className="mt-10 text-xs text-muted-foreground">
-        Daftar prodi di atas mengikuti struktur resmi universitas; materi
-        kuliahnya diisi oleh mahasiswa.
+      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-subtle">
+        Daftar prodi mengikuti struktur resmi universitas; materi kuliahnya
+        diisi oleh mahasiswa.
       </p>
-    </div>
+    </PageContainer>
   );
 }

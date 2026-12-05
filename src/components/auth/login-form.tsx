@@ -7,6 +7,11 @@ import {
   signInWithPassword,
   type AuthState,
 } from "@/lib/actions/auth";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 const initial: AuthState = { ok: false, message: "" };
 
@@ -31,124 +36,108 @@ export function LoginForm({ defaultMode = "tautan" }: { defaultMode?: Mode }) {
   const pending = mode === "tautan" ? linkPending : pwPending;
   const formAction = mode === "tautan" ? linkAction : pwAction;
 
+  const tabClass = (active: boolean) =>
+    cn(
+      "inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold transition-colors",
+      active
+        ? "bg-card text-foreground shadow-sm"
+        : "text-muted-foreground hover:text-foreground",
+    );
+
   return (
     <div>
       <div
         role="tablist"
         aria-label="Cara masuk"
-        className="mb-5 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1"
+        className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1"
       >
         <button
           type="button"
           role="tab"
+          id="tab-tautan"
           aria-selected={mode === "tautan"}
+          aria-controls="panel-masuk"
           onClick={() => setMode("tautan")}
-          className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-            mode === "tautan"
-              ? "bg-card text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
-          }`}
+          className={tabClass(mode === "tautan")}
         >
           Tautan email
         </button>
         <button
           type="button"
           role="tab"
+          id="tab-sandi"
           aria-selected={mode === "sandi"}
+          aria-controls="panel-masuk"
           onClick={() => setMode("sandi")}
-          className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-            mode === "sandi"
-              ? "bg-card text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
-          }`}
+          className={tabClass(mode === "sandi")}
         >
           Kata sandi
         </button>
       </div>
 
-      <form key={mode} action={formAction} className="space-y-4">
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium">
-            Email kampus
-          </label>
-          <div className="relative mt-1.5">
-            <Mail
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden
-            />
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              inputMode="email"
-              placeholder="nama@students.untidar.ac.id"
-              aria-invalid={Boolean(state.fieldErrors?.email)}
-              className="h-11 w-full rounded-lg border bg-card pl-10 pr-3 text-sm"
-            />
-          </div>
-          {state.fieldErrors?.email ? (
-            <p className="mt-1 text-xs text-red-600">{state.fieldErrors.email}</p>
-          ) : null}
-        </div>
+      <form
+        key={mode}
+        id="panel-masuk"
+        role="tabpanel"
+        aria-labelledby={`tab-${mode}`}
+        action={formAction}
+        className="space-y-4"
+      >
+        <Field
+          id="email"
+          label="Email kampus"
+          required
+          error={state.fieldErrors?.email}
+          hint={
+            mode === "tautan" ? (
+              <>
+                Kami kirim tautan sekali pakai ke email{" "}
+                <code className="rounded bg-muted px-1">@students.untidar.ac.id</code>.
+                Tanpa kata sandi.
+              </>
+            ) : undefined
+          }
+        >
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            inputMode="email"
+            placeholder="nama@students.untidar.ac.id"
+            icon={<Mail aria-hidden />}
+          />
+        </Field>
 
         {mode === "sandi" ? (
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium">
-              Kata sandi
-            </label>
-            <div className="relative mt-1.5">
-              <KeyRound
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                aria-hidden
-              />
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                autoComplete="current-password"
-                className="h-11 w-full rounded-lg border bg-card pl-10 pr-3 text-sm"
-              />
-            </div>
-            {state.fieldErrors?.password ? (
-              <p className="mt-1 text-xs text-red-600">
-                {state.fieldErrors.password}
-              </p>
-            ) : null}
-          </div>
-        ) : (
-          <p className="text-xs text-muted-foreground">
-            Kami kirim tautan sekali pakai ke email{" "}
-            <code className="rounded bg-muted px-1">@students.untidar.ac.id</code>
-            . Tanpa kata sandi.
-          </p>
-        )}
+          <Field
+            id="password"
+            label="Kata sandi"
+            required
+            error={state.fieldErrors?.password}
+          >
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              required
+              autoComplete="current-password"
+              icon={<KeyRound aria-hidden />}
+            />
+          </Field>
+        ) : null}
 
-        <button
-          type="submit"
-          disabled={pending}
-          className="h-11 w-full rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
-        >
+        <Button type="submit" size="lg" loading={pending} className="w-full">
           {pending
             ? "Memproses…"
             : mode === "tautan"
               ? "Kirim tautan masuk"
-              : "Masuk"}
-        </button>
+              : "Masuk dengan kata sandi"}
+        </Button>
 
         {state.message ? (
-          <p
-            role="status"
-            className={`rounded-lg border p-3 text-sm ${
-              state.ok
-                ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                : "border-red-200 bg-red-50 text-red-900"
-            }`}
-          >
-            {state.message}
-          </p>
+          <Alert variant={state.ok ? "success" : "danger"}>{state.message}</Alert>
         ) : null}
       </form>
     </div>

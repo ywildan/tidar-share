@@ -1,40 +1,77 @@
 import Link from "next/link";
+import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
+
+const POLICY_LINKS = [
+  { href: "/kebijakan/hak-cipta", label: "Hak cipta" },
+  { href: "/kebijakan/privasi", label: "Privasi" },
+  { href: "/kebijakan/pedoman", label: "Pedoman" },
+  { href: "/kebijakan/pelaporan", label: "Pelaporan" },
+];
 
 export function PolicyLayout({
   title,
+  activeLabel,
   updated,
   intro,
   children,
 }: {
   title: string;
+  activeLabel: string;
   updated: string;
   intro: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{title}</span>
-      </nav>
+    <PageContainer className="max-w-4xl">
+      <PageHeader
+        breadcrumbs={[{ label: "Beranda", href: "/" }, { label: title }]}
+        eyebrow="Kebijakan"
+        title={title}
+        description={`Terakhir diperbarui: ${updated}`}
+      />
 
-      <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
-      </h1>
-      <p className="mt-1 text-xs text-muted-foreground">Terakhir diperbarui: {updated}</p>
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{intro}</p>
+      <div className="mt-6 grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="lg:sticky lg:top-6 lg:self-start">
+          <nav aria-label="Kebijakan lain" className="rounded-xl border bg-card p-2 shadow-xs">
+            <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-faint">
+              Kebijakan
+            </p>
+            <ul>
+              {POLICY_LINKS.map((link) => {
+                const active = link.label === activeLabel;
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={
+                        active
+                          ? "flex min-h-10 items-center rounded-lg bg-primary-soft px-3 text-small font-semibold text-accent-foreground"
+                          : "flex min-h-10 items-center rounded-lg px-3 text-small font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                      }
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </aside>
 
-      <div className="prose-tidar mt-6 space-y-4 text-sm leading-relaxed [&_h2]:mt-8 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-foreground [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&_p]:text-muted-foreground">
-        {children}
+        <div className="rounded-2xl border bg-card p-5 shadow-xs sm:p-7">
+          <p className="text-body leading-relaxed text-muted-foreground">{intro}</p>
+          <div className="mt-5 border-t pt-5 text-small leading-relaxed [&_a]:font-semibold [&_a]:text-indigo-700 [&_a]:underline [&_h2]:mt-7 [&_h2]:text-h3 [&_h2]:font-bold [&_h2]:text-foreground [&_h2:first-child]:mt-0 [&_li]:text-muted-foreground [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+            {children}
+          </div>
+        </div>
       </div>
 
-      <p className="mt-10 border-t pt-6 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-6 text-xs leading-relaxed text-subtle">
         TidarShare adalah inisiatif komunitas mahasiswa dan tidak berafiliasi
         resmi dengan Universitas Tidar.
       </p>
-    </div>
+    </PageContainer>
   );
 }

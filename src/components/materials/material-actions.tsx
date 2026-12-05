@@ -5,6 +5,14 @@ import { useRouter } from "next/navigation";
 import { Bookmark, Flag, Heart } from "lucide-react";
 import { reportMaterial, toggleBookmark, toggleLike } from "@/lib/actions/engagement";
 import { REPORT_REASONS } from "@/lib/catalog";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+
+type Notice = { kind: "success" | "danger" | "info"; text: string } | null;
 
 export function MaterialActions({
   materialId,
@@ -24,21 +32,29 @@ export function MaterialActions({
   const [liked, setLiked] = useState(initialLiked);
   const [bookmarked, setBookmarked] = useState(initialBookmarked);
   const [likeCount, setLikeCount] = useState(initialLikeCount);
-  const [message, setMessage] = useState<string | null>(null);
+  const [notice, setNotice] = useState<Notice>(null);
   const [showReport, setShowReport] = useState(false);
 
   function requireAuth(action: string): boolean {
     if (signedIn) return true;
-    setMessage(`Masuk dulu untuk ${action}.`);
+    setNotice({ kind: "info", text: `Masuk dulu untuk ${action}.` });
     return false;
   }
 
+  const toggleClass = (active: boolean) =>
+    active
+      ? "border-indigo-200 bg-primary-soft text-accent-foreground hover:bg-indigo-100"
+      : undefined;
+
   return (
-    <div className="mt-6 rounded-xl border bg-card p-4">
+    <section aria-label="Tindakan pada materi">
       <div className="flex flex-wrap items-center gap-2">
-        <button
+        <Button
+          type="button"
+          variant="secondary"
           disabled={pending}
           aria-pressed={liked}
+          className={toggleClass(liked)}
           onClick={() => {
             if (!requireAuth("menyukai materi")) return;
             startTransition(async () => {
@@ -47,107 +63,130 @@ export function MaterialActions({
                 const next = res.active ?? !liked;
                 setLiked(next);
                 setLikeCount((c) => c + (next ? 1 : -1));
+                setNotice({
+                  kind: "success",
+                  text: next ? "Materi ditandai disukai." : "Tanda suka dihapus.",
+                });
+              } else {
+                setNotice({ kind: "danger", text: res.message });
               }
-              setMessage(res.message);
               router.refresh();
             });
           }}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-60 ${
-            liked ? "border-primary/40 bg-primary/10 text-primary" : "hover:bg-muted"
-          }`}
         >
-          <Heart className={`size-4 ${liked ? "fill-current" : ""}`} aria-hidden />
+          <Heart className={cn("size-4", liked && "fill-current")} aria-hidden />
           {liked ? "Disukai" : "Suka"} · {likeCount}
-        </button>
+        </Button>
 
-        <button
+        <Button
+          type="button"
+          variant="secondary"
           disabled={pending}
           aria-pressed={bookmarked}
+          className={toggleClass(bookmarked)}
           onClick={() => {
             if (!requireAuth("menyimpan materi")) return;
             startTransition(async () => {
               const res = await toggleBookmark(materialId);
-              if (res.ok) setBookmarked(res.active ?? !bookmarked);
-              setMessage(res.message);
+              if (res.ok) {
+                const next = res.active ?? !bookmarked;
+                setBookmarked(next);
+                setNotice({
+                  kind: "success",
+                  text: next
+                    ? "Materi disimpan. Lihat di dashboard pada bagian Disimpan."
+                    : "Simpanan dihapus.",
+                });
+              } else {
+                setNotice({ kind: "danger", text: res.message });
+              }
               router.refresh();
             });
           }}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-60 ${
-            bookmarked ? "border-primary/40 bg-primary/10 text-primary" : "hover:bg-muted"
-          }`}
         >
-          <Bookmark className={`size-4 ${bookmarked ? "fill-current" : ""}`} aria-hidden />
+          <Bookmark className={cn("size-4", bookmarked && "fill-current")} aria-hidden />
           {bookmarked ? "Tersimpan" : "Simpan"}
-        </button>
+        </Button>
 
-        <button
+        <Button
+          type="button"
+          variant="ghost"
           disabled={pending}
+          className="sm:ml-auto"
+          aria-expanded={showReport}
           onClick={() => {
             if (!requireAuth("melaporkan materi")) return;
             setShowReport((v) => !v);
           }}
-          className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted"
         >
-          <Flag className="size-4" aria-hidden />
-          Laporkan
-        </button>
+          <Flag aria-hidden />
+          Laporkan materi
+        </Button>
       </div>
 
-      {message ? (
-        <p role="status" className="mt-2 text-xs text-muted-foreground">
-          {message}
-        </p>
+      {notice ? (
+        <Alert variant={notice.kind} className="mt-3">
+          {notice.text}
+        </Alert>
       ) : null}
 
       {showReport ? (
         <form
-          className="mt-3 space-y-2 rounded-lg border bg-muted/30 p-3"
+          className="mt-4 space-y-3 rounded-xl border bg-muted/40 p-4"
           action={(formData) => {
             startTransition(async () => {
               const res = await reportMaterial(materialId, { ok: false, message: "" }, formData);
-              setMessage(res.message);
+              setNotice({
+                kind: res.ok ? "success" : "danger",
+                text: res.message,
+              });
               if (res.ok) setShowReport(false);
             });
           }}
         >
           <div>
-            <label htmlFor="report-reason" className="block text-xs font-medium">
-              Alasan laporan
-            </label>
-            <select
-              id="report-reason"
-              name="reason"
-              required
-              defaultValue=""
-              className="mt-1 h-9 w-full rounded-md border bg-card px-2 text-sm"
-            >
-              <option value="" disabled>Pilih alasan</option>
-              {REPORT_REASONS.map((r) => (
-                <option key={r.value} value={r.value}>{r.label}</option>
-              ))}
-            </select>
+            <h3 className="text-sm font-semibold">Laporkan materi ini</h3>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Laporan ditinjau moderator prodi terkait. Isi alasan agar
+              tindak lanjut tepat.
+            </p>
           </div>
-          <div>
-            <label htmlFor="report-note" className="block text-xs font-medium">
-              Keterangan (opsional)
-            </label>
-            <textarea
+          <Field id="report-reason" label="Alasan laporan" required>
+            <Select id="report-reason" name="reason" required defaultValue="">
+              <option value="" disabled>
+                Pilih alasan
+              </option>
+              {REPORT_REASONS.map((r) => (
+                <option key={r.value} value={r.value}>
+                  {r.label}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field id="report-note" label="Keterangan (opsional)">
+            <Textarea
               id="report-note"
               name="note"
               rows={2}
               maxLength={1000}
-              className="mt-1 w-full rounded-md border bg-card px-2 py-1.5 text-sm"
+              placeholder="Contoh: halaman 4 memuat scan buku berhak cipta"
             />
+          </Field>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" variant="danger" loading={pending}>
+              Kirim laporan
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={pending}
+              onClick={() => setShowReport(false)}
+            >
+              Batal
+            </Button>
           </div>
-          <button
-            type="submit"
-            disabled={pending}
-            className="rounded-md bg-red-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
-          >
-            {pending ? "Mengirim…" : "Kirim laporan"}
-          </button>
         </form>
       ) : null}
-    </div>
+    </section>
   );
 }

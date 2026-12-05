@@ -2,9 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
-import { MATERIAL_TYPE_LABEL, type MaterialType } from "@/lib/catalog";
+import { Ban, Bookmark, Check, Clock, Upload, X } from "lucide-react";
+import {
+  MATERIAL_TYPE_LABEL,
+  REJECTION_REASONS,
+  type MaterialType,
+} from "@/lib/catalog";
 import { markNotificationsRead } from "@/lib/actions/engagement";
 import { formatCount } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -12,19 +22,19 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "Dashboard Kontributor" };
 
-const STATUS_STYLE: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-900",
-  published: "bg-emerald-100 text-emerald-900",
-  rejected: "bg-red-100 text-red-900",
-  removed: "bg-stone-200 text-stone-800",
+const STATUS_META: Record<
+  string,
+  { variant: "warning" | "success" | "danger" | "secondary"; label: string; Icon: typeof Clock }
+> = {
+  pending: { variant: "warning", label: "Menunggu review", Icon: Clock },
+  published: { variant: "success", label: "Tayang", Icon: Check },
+  rejected: { variant: "danger", label: "Ditolak", Icon: X },
+  removed: { variant: "secondary", label: "Diturunkan", Icon: Ban },
 };
 
-const STATUS_LABEL: Record<string, string> = {
-  pending: "Menunggu review",
-  published: "Tayang",
-  rejected: "Ditolak",
-  removed: "Diturunkan",
-};
+const REJECTION_LABEL: Record<string, string> = Object.fromEntries(
+  REJECTION_REASONS.map((r) => [r.value, r.label]),
+);
 
 export default async function DashboardPage() {
   if (!isSupabaseConfigured()) redirect("/masuk");
@@ -70,164 +80,232 @@ export default async function DashboardPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Halo, {profile.display_name}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Ringkasan kontribusi dan status materimu.
-          </p>
-        </div>
-        <Link
-          href="/unggah"
-          className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-        >
-          + Bagikan materi
-        </Link>
-      </div>
-
-      <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Materi tayang" value={String(published.length)} />
-        <Stat label="Menunggu review" value={String(rows.filter((m) => m.status === "pending").length)} />
-        <Stat label="Total unduhan" value={formatCount(totalDownloads)} />
-        <Stat label="Total suka" value={formatCount(totalLikes)} />
-      </dl>
-
-      <h2 className="mt-10 text-lg font-semibold tracking-tight">Materi saya</h2>
-
-      {rows.length === 0 ? (
-        <div className="mt-3 rounded-xl border border-dashed bg-card p-8 text-center">
-          <p className="text-sm text-muted-foreground">
-            Belum ada materi. Unggah rangkuman pertamamu dan bantu juniormu.
-          </p>
-          <Link
-            href="/unggah"
-            className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          >
-            Unggah materi
+    <PageContainer>
+      <PageHeader
+        eyebrow="Ruang kerja"
+        title={`Halo, ${profile.display_name}`}
+        description="Ringkasan kontribusi, status materi, simpanan, dan notifikasi akunmu."
+        actions={
+          <Link href="/unggah" className={buttonVariants({ variant: "primary" })}>
+            <Upload className="size-4" aria-hidden />
+            Bagikan materi
           </Link>
-        </div>
-      ) : (
-        <ul className="mt-3 divide-y rounded-xl border bg-card">
-          {rows.map((m) => (
-            <li key={m.id} className="flex flex-wrap items-center gap-3 p-4">
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{m.title}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {MATERIAL_TYPE_LABEL[m.type as MaterialType] ?? m.type} ·{" "}
-                  {formatCount(m.download_count)} unduhan ·{" "}
-                  {formatCount(m.like_count)} suka
-                  {m.rejection_reason ? ` · alasan: ${m.rejection_reason}` : ""}
-                </p>
-              </div>
-              <span
-                className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                  STATUS_STYLE[m.status] ?? "bg-muted text-foreground"
-                }`}
-              >
-                {STATUS_LABEL[m.status] ?? m.status}
-              </span>
-              {m.status === "published" ? (
-                <Link
-                  href={`/materi/${m.id}`}
-                  className="text-sm font-medium text-primary hover:underline"
-                >
-                  Lihat
-                </Link>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      )}
+        }
+      />
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        <section>
-          <h2 className="text-lg font-semibold tracking-tight">Disimpan</h2>
-          {(saved ?? []).length === 0 ? (
-            <div className="mt-3 rounded-xl border border-dashed bg-card p-6 text-sm text-muted-foreground">
-              Belum ada materi tersimpan. Tekan “Simpan” pada halaman materi.
-            </div>
-          ) : (
-            <ul className="mt-3 divide-y rounded-xl border bg-card">
-              {(saved ?? []).map((b) => {
-                const m = b.material as unknown as
-                  | { id: string; title: string; type: string; status: string }
-                  | null;
-                if (!m) return null;
-                return (
-                  <li key={m.id} className="flex items-center gap-3 p-4">
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{m.title}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {MATERIAL_TYPE_LABEL[m.type as MaterialType] ?? m.type}
-                        {m.status !== "published" ? " · tidak tersedia" : ""}
-                      </p>
-                    </div>
-                    {m.status === "published" ? (
-                      <Link href={`/materi/${m.id}`} className="text-sm font-medium text-primary hover:underline">
-                        Buka
-                      </Link>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-
-        <section>
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-lg font-semibold tracking-tight">Notifikasi</h2>
-            {(notifs ?? []).some((n) => !n.is_read) ? (
-              <form action={markNotificationsRead}>
-                <button
-                  type="submit"
-                  className="text-xs font-medium text-primary hover:underline"
-                >
-                  Tandai semua dibaca
-                </button>
-              </form>
-            ) : null}
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          { label: "Materi tayang", value: String(published.length) },
+          {
+            label: "Menunggu review",
+            value: String(rows.filter((m) => m.status === "pending").length),
+          },
+          { label: "Total unduhan", value: formatCount(totalDownloads) },
+          { label: "Total suka", value: formatCount(totalLikes) },
+        ].map((stat) => (
+          <div
+            key={stat.label}
+            className="rounded-xl border bg-card px-4 py-3.5 shadow-xs"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">
+              {stat.label}
+            </p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums tracking-tight text-foreground">
+              {stat.value}
+            </p>
           </div>
-          {(notifs ?? []).length === 0 ? (
-            <div className="mt-3 rounded-xl border border-dashed bg-card p-6 text-sm text-muted-foreground">
-              Belum ada notifikasi.
-            </div>
-          ) : (
-            <ul className="mt-3 divide-y rounded-xl border bg-card">
-              {(notifs ?? []).map((n) => {
-                const p = (n.payload ?? {}) as Record<string, unknown>;
-                return (
-                  <li key={n.id} className="p-4">
-                    <p className="text-sm font-medium">
-                      {NOTIF_LABEL[n.type] ?? n.type}
-                      {!n.is_read ? (
-                        <span className="ml-2 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
-                          baru
-                        </span>
-                      ) : null}
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {typeof p.title === "string" ? p.title : ""}
-                      {typeof p.reason === "string" ? ` · alasan: ${p.reason}` : ""}
-                      {typeof p.message === "string" ? ` · ${p.message}` : ""}
-                    </p>
-                    <p className="mt-1 text-[11px] text-muted-foreground">
-                      {new Date(n.created_at).toLocaleString("id-ID", {
-                        dateStyle: "medium",
-                        timeStyle: "short",
-                      })}
-                    </p>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
+        ))}
       </div>
-    </div>
+
+      <div className="mt-6 grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-4">
+          <section className="overflow-hidden rounded-2xl border bg-card shadow-xs">
+            <div className="flex items-center justify-between gap-3 border-b px-5 py-3.5">
+              <h2 className="text-[15px] font-bold text-foreground">Materi saya</h2>
+              <span className="text-xs text-subtle">{rows.length} total</span>
+            </div>
+
+            {rows.length === 0 ? (
+              <div className="p-4">
+                <EmptyState
+                  icon={Upload}
+                  title="Belum ada materi"
+                  description="Unggah rangkuman, slide, atau catatan pertamamu agar junior di prodimu bisa memanfaatkannya."
+                  className="border-0 bg-transparent px-2 py-4"
+                >
+                  <Link href="/unggah" className={buttonVariants({ variant: "primary" })}>
+                    Bagikan materi pertama
+                  </Link>
+                </EmptyState>
+              </div>
+            ) : (
+              <ul className="divide-y divide-border/80">
+                {rows.map((m) => {
+                  const meta = STATUS_META[m.status] ?? {
+                    variant: "secondary" as const,
+                    label: m.status,
+                    Icon: Clock,
+                  };
+                  const StatusIcon = meta.Icon;
+                  return (
+                    <li key={m.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-foreground">
+                          {m.title}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-subtle">
+                          {MATERIAL_TYPE_LABEL[m.type as MaterialType] ?? m.type} ·{" "}
+                          {formatCount(m.download_count)} unduhan ·{" "}
+                          {formatCount(m.like_count)} suka ·{" "}
+                          {new Date(m.created_at).toLocaleDateString("id-ID", {
+                            dateStyle: "medium",
+                          })}
+                        </p>
+                        {m.rejection_reason ? (
+                          <p className="mt-0.5 text-xs font-medium text-danger">
+                            {meta.label}:{" "}
+                            {REJECTION_LABEL[m.rejection_reason] ?? m.rejection_reason}
+                          </p>
+                        ) : null}
+                      </div>
+                      <Badge variant={meta.variant}>
+                        <StatusIcon aria-hidden />
+                        {meta.label}
+                      </Badge>
+                      {m.status === "published" ? (
+                        <Link
+                          href={`/materi/${m.id}`}
+                          aria-label={`Buka materi ${m.title}`}
+                          className="inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-indigo-700 hover:underline sm:min-h-9"
+                        >
+                          Buka materi
+                        </Link>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          <section
+            id="disimpan"
+            className="scroll-mt-20 overflow-hidden rounded-2xl border bg-card shadow-xs"
+          >
+            <div className="flex items-center gap-2 border-b px-5 py-3.5">
+              <Bookmark className="size-4 text-indigo-600" aria-hidden />
+              <h2 className="text-[15px] font-bold text-foreground">Disimpan</h2>
+            </div>
+            {(saved ?? []).length === 0 ? (
+              <p className="px-5 py-4 text-small leading-relaxed text-subtle">
+                Belum ada materi tersimpan. Tekan tombol{" "}
+                <strong className="font-semibold text-foreground">Simpan</strong>{" "}
+                pada halaman materi untuk menemukannya kembali di sini.
+              </p>
+            ) : (
+              <ul className="divide-y divide-border/80">
+                {(saved ?? []).map((b) => {
+                  const m = b.material as unknown as
+                    | { id: string; title: string; type: string; status: string }
+                    | null;
+                  if (!m) return null;
+                  return (
+                    <li key={m.id} className="flex items-center gap-3 px-5 py-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium text-foreground">
+                          {m.title}
+                        </p>
+                        <p className="text-xs text-subtle">
+                          {MATERIAL_TYPE_LABEL[m.type as MaterialType] ?? m.type}
+                          {m.status !== "published" ? " · tidak tersedia" : ""}
+                        </p>
+                      </div>
+                      {m.status === "published" ? (
+                        <Link
+                          href={`/materi/${m.id}`}
+                          aria-label={`Buka materi ${m.title}`}
+                          className="inline-flex min-h-11 shrink-0 items-center rounded-md px-2 text-sm font-semibold text-indigo-700 hover:underline sm:min-h-9"
+                        >
+                          Buka materi
+                        </Link>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </div>
+
+        <aside className="space-y-4">
+          <section className="overflow-hidden rounded-2xl border bg-card shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5">
+              <h2 className="text-[15px] font-bold text-foreground">Notifikasi</h2>
+              {(notifs ?? []).some((n) => !n.is_read) ? (
+                <form action={markNotificationsRead}>
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-9 items-center rounded-md px-2 text-xs font-bold text-indigo-700 hover:underline"
+                  >
+                    Tandai semua dibaca
+                  </button>
+                </form>
+              ) : null}
+            </div>
+            {(notifs ?? []).length === 0 ? (
+              <p className="px-5 py-4 text-small leading-relaxed text-subtle">
+                Belum ada notifikasi. Status materi dan laporanmu akan muncul di
+                sini.
+              </p>
+            ) : (
+              <ul className="divide-y divide-border/80">
+                {(notifs ?? []).map((n) => {
+                  const p = (n.payload ?? {}) as Record<string, unknown>;
+                  return (
+                    <li key={n.id} className="px-5 py-3">
+                      <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-foreground">
+                        {NOTIF_LABEL[n.type] ?? n.type}
+                        {!n.is_read ? <Badge variant="primary">Baru</Badge> : null}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-subtle">
+                        {typeof p.title === "string" ? p.title : ""}
+                        {typeof p.reason === "string"
+                          ? ` · alasan: ${REJECTION_LABEL[p.reason] ?? p.reason}`
+                          : ""}
+                        {typeof p.message === "string" ? ` · ${p.message}` : ""}
+                      </p>
+                      <p className="mt-1 text-[11px] text-faint">
+                        {new Date(n.created_at).toLocaleString("id-ID", {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        })}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          <div className="rounded-2xl border border-indigo-200 bg-primary-soft p-5">
+            <p className="text-sm font-bold text-accent-foreground">
+              Punya rangkuman yang belum dibagikan?
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-accent-foreground/80">
+              Satu unggahan bisa dipakai satu angkatan penuh. Moderator prodi
+              meninjau sebelum tayang.
+            </p>
+            <Link
+              href="/unggah"
+              className={buttonVariants({ variant: "primary", size: "sm" }) + " mt-3"}
+            >
+              <Upload className="size-4" aria-hidden />
+              Bagikan materi
+            </Link>
+          </div>
+        </aside>
+      </div>
+    </PageContainer>
   );
 }
 
@@ -241,12 +319,3 @@ const NOTIF_LABEL: Record<string, string> = {
   strike_issued: "Peringatan diterima",
   account_suspended: "Akun ditangguhkan",
 };
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg border bg-card px-4 py-3">
-      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 text-xl font-semibold tabular-nums">{value}</dd>
-    </div>
-  );
-}

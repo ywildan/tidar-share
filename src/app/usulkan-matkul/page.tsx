@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getFaculties } from "@/lib/queries";
 import { ProposeCourseForm } from "@/components/courses/propose-course-form";
+import { Alert } from "@/components/ui/alert";
+import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -14,8 +16,10 @@ export const metadata: Metadata = { title: "Usulkan Mata Kuliah" };
 export default async function ProposeCoursePage() {
   if (!isSupabaseConfigured()) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="text-xl font-semibold">Backend belum terhubung</h1>
+      <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
+        <Alert variant="warning" title="Backend belum terhubung">
+          Lengkapi konfigurasi Supabase untuk melanjutkan.
+        </Alert>
       </div>
     );
   }
@@ -30,22 +34,19 @@ export default async function ProposeCoursePage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/dashboard" className="hover:text-foreground hover:underline">Dashboard</Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">Usulkan mata kuliah</span>
-      </nav>
+    <PageContainer className="max-w-lg">
+      <PageHeader
+        breadcrumbs={[
+          { label: "Dashboard", href: "/dashboard" },
+          { label: "Usulkan mata kuliah" },
+        ]}
+        title="Usulkan mata kuliah"
+        description="Gunakan bila matkul yang ingin kamu unggahi belum terdaftar. Moderator prodi meninjau usulan sebelum materi bisa menempel."
+      />
 
-      <h1 className="mt-4 text-2xl font-bold tracking-tight">Usulkan mata kuliah</h1>
-      <p className="mt-1.5 text-sm text-muted-foreground">
-        Gunakan bila matkul yang ingin kamu unggahi belum terdaftar. Moderator
-        prodi meninjau usulan sebelum materi bisa menempel.
-      </p>
-
-      <div className="mt-6 rounded-xl border bg-card p-6 shadow-sm">
+      <div className="mt-6 rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
         <ProposeCourseForm prodiOptions={prodiOptions} />
       </div>
-    </div>
+    </PageContainer>
   );
 }

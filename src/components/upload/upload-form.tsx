@@ -2,9 +2,15 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FileUp } from "lucide-react";
+import { CircleAlert, FileUp } from "lucide-react";
 import { uploadMaterial, type UploadState } from "@/lib/actions/materials";
 import { MATERIAL_TYPES } from "@/lib/catalog";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 
 const initial: UploadState = { ok: false, message: "" };
 
@@ -28,158 +34,137 @@ export function UploadForm({
     }
   }, [state.ok, router]);
 
+  const fileError = state.fieldErrors?.file;
+
   return (
-    <form ref={formRef} action={formAction} className="space-y-5 rounded-xl border bg-card p-6 shadow-sm">
-      <div>
-        <label htmlFor="course_id" className="block text-sm font-medium">
-          Mata kuliah <span className="text-red-600">*</span>
-        </label>
-        <select
-          id="course_id"
-          name="course_id"
-          required
-          defaultValue=""
-          className="mt-1.5 h-11 w-full rounded-lg border bg-card px-3 text-sm"
-        >
-          <option value="" disabled>Pilih mata kuliah</option>
+    <form
+      ref={formRef}
+      action={formAction}
+      className="space-y-5 rounded-2xl border bg-card p-5 shadow-xs sm:p-6"
+    >
+      <Field
+        id="course_id"
+        label="Mata kuliah"
+        required
+        error={state.fieldErrors?.course_id}
+        hint={
+          <>
+            Matkul tidak ada di daftar?{" "}
+            <a href="/usulkan-matkul" className="font-semibold text-primary-strong underline">
+              Usulkan dulu
+            </a>
+            .
+          </>
+        }
+      >
+        <Select id="course_id" name="course_id" required defaultValue="">
+          <option value="" disabled>
+            Pilih mata kuliah
+          </option>
           {courses.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name} (Semester {c.semester})
             </option>
           ))}
-        </select>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Matkul tidak ada?{" "}
-          <a href="/usulkan-matkul" className="text-primary hover:underline">
-            Usulkan dulu
-          </a>
-          .
-        </p>
-        {state.fieldErrors?.course_id ? (
-          <p className="mt-1 text-xs text-red-600">{state.fieldErrors.course_id}</p>
-        ) : null}
-      </div>
+        </Select>
+      </Field>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="type" className="block text-sm font-medium">
-            Jenis materi <span className="text-red-600">*</span>
-          </label>
-          <select
-            id="type"
-            name="type"
-            required
-            defaultValue=""
-            className="mt-1.5 h-11 w-full rounded-lg border bg-card px-3 text-sm"
-          >
-            <option value="" disabled>Pilih jenis</option>
+        <Field id="type" label="Jenis materi" required error={state.fieldErrors?.type}>
+          <Select id="type" name="type" required defaultValue="">
+            <option value="" disabled>
+              Pilih jenis
+            </option>
             {MATERIAL_TYPES.map((t) => (
-              <option key={t.value} value={t.value}>{t.label}</option>
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
             ))}
-          </select>
-          {state.fieldErrors?.type ? (
-            <p className="mt-1 text-xs text-red-600">{state.fieldErrors.type}</p>
-          ) : null}
-        </div>
+          </Select>
+        </Field>
 
-        <div>
-          <label htmlFor="semester" className="block text-sm font-medium">
-            Semester <span className="text-red-600">*</span>
-          </label>
-          <select
-            id="semester"
-            name="semester"
-            required
-            defaultValue=""
-            className="mt-1.5 h-11 w-full rounded-lg border bg-card px-3 text-sm"
-          >
-            <option value="" disabled>Pilih semester</option>
+        <Field
+          id="semester"
+          label="Semester"
+          required
+          error={state.fieldErrors?.semester}
+        >
+          <Select id="semester" name="semester" required defaultValue="">
+            <option value="" disabled>
+              Pilih semester
+            </option>
             {Array.from({ length: 8 }, (_, i) => i + 1).map((s) => (
-              <option key={s} value={s}>Semester {s}</option>
+              <option key={s} value={s}>
+                Semester {s}
+              </option>
             ))}
-          </select>
-          {state.fieldErrors?.semester ? (
-            <p className="mt-1 text-xs text-red-600">{state.fieldErrors.semester}</p>
-          ) : null}
-        </div>
+          </Select>
+        </Field>
       </div>
 
-      <div>
-        <label htmlFor="title" className="block text-sm font-medium">
-          Judul materi <span className="text-red-600">*</span>
-        </label>
-        <input
+      <Field id="title" label="Judul materi" required error={state.fieldErrors?.title}>
+        <Input
           id="title"
           name="title"
           required
           maxLength={200}
           placeholder="Mis. Rangkuman UTS Statistika Bab 1–4"
-          className="mt-1.5 h-11 w-full rounded-lg border bg-card px-3 text-sm"
         />
-        {state.fieldErrors?.title ? (
-          <p className="mt-1 text-xs text-red-600">{state.fieldErrors.title}</p>
-        ) : null}
-      </div>
+      </Field>
 
-      <div>
-        <label htmlFor="description" className="block text-sm font-medium">
-          Deskripsi <span className="text-xs font-normal text-muted-foreground">(opsional)</span>
-        </label>
-        <textarea
+      <Field id="description" label="Deskripsi (opsional)">
+        <Textarea
           id="description"
           name="description"
           rows={3}
           maxLength={2000}
           placeholder="Isi materi, bab yang dicakup, catatan penting…"
-          className="mt-1.5 w-full rounded-lg border bg-card px-3 py-2 text-sm"
         />
-      </div>
+      </Field>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="academic_year" className="block text-sm font-medium">
-            Tahun akademik <span className="text-red-600">*</span>
-          </label>
-          <input
+        <Field
+          id="academic_year"
+          label="Tahun akademik"
+          required
+          error={state.fieldErrors?.academic_year}
+          hint="Format: 2024/2025"
+        >
+          <Input
             id="academic_year"
             name="academic_year"
             required
             defaultValue={defaultAy}
             pattern="\d{4}/\d{4}"
             placeholder="2024/2025"
-            className="mt-1.5 h-11 w-full rounded-lg border bg-card px-3 text-sm"
+            inputMode="numeric"
           />
-          {state.fieldErrors?.academic_year ? (
-            <p className="mt-1 text-xs text-red-600">{state.fieldErrors.academic_year}</p>
-          ) : null}
-        </div>
+        </Field>
 
-        <div>
-          <label htmlFor="lecturer_name" className="block text-sm font-medium">
-            Nama dosen <span className="text-xs font-normal text-muted-foreground">(opsional)</span>
-          </label>
-          <input
+        <Field id="lecturer_name" label="Nama dosen (opsional)">
+          <Input
             id="lecturer_name"
             name="lecturer_name"
             maxLength={120}
             placeholder="Mis. Dr. Siti Rahayu"
-            className="mt-1.5 h-11 w-full rounded-lg border bg-card px-3 text-sm"
           />
-        </div>
+        </Field>
       </div>
 
-      <div>
+      <div className="space-y-1.5">
         <label htmlFor="file" className="block text-sm font-medium">
-          Berkas <span className="text-red-600">*</span>
+          Berkas
+          <span aria-hidden className="text-danger"> *</span>
+          <span className="sr-only">(wajib diisi)</span>
         </label>
         <label
           htmlFor="file"
-          className="mt-1.5 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed bg-muted/30 px-4 py-6 text-center transition-colors hover:bg-muted/60"
+          className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border-strong bg-muted/40 px-4 py-7 text-center transition-colors hover:border-indigo-300 hover:bg-primary-soft/60 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
         >
-          <FileUp className="size-6 text-muted-foreground" aria-hidden />
-          <span className="text-sm font-medium">
-            {fileName ?? "Klik untuk memilih berkas"}
+          <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-indigo-600">
+            <FileUp className="size-5" aria-hidden />
           </span>
+          <span className="mt-1 text-sm font-semibold">{fileName ?? "Klik untuk memilih berkas"}</span>
           <span className="text-xs text-muted-foreground">
             PDF, DOC/DOCX, PPT/PPTX, XLS/XLSX, JPG, PNG, ZIP · maks 25 MB
           </span>
@@ -189,48 +174,60 @@ export function UploadForm({
             type="file"
             required
             accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.zip"
+            aria-invalid={Boolean(fileError)}
+            aria-describedby={fileError ? "file-error" : undefined}
             className="sr-only"
             onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
           />
         </label>
-        {state.fieldErrors?.file ? (
-          <p className="mt-1 text-xs text-red-600">{state.fieldErrors.file}</p>
+        {fileError ? (
+          <p
+            id="file-error"
+            className="flex items-center gap-1 text-xs font-medium text-danger"
+          >
+            <CircleAlert className="size-3.5 shrink-0" aria-hidden />
+            {fileError}
+          </p>
         ) : null}
       </div>
 
-      <label className="flex items-start gap-2.5 rounded-lg border bg-accent/40 p-3.5 text-xs leading-relaxed">
-        <input type="checkbox" name="declaration" required className="mt-0.5 size-4 shrink-0" />
-        <span>
-          <strong className="text-foreground">Deklarasi hak cipta.</strong> Saya
-          menyatakan materi ini adalah karya saya / karya yang saya izinkan
-          dibagikan, bukan buku atau materi berhak cipta yang dilarang
-          didistribusikan. Saya bertanggung jawab penuh atas konten ini.
-        </span>
-      </label>
-      {state.fieldErrors?.declaration ? (
-        <p className="text-xs text-red-600">{state.fieldErrors.declaration}</p>
-      ) : null}
+      <div className="space-y-1.5">
+        <label className="flex items-start gap-2.5 rounded-xl border border-warning-border bg-warning-bg/60 p-3.5 text-xs leading-relaxed">
+          <input
+            type="checkbox"
+            name="declaration"
+            required
+            className="mt-0.5 size-4 shrink-0 accent-primary"
+            aria-invalid={Boolean(state.fieldErrors?.declaration)}
+            aria-describedby={
+              state.fieldErrors?.declaration ? "declaration-error" : undefined
+            }
+          />
+          <span>
+            <strong className="font-semibold text-foreground">Deklarasi hak cipta.</strong>{" "}
+            Saya menyatakan materi ini adalah karya saya / karya yang saya izinkan
+            dibagikan, bukan buku atau materi berhak cipta yang dilarang
+            didistribusikan. Saya bertanggung jawab penuh atas konten ini.
+          </span>
+        </label>
+        {state.fieldErrors?.declaration ? (
+          <p
+            id="declaration-error"
+            className="flex items-center gap-1 text-xs font-medium text-danger"
+          >
+            <CircleAlert className="size-3.5 shrink-0" aria-hidden />
+            {state.fieldErrors.declaration}
+          </p>
+        ) : null}
+      </div>
 
       {state.message ? (
-        <p
-          role="status"
-          className={`rounded-lg border p-3 text-sm ${
-            state.ok
-              ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-              : "border-red-200 bg-red-50 text-red-900"
-          }`}
-        >
-          {state.message}
-        </p>
+        <Alert variant={state.ok ? "success" : "danger"}>{state.message}</Alert>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="h-11 w-full rounded-lg bg-primary text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60"
-      >
-        {pending ? "Mengunggah…" : "Kirim untuk moderasi"}
-      </button>
+      <Button type="submit" size="lg" loading={pending} className="w-full">
+        {pending ? "Mengunggah berkas…" : "Kirim untuk ditinjau moderator"}
+      </Button>
     </form>
   );
 }

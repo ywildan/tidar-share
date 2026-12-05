@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search, SlidersHorizontal } from "lucide-react";
-import { searchMaterials } from "@/lib/queries";
+import { BookOpen, Search, SearchX, X } from "lucide-react";
+import { getFaculties, searchMaterials, type MaterialRow as MaterialRowData } from "@/lib/queries";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { MATERIAL_TYPES, MATERIAL_TYPE_LABEL, type MaterialType } from "@/lib/catalog";
-import { formatCount } from "@/lib/utils";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
+import { Field } from "@/components/ui/field";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
+import { MaterialRow } from "@/components/materials/material-row";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Cari Materi",
@@ -18,45 +26,61 @@ type Props = {
     semester?: string;
     sort?: string;
     page?: string;
+    fakultas?: string;
+    tahun?: string;
+    matkul?: string;
   }>;
 };
+
+const perPage = 20;
 
 export default async function SearchPage({ searchParams }: Props) {
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
-  const { rows, total, configured } = await searchMaterials({
-    q: sp.q,
-    type: sp.type,
-    semester: sp.semester,
-    sort: sp.sort,
-    page,
-  });
-  const perPage = 20;
+  const faculties = await getFaculties();
+
+  const needsExtended =
+    Boolean(sp.fakultas || sp.tahun || sp.matkul) && isSupabaseConfigured();
+  const { rows, total, configured } = needsExtended
+    ? await searchMaterialsExtended(sp, page, faculties)
+    : await searchMaterials({
+        q: sp.q,
+        type: sp.type,
+        semester: sp.semester,
+        sort: sp.sort,
+        page,
+      });
+
   const totalPages = Math.max(1, Math.ceil(total / perPage));
-  const hasFilter = Boolean(sp.q || sp.type || sp.semester || sp.sort);
+  const hasFilter = Boolean(
+    sp.q || sp.type || sp.semester || sp.sort || sp.fakultas || sp.tahun || sp.matkul,
+  );
+  const activeChips = buildChips(sp, faculties);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">Cari materi</span>
-      </nav>
+    <PageContainer>
+      <PageHeader
+        breadcrumbs={[{ label: "Beranda", href: "/" }, { label: "Pustaka materi" }]}
+        eyebrow="Pustaka"
+        title="Cari materi"
+        description="Slide, rangkuman, soal ujian, dan laporan praktikum dari mahasiswa. Cari berdasarkan judul, mata kuliah, tag, atau nama dosen."
+      />
 
-      <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-        Cari materi kuliah
-      </h1>
-
-      <form className="mt-5 flex flex-col gap-3" role="search">
+      {/* -------------------------------------------------- kotak pencarian */}
+      <form
+        action="/materi"
+        method="get"
+        role="search"
+        className="mt-5 rounded-2xl border bg-card p-4 shadow-xs sm:p-5"
+      >
+        {sp.matkul ? <input type="hidden" name="matkul" value={sp.matkul} /> : null}
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
             <label htmlFor="q" className="sr-only">
-              Kata kunci
+              Kata kunci pencarian
             </label>
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-faint"
               aria-hidden
             />
             <input
@@ -65,115 +89,151 @@ export default async function SearchPage({ searchParams }: Props) {
               type="search"
               defaultValue={sp.q ?? ""}
               placeholder="Judul, mata kuliah, tag, atau nama dosen"
-              className="h-11 w-full rounded-lg border bg-card pl-10 pr-4 text-sm shadow-sm placeholder:text-muted-foreground"
+              className="h-12 w-full rounded-xl border border-border-strong bg-card pl-11 pr-4 text-base text-foreground shadow-xs placeholder:text-subtle transition-[border-color,box-shadow] focus:border-primary focus:outline-none focus:ring-4 focus:ring-indigo-100"
             />
           </div>
-          <button
-            type="submit"
-            className="h-11 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground hover:opacity-90"
-          >
-            Cari
-          </button>
+          <Button type="submit" size="lg" className="shrink-0 rounded-xl">
+            <Search aria-hidden />
+            Cari materi
+          </Button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="inline-flex items-center gap-1 text-muted-foreground">
-            <SlidersHorizontal className="size-3.5" aria-hidden /> Filter
-          </span>
+        <div className="mt-4 grid grid-cols-2 gap-3 border-t pt-4 lg:grid-cols-5">
+          <Field id="fakultas" label="Fakultas">
+            <Select id="fakultas" name="fakultas" defaultValue={sp.fakultas ?? ""}>
+              <option value="">Semua fakultas</option>
+              {faculties.map((f) => (
+                <option key={f.code} value={f.code.toLowerCase()}>
+                  {f.shortName} — {f.name}
+                </option>
+              ))}
+            </Select>
+          </Field>
 
-          <label htmlFor="type" className="sr-only">
-            Jenis materi
-          </label>
-          <select
-            id="type"
-            name="type"
-            defaultValue={sp.type ?? ""}
-            className="h-9 rounded-lg border bg-card px-2.5 text-sm"
-          >
-            <option value="">Semua jenis</option>
-            {MATERIAL_TYPES.map((t) => (
-              <option key={t.value} value={t.value}>
-                {t.label}
-              </option>
-            ))}
-          </select>
+          <Field id="type" label="Jenis materi">
+            <Select id="type" name="type" defaultValue={sp.type ?? ""}>
+              <option value="">Semua jenis</option>
+              {MATERIAL_TYPES.map((t) => (
+                <option key={t.value} value={t.value}>
+                  {t.label}
+                </option>
+              ))}
+            </Select>
+          </Field>
 
-          <label htmlFor="semester" className="sr-only">
-            Semester
-          </label>
-          <select
-            id="semester"
-            name="semester"
-            defaultValue={sp.semester ?? ""}
-            className="h-9 rounded-lg border bg-card px-2.5 text-sm"
-          >
-            <option value="">Semua semester</option>
-            {Array.from({ length: 8 }, (_, i) => i + 1).map((s) => (
-              <option key={s} value={s}>
-                Semester {s}
-              </option>
-            ))}
-          </select>
+          <Field id="semester" label="Semester">
+            <Select id="semester" name="semester" defaultValue={sp.semester ?? ""}>
+              <option value="">Semua semester</option>
+              {Array.from({ length: 8 }, (_, i) => i + 1).map((s) => (
+                <option key={s} value={s}>
+                  Semester {s}
+                </option>
+              ))}
+            </Select>
+          </Field>
 
-          <label htmlFor="sort" className="sr-only">
-            Urutkan
-          </label>
-          <select
-            id="sort"
-            name="sort"
-            defaultValue={sp.sort ?? ""}
-            className="h-9 rounded-lg border bg-card px-2.5 text-sm"
-          >
-            <option value="">Terbaru</option>
-            <option value="downloads">Paling diunduh</option>
-            <option value="likes">Paling disukai</option>
-          </select>
+          <Field id="tahun" label="Tahun ajaran">
+            <Select id="tahun" name="tahun" defaultValue={sp.tahun ?? ""}>
+              <option value="">Semua tahun</option>
+              {academicYears().map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </Select>
+          </Field>
+
+          <Field id="sort" label="Urutkan" className="col-span-2 lg:col-span-1">
+            <Select id="sort" name="sort" defaultValue={sp.sort ?? ""}>
+              <option value="">Terbaru</option>
+              <option value="downloads">Paling diunduh</option>
+              <option value="likes">Paling disukai</option>
+            </Select>
+          </Field>
         </div>
       </form>
 
-      <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">
-        {configured
-          ? `${total} materi ditemukan${sp.q ? ` untuk “${sp.q}”` : ""}.`
-          : "Pencarian aktif setelah database Supabase terhubung."}
-      </p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-small text-muted-foreground" aria-live="polite">
+          {configured ? (
+            <>
+              <span className="font-bold text-foreground">{total}</span> materi
+              ditemukan
+              {sp.q ? (
+                <>
+                  {" "}untuk <span className="font-semibold text-foreground">“{sp.q}”</span>
+                </>
+              ) : null}
+            </>
+          ) : (
+            "Pencarian aktif setelah database Supabase terhubung."
+          )}
+        </p>
+        {activeChips.length > 0 ? (
+          <Link
+            href="/materi"
+            className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline"
+          >
+            <X className="size-3.5" aria-hidden />
+            Hapus semua filter
+          </Link>
+        ) : null}
+      </div>
+
+      {activeChips.length > 0 ? (
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          {activeChips.map((chip) => (
+            <Link
+              key={chip.key}
+              href={chip.href}
+              aria-label={`Hapus filter ${chip.label}`}
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-indigo-200 bg-primary-soft px-3 text-xs font-semibold text-accent-foreground transition-colors hover:bg-indigo-100"
+            >
+              {chip.label}
+              <X className="size-3.5" aria-hidden />
+            </Link>
+          ))}
+        </div>
+      ) : null}
 
       {!configured ? (
-        <NotConfigured />
+        <EmptyState
+          className="mt-4"
+          icon={BookOpen}
+          title="Backend belum terhubung"
+          description="Pencarian membutuhkan database Supabase. Salin .env.example menjadi .env.local, isi URL dan anon key, lalu jalankan migrasi di folder supabase/migrations."
+        />
       ) : rows.length === 0 ? (
-        <EmptyState hasFilter={hasFilter} />
+        hasFilter ? (
+          <EmptyState
+            className="mt-4"
+            icon={SearchX}
+            title="Tidak ada materi yang cocok"
+            description="Kata kunci atau kombinasi filter ini tidak menghasilkan materi tayang. Coba kata kunci lain, longgarkan semester atau tahun ajaran, atau jelajahi berdasarkan fakultas."
+          >
+            <Link href="/materi" className={buttonVariants({ variant: "secondary" })}>
+              Hapus semua filter
+            </Link>
+            <Link href="/fakultas" className={buttonVariants({ variant: "ghost" })}>
+              Jelajahi fakultas
+            </Link>
+          </EmptyState>
+        ) : (
+          <EmptyState
+            className="mt-4"
+            icon={BookOpen}
+            title="Belum ada materi tayang"
+            description="Perpustakaan masih kosong. Jadilah kontributor pertama: unggah rangkuman, slide, atau soal latihan setelah akunmu terverifikasi."
+          >
+            <Link href="/unggah" className={buttonVariants({ variant: "primary" })}>
+              Bagikan materi
+            </Link>
+          </EmptyState>
+        )
       ) : (
-        <ul className="mt-4 space-y-3">
+        <ul className="mt-4 divide-y overflow-hidden rounded-2xl border bg-card shadow-xs">
           {rows.map((m) => (
-            <li key={m.id}>
-              <Link
-                href={`/materi/${m.id}`}
-                className="block rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
-                    {MATERIAL_TYPE_LABEL[m.type as MaterialType] ?? m.type}
-                  </span>
-                  {m.course ? (
-                    <span className="text-xs text-muted-foreground">
-                      {m.course.name} · Semester {m.semester}
-                    </span>
-                  ) : null}
-                </div>
-                <h2 className="mt-2 font-semibold leading-snug">{m.title}</h2>
-                {m.description ? (
-                  <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-                    {m.description}
-                  </p>
-                ) : null}
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                  <span>{m.uploader?.display_name ?? "Anonim"}</span>
-                  <span>TA {m.academic_year}</span>
-                  {m.lecturer_name ? <span>{m.lecturer_name}</span> : null}
-                  <span>{formatCount(m.download_count)} unduhan</span>
-                  <span>{formatCount(m.like_count)} suka</span>
-                </div>
-              </Link>
-            </li>
+            <MaterialRow key={m.id} material={m} />
           ))}
         </ul>
       )}
@@ -181,43 +241,181 @@ export default async function SearchPage({ searchParams }: Props) {
       {configured && totalPages > 1 ? (
         <nav
           aria-label="Navigasi halaman"
-          className="mt-8 flex items-center justify-center gap-2 text-sm"
+          className="mt-6 flex flex-wrap items-center justify-center gap-1.5 text-sm"
         >
+          {page > 1 ? (
+            <Link
+              href={buildHref(sp, page - 1)}
+              className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-card px-3.5 font-medium shadow-xs hover:bg-muted sm:min-h-9"
+            >
+              Sebelumnya
+            </Link>
+          ) : null}
           {Array.from({ length: totalPages }, (_, i) => i + 1)
-            .filter(
-              (p) =>
-                p === 1 ||
-                p === totalPages ||
-                Math.abs(p - page) <= 1,
-            )
+            .filter((p) => p === 1 || p === totalPages || Math.abs(p - page) <= 1)
             .map((p, idx, arr) => (
-              <span key={p} className="flex items-center gap-2">
+              <span key={p} className="flex items-center gap-1.5">
                 {idx > 0 && arr[idx - 1] !== p - 1 ? (
-                  <span className="text-muted-foreground">…</span>
+                  <span className="text-faint" aria-hidden>
+                    …
+                  </span>
                 ) : null}
                 <Link
                   href={buildHref(sp, p)}
                   aria-current={p === page ? "page" : undefined}
-                  className={`rounded-md px-3 py-1.5 ${
+                  aria-label={`Halaman ${p}`}
+                  className={cn(
+                    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 font-semibold sm:min-h-9 sm:min-w-9",
                     p === page
-                      ? "bg-primary text-primary-foreground"
-                      : "border bg-card hover:bg-muted"
-                  }`}
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "border border-border-strong bg-card hover:bg-muted",
+                  )}
                 >
                   {p}
                 </Link>
               </span>
             ))}
+          {page < totalPages ? (
+            <Link
+              href={buildHref(sp, page + 1)}
+              className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-card px-3.5 font-medium shadow-xs hover:bg-muted sm:min-h-9"
+            >
+              Berikutnya
+            </Link>
+          ) : null}
         </nav>
       ) : null}
-    </div>
+    </PageContainer>
   );
 }
 
-function buildHref(
-  sp: Record<string, string | undefined>,
+type SearchSp = {
+  q?: string;
+  type?: string;
+  semester?: string;
+  sort?: string;
+  fakultas?: string;
+  tahun?: string;
+  matkul?: string;
+};
+
+/**
+ * Jalur pencarian lanjutan untuk filter fakultas / tahun ajaran / matkul.
+ * searchMaterials di lib tidak menerima filter ini dan lib tidak boleh
+ * diubah dalam perombakan desain, jadi kueri tambahan tinggal di halaman
+ * ini (pola yang sama dengan halaman detail & moderasi). Tanpa filter
+ * lanjutan, halaman tetap memakai searchMaterials apa adanya.
+ */
+async function searchMaterialsExtended(
+  sp: SearchSp,
   page: number,
-): string {
+  faculties: Awaited<ReturnType<typeof getFaculties>>,
+): Promise<{ rows: MaterialRowData[]; total: number; configured: boolean }> {
+  const supabase = await createClient();
+  const from = (page - 1) * perPage;
+
+  let courseIds: string[] | null = null;
+  if (sp.fakultas) {
+    const faculty = faculties.find(
+      (f) => f.code.toLowerCase() === sp.fakultas!.toLowerCase(),
+    );
+    const prodiIds = faculty?.prodis.map((p) => p.id) ?? [];
+    if (prodiIds.length === 0) return { rows: [], total: 0, configured: true };
+    const { data: courses } = await supabase
+      .from("courses")
+      .select("id")
+      .in("prodi_id", prodiIds);
+    courseIds = (courses ?? []).map((c) => c.id);
+    if (courseIds.length === 0) return { rows: [], total: 0, configured: true };
+  }
+
+  let query = supabase
+    .from("materials")
+    .select(
+      "id, title, description, type, academic_year, semester, lecturer_name, download_count, like_count, created_at, course:courses(id, name, prodi_id), uploader:users(display_name, angkatan)",
+      { count: "exact" },
+    )
+    .eq("status", "published");
+
+  const q = sp.q?.trim();
+  if (q) {
+    const sanitized = q.replace(/[^\p{L}\p{N}\s]/gu, " ").trim();
+    if (sanitized) {
+      query = query.textSearch("search_vector", sanitized, {
+        type: "websearch",
+        config: "indonesian",
+      });
+    }
+  }
+  if (sp.type) query = query.eq("type", sp.type);
+  if (sp.semester) query = query.eq("semester", Number(sp.semester));
+  if (sp.tahun) query = query.eq("academic_year", sp.tahun);
+  if (sp.matkul) query = query.eq("course_id", sp.matkul);
+  if (courseIds) query = query.in("course_id", courseIds);
+
+  switch (sp.sort) {
+    case "downloads":
+      query = query.order("download_count", { ascending: false });
+      break;
+    case "likes":
+      query = query.order("like_count", { ascending: false });
+      break;
+    default:
+      query = query.order("created_at", { ascending: false });
+  }
+
+  const { data, error, count } = await query.range(from, from + perPage - 1);
+  if (error) return { rows: [], total: 0, configured: true };
+  return {
+    rows: (data ?? []) as unknown as MaterialRowData[],
+    total: count ?? 0,
+    configured: true,
+  };
+}
+
+function academicYears(): string[] {
+  const now = new Date();
+  const startYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  return Array.from({ length: 9 }, (_, i) => {
+    const y = startYear - i;
+    return `${y}/${y + 1}`;
+  });
+}
+
+function buildChips(sp: SearchSp, faculties: Awaited<ReturnType<typeof getFaculties>>) {
+  const chips: { key: string; label: string; href: string }[] = [];
+  const without = (omit: string) => {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) {
+      if (v && k !== omit) params.set(k, v);
+    }
+    const qs = params.toString();
+    return qs ? `/materi?${qs}` : "/materi";
+  };
+  if (sp.q) chips.push({ key: "q", label: `“${sp.q}”`, href: without("q") });
+  if (sp.fakultas) {
+    const f = faculties.find((x) => x.code.toLowerCase() === sp.fakultas!.toLowerCase());
+    chips.push({
+      key: "fakultas",
+      label: f ? `${f.shortName} — ${f.name}` : sp.fakultas,
+      href: without("fakultas"),
+    });
+  }
+  if (sp.type)
+    chips.push({
+      key: "type",
+      label: MATERIAL_TYPE_LABEL[sp.type as MaterialType] ?? sp.type,
+      href: without("type"),
+    });
+  if (sp.semester)
+    chips.push({ key: "semester", label: `Semester ${sp.semester}`, href: without("semester") });
+  if (sp.tahun) chips.push({ key: "tahun", label: `TA ${sp.tahun}`, href: without("tahun") });
+  if (sp.matkul)
+    chips.push({ key: "matkul", label: "Mata kuliah terpilih", href: without("matkul") });
+  return chips;
+}
+
+function buildHref(sp: Record<string, string | undefined>, page: number): string {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(sp)) {
     if (v && k !== "page") params.set(k, v);
@@ -225,40 +423,4 @@ function buildHref(
   if (page > 1) params.set("page", String(page));
   const qs = params.toString();
   return qs ? `/materi?${qs}` : "/materi";
-}
-
-function EmptyState({ hasFilter }: { hasFilter: boolean }) {
-  return (
-    <div className="mt-4 rounded-xl border border-dashed bg-card p-10 text-center">
-      <Search className="mx-auto size-8 text-muted-foreground/60" aria-hidden />
-      <h2 className="mt-3 font-semibold">
-        {hasFilter ? "Tidak ada materi yang cocok" : "Belum ada materi tayang"}
-      </h2>
-      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-        {hasFilter
-          ? "Coba kata kunci lain atau longgarkan filter jenis dan semester."
-          : "Jadilah kontributor pertama — unggah materi pertamamu setelah verifikasi akun."}
-      </p>
-      <Link
-        href="/daftar"
-        className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-      >
-        Jadi kontributor
-      </Link>
-    </div>
-  );
-}
-
-function NotConfigured() {
-  return (
-    <div className="mt-4 rounded-xl border border-dashed bg-card p-8 text-center">
-      <h2 className="font-semibold">Backend belum terhubung</h2>
-      <p className="mx-auto mt-1 max-w-lg text-sm text-muted-foreground">
-        Salin <code className="rounded bg-muted px-1 py-0.5">.env.example</code>{" "}
-        menjadi <code className="rounded bg-muted px-1 py-0.5">.env.local</code>{" "}
-        lalu isi URL dan anon key Supabase, kemudian jalankan migrasi di{" "}
-        <code className="rounded bg-muted px-1 py-0.5">supabase/migrations</code>.
-      </p>
-    </div>
-  );
 }

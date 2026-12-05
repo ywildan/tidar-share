@@ -1,9 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { completeProfile, type AuthState } from "@/lib/actions/auth";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 
 const initial: AuthState = { ok: false, message: "" };
 
@@ -27,45 +31,67 @@ export function ProfileForm({
       <Field
         id="full_name"
         label="Nama lengkap"
-        placeholder="Sesuai KTM"
+        required
         error={state.fieldErrors?.full_name}
-        autoComplete="name"
-      />
+        hint="Sesuai KTM, dipakai untuk verifikasi akun."
+      >
+        <Input
+          id="full_name"
+          name="full_name"
+          required
+          placeholder="Nama lengkap sesuai KTM"
+          autoComplete="name"
+        />
+      </Field>
+
       <Field
         id="display_name"
         label="Nama tampilan"
-        placeholder="Nama yang terlihat publik"
+        required
         error={state.fieldErrors?.display_name}
-      />
+        hint="Nama yang terlihat publik pada materi yang kamu unggah."
+      >
+        <Input
+          id="display_name"
+          name="display_name"
+          required
+          placeholder="Nama yang terlihat publik"
+        />
+      </Field>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field
-          id="npm"
-          label="NPM"
-          placeholder="123456789"
-          error={state.fieldErrors?.npm}
-          inputMode="numeric"
-        />
+        <Field id="npm" label="NPM" required error={state.fieldErrors?.npm}>
+          <Input
+            id="npm"
+            name="npm"
+            required
+            placeholder="123456789"
+            inputMode="numeric"
+          />
+        </Field>
         <Field
           id="angkatan"
           label="Angkatan"
-          placeholder="2024"
+          required
           error={state.fieldErrors?.angkatan}
-          inputMode="numeric"
-        />
+        >
+          <Input
+            id="angkatan"
+            name="angkatan"
+            required
+            placeholder="2024"
+            inputMode="numeric"
+          />
+        </Field>
       </div>
 
-      <div>
-        <label htmlFor="prodi_id" className="block text-sm font-medium">
-          Program studi
-        </label>
-        <select
-          id="prodi_id"
-          name="prodi_id"
-          required
-          defaultValue=""
-          className="mt-1.5 h-11 w-full rounded-lg border bg-card px-3 text-sm"
-        >
+      <Field
+        id="prodi_id"
+        label="Program studi"
+        required
+        error={state.fieldErrors?.prodi_id}
+      >
+        <Select id="prodi_id" name="prodi_id" required defaultValue="">
           <option value="" disabled>
             Pilih program studi
           </option>
@@ -74,22 +100,29 @@ export function ProfileForm({
               {p.label}
             </option>
           ))}
-        </select>
-        {state.fieldErrors?.prodi_id ? (
-          <p className="mt-1 text-xs text-red-600">{state.fieldErrors.prodi_id}</p>
-        ) : null}
-      </div>
+        </Select>
+      </Field>
 
-      <label className="flex items-start gap-2.5 rounded-lg border bg-muted/40 p-3 text-xs leading-relaxed">
-        <input type="checkbox" name="consent" required className="mt-0.5 size-4" />
+      <label className="flex items-start gap-2.5 rounded-xl border bg-muted/50 p-3 text-xs leading-relaxed">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-0.5 size-4 shrink-0 accent-primary"
+        />
         <span>
           Saya menyetujui pengumpulan data minimum (nama, NPM, email) untuk
           keperluan verifikasi dan kebijakan privasi.
         </span>
       </label>
 
-      <label className="flex items-start gap-2.5 rounded-lg border bg-muted/40 p-3 text-xs leading-relaxed">
-        <input type="checkbox" name="copyright" required className="mt-0.5 size-4" />
+      <label className="flex items-start gap-2.5 rounded-xl border bg-muted/50 p-3 text-xs leading-relaxed">
+        <input
+          type="checkbox"
+          name="copyright"
+          required
+          className="mt-0.5 size-4 shrink-0 accent-primary"
+        />
         <span>
           Saya berjanji hanya mengunggah materi yang boleh saya bagikan dan tidak
           melanggar hak cipta pihak lain.
@@ -97,53 +130,12 @@ export function ProfileForm({
       </label>
 
       {state.message && !state.ok ? (
-        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900">
-          {state.message}
-        </p>
+        <Alert variant="danger">{state.message}</Alert>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="h-11 w-full rounded-lg bg-primary text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60"
-      >
-        {pending ? "Menyimpan…" : "Simpan profil"}
-      </button>
+      <Button type="submit" size="lg" loading={pending} className="w-full">
+        {pending ? "Menyimpan profil…" : "Simpan profil dan lanjut ke dashboard"}
+      </Button>
     </form>
-  );
-}
-
-function Field({
-  id,
-  label,
-  placeholder,
-  error,
-  autoComplete,
-  inputMode,
-}: {
-  id: string;
-  label: string;
-  placeholder?: string;
-  error?: string;
-  autoComplete?: string;
-  inputMode?: "numeric" | "text";
-}) {
-  return (
-    <div>
-      <label htmlFor={id} className="block text-sm font-medium">
-        {label}
-      </label>
-      <input
-        id={id}
-        name={id}
-        required
-        placeholder={placeholder}
-        autoComplete={autoComplete}
-        inputMode={inputMode}
-        aria-invalid={Boolean(error)}
-        className="mt-1.5 h-11 w-full rounded-lg border bg-card px-3 text-sm"
-      />
-      {error ? <p className="mt-1 text-xs text-red-600">{error}</p> : null}
-    </div>
   );
 }

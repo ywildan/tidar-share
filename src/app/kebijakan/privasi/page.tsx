@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <PolicyLayout
+      activeLabel="Privasi"
       title="Kebijakan Privasi"
       updated="5 Desember 2025"
       intro="Kami mengumpulkan data sesedikit mungkin. Halaman ini menjelaskan data apa yang kami simpan, mengapa, dan hak Anda berdasarkan UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi."

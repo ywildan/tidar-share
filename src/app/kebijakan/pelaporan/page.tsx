@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function ReportPolicyPage() {
   return (
     <PolicyLayout
+      activeLabel="Pelaporan"
       title="Pelaporan & Takedown"
       updated="5 Desember 2025"
       intro="Kami menindaklanjuti laporan pelanggaran dalam 1×24 jam. Berikut cara melapor dan apa yang terjadi setelahnya."

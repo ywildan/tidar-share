@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Download, Eye, FileText, Heart, ShieldAlert } from "lucide-react";
+import { Download, Eye, FileText, Heart } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { MATERIAL_TYPE_LABEL, type MaterialType } from "@/lib/catalog";
 import { formatCount } from "@/lib/utils";
 import { MaterialActions } from "@/components/materials/material-actions";
 import { ViewPing } from "@/components/materials/view-ping";
+import { Alert } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { PageContainer } from "@/components/shell/page-container";
+import { initials } from "@/components/icons";
+import { Breadcrumbs } from "@/components/ui/page-header";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -89,15 +94,19 @@ export default async function MaterialDetailPage({ params }: Props) {
 
   if (!isSupabaseConfigured()) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-16 text-center sm:px-6">
-        <h1 className="text-xl font-semibold">Backend belum terhubung</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Halaman detail materi memerlukan Supabase. Lihat README untuk langkah
-          penyiapan.
-        </p>
-        <Link href="/materi" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
-          ← Kembali ke pencarian
-        </Link>
+      <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
+        <Alert variant="warning" title="Backend belum terhubung">
+          <p>
+            Halaman detail materi memerlukan Supabase. Lihat README untuk
+            langkah penyiapan.
+          </p>
+          <Link
+            href="/materi"
+            className="mt-2 inline-flex min-h-11 items-center font-semibold underline sm:min-h-0"
+          >
+            Kembali ke pencarian materi
+          </Link>
+        </Alert>
       </div>
     );
   }
@@ -135,72 +144,86 @@ export default async function MaterialDetailPage({ params }: Props) {
   const typeLabel = MATERIAL_TYPE_LABEL[material.type as MaterialType] ?? material.type;
   const sizeMb = (Number(material.file_size_bytes) / 1024 / 1024).toFixed(2);
 
+  const crumbs = [
+    { label: "Beranda", href: "/" },
+    ...(course?.prodi?.faculty
+      ? [
+          {
+            label: course.prodi.faculty.code,
+            href: `/fakultas/${course.prodi.faculty.code.toLowerCase()}`,
+          },
+          {
+            label: course.prodi.name,
+            href: `/fakultas/${course.prodi.faculty.code.toLowerCase()}/${course.prodi.code.toLowerCase()}`,
+          },
+        ]
+      : []),
+    { label: typeLabel },
+  ];
+
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <PageContainer>
       <ViewPing materialId={material.id} />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        {course?.prodi?.faculty ? (
-          <>
-            <span className="mx-2">/</span>
-            <Link
-              href={`/fakultas/${course.prodi.faculty.code.toLowerCase()}`}
-              className="hover:text-foreground hover:underline"
-            >
-              {course.prodi.faculty.code}
-            </Link>
-            <span className="mx-2">/</span>
-            <Link
-              href={`/fakultas/${course.prodi.faculty.code.toLowerCase()}/${course.prodi.code.toLowerCase()}`}
-              className="hover:text-foreground hover:underline"
-            >
-              {course.prodi.name}
-            </Link>
-          </>
-        ) : null}
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{typeLabel}</span>
-      </nav>
+      <Breadcrumbs items={crumbs} />
 
-      <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_320px]">
-        <article>
-          <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
-            {typeLabel}
-          </span>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-            {material.title}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {course?.name} · Semester {material.semester} · TA{" "}
-            {material.academic_year}
-            {material.lecturer_name ? ` · ${material.lecturer_name}` : ""}
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
-              <Download className="size-3.5" aria-hidden />
-              {formatCount(material.download_count)} unduhan
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Eye className="size-3.5" aria-hidden />
-              {formatCount(material.view_count)} dilihat
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Heart className="size-3.5" aria-hidden />
-              {formatCount(material.like_count)} suka
-            </span>
-          </div>
-
-          {material.description ? (
-            <div className="mt-6">
-              <h2 className="text-sm font-semibold">Deskripsi</h2>
-              <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                {material.description}
-              </p>
+      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-4">
+          <article className="rounded-2xl border bg-card p-5 shadow-xs sm:p-7">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="primary">{typeLabel}</Badge>
+              <span className="text-xs text-subtle">
+                diunggah{" "}
+                {new Date(material.created_at).toLocaleDateString("id-ID", {
+                  dateStyle: "medium",
+                })}
+              </span>
             </div>
-          ) : null}
+            <h1 className="mt-3 text-[clamp(1.5rem,1.2rem+1.6vw,2.25rem)] font-extrabold leading-tight text-foreground">
+              {material.title}
+            </h1>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-muted-foreground">
+              {course?.name ? (
+                <span className="font-semibold text-indigo-700">{course.name}</span>
+              ) : null}
+              <span aria-hidden className="text-faint">·</span>
+              <span>Semester {material.semester}</span>
+              <span aria-hidden className="text-faint">·</span>
+              <span>TA {material.academic_year}</span>
+              {material.lecturer_name ? (
+                <>
+                  <span aria-hidden className="text-faint">·</span>
+                  <span>{material.lecturer_name}</span>
+                </>
+              ) : null}
+            </p>
+
+            <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-xl border bg-border">
+              {[
+                { icon: Download, label: "Unduhan", value: formatCount(material.download_count) },
+                { icon: Eye, label: "Dilihat", value: formatCount(material.view_count) },
+                { icon: Heart, label: "Suka", value: formatCount(material.like_count) },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col items-center gap-0.5 bg-card px-2 py-3">
+                  <stat.icon className="size-4 text-faint" aria-hidden />
+                  <span className="text-[15px] font-extrabold tabular-nums text-foreground">
+                    {stat.value}
+                  </span>
+                  <span className="text-[11px] text-subtle">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+
+            {material.description ? (
+              <section className="mt-6">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-faint">
+                  Deskripsi
+                </h2>
+                <p className="mt-2 whitespace-pre-line text-body leading-relaxed text-muted-foreground">
+                  {material.description}
+                </p>
+              </section>
+            ) : null}
+          </article>
 
           <MaterialActions
             materialId={material.id}
@@ -210,81 +233,90 @@ export default async function MaterialDetailPage({ params }: Props) {
             signedIn={Boolean(user)}
           />
 
-          <div className="mt-8 rounded-xl border bg-card p-5">
-            <h2 className="text-sm font-semibold">Berkas</h2>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-lg bg-muted text-muted-foreground">
-                <FileText className="size-5" aria-hidden />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">
-                  {material.file_name_original}
-                </p>
-                <p className="text-xs text-muted-foreground">{sizeMb} MB</p>
-              </div>
-              <a
-                href={`/api/materials/${material.id}/download`}
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-              >
-                <Download className="size-4" aria-hidden />
-                Unduh
-              </a>
-            </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Unduhan memerlukan akun terverifikasi. Tautan unduhan bertanda
-              tangan dan kedaluwarsa dalam 5 menit.
+          <Alert variant="warning">
+            <p>
+              Materi diunggah oleh mahasiswa dan bukan materi resmi universitas.
+              Lisensi: <strong className="font-semibold">{material.license}</strong>.
+              Jika kamu pemilik hak cipta, gunakan tombol lapor atau halaman{" "}
+              <Link href="/kebijakan/pelaporan" className="font-semibold underline">
+                pelaporan
+              </Link>
+              .
             </p>
-          </div>
+          </Alert>
 
-          <div className="mt-6 rounded-lg border bg-accent/40 p-4 text-xs leading-relaxed text-muted-foreground">
-            <p className="flex items-start gap-2">
-              <ShieldAlert className="mt-0.5 size-4 shrink-0 text-accent-foreground" aria-hidden />
-              <span>
-                Materi diunggah oleh mahasiswa dan bukan materi resmi universitas.
-                Lisensi: <strong className="text-foreground">{material.license}</strong>.
-                Jika kamu pemilik hak cipta dan merasa dirugikan, gunakan tombol
-                lapor atau halaman{" "}
-                <Link href="/kebijakan/pelaporan" className="underline hover:text-foreground">
-                  pelaporan
-                </Link>
-                .
-              </span>
-            </p>
-          </div>
-        </article>
-
-        <aside className="space-y-4">
-          <div className="rounded-xl border bg-card p-5">
-            <h2 className="text-sm font-semibold">Kontributor</h2>
-            <p className="mt-2 font-medium">{uploader?.display_name ?? "Anonim"}</p>
-            <p className="text-xs text-muted-foreground">
-              {uploader?.prodi_name ?? "—"} · Angkatan {uploader?.angkatan ?? "—"}
-            </p>
-            <p className="mt-2 text-xs text-muted-foreground">
-              {uploader?.published_count ?? 0} materi tayang
-            </p>
-          </div>
-
-          <div className="rounded-xl border bg-card p-5">
-            <h2 className="text-sm font-semibold">Detail</h2>
-            <dl className="mt-3 space-y-2 text-sm">
+          <section className="rounded-2xl border bg-card p-5 shadow-xs">
+            <h2 className="text-[11px] font-bold uppercase tracking-wider text-faint">
+              Meta materi
+            </h2>
+            <dl className="mt-2 text-sm">
+              <Row label="Fakultas" value={course?.prodi?.faculty?.name ?? "—"} />
+              <Row label="Program studi" value={course?.prodi?.name ?? "—"} />
+              <Row label="Mata kuliah" value={course?.name ?? "—"} />
               <Row label="Jenis" value={typeLabel} />
               <Row label="Semester" value={String(material.semester)} />
               <Row label="Tahun akademik" value={material.academic_year} />
               <Row label="Lisensi" value={material.license} />
             </dl>
+          </section>
+        </div>
+
+        <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
+          <div className="rounded-2xl border border-indigo-200 bg-primary-soft p-5">
+            <span className="grid size-10 place-items-center rounded-xl bg-card text-indigo-600 shadow-xs">
+              <FileText className="size-5" aria-hidden />
+            </span>
+            <p className="mt-3 break-all text-sm font-bold leading-snug text-foreground">
+              {material.file_name_original}
+            </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              PDF/berkas · {sizeMb} MB
+            </p>
+            <a
+              href={`/api/materials/${material.id}/download`}
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary-strong active:scale-[0.99]"
+            >
+              <Download className="size-4" aria-hidden />
+              Unduh berkas
+            </a>
+            <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+              Perlu akun terverifikasi. Tautan bertanda tangan, kedaluwarsa 5
+              menit.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border bg-card p-5 shadow-xs">
+            <h2 className="text-[11px] font-bold uppercase tracking-wider text-faint">
+              Kontributor
+            </h2>
+            <div className="mt-2.5 flex items-center gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-extrabold text-white">
+                {initials(uploader?.display_name ?? "Anonim")}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-foreground">
+                  {uploader?.display_name ?? "Anonim"}
+                </p>
+                <p className="truncate text-xs text-subtle">
+                  {uploader?.prodi_name ?? "—"} · Angkatan {uploader?.angkatan ?? "—"}
+                </p>
+              </div>
+            </div>
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-teal-bg px-2.5 py-1 text-[11px] font-bold text-teal">
+              {uploader?.published_count ?? 0} materi tayang
+            </p>
           </div>
         </aside>
       </div>
-    </div>
+    </PageContainer>
   );
 }
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-3">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-medium">{value}</dd>
+    <div className="flex items-start justify-between gap-3 border-b py-2.5 last:border-b-0 last:pb-0">
+      <dt className="text-subtle">{label}</dt>
+      <dd className="text-right font-semibold text-foreground">{value}</dd>
     </div>
   );
 }

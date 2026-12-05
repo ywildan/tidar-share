@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function GuidelinesPage() {
   return (
     <PolicyLayout
+      activeLabel="Pedoman"
       title="Pedoman Komunitas"
       updated="5 Desember 2025"
       intro="TidarShare hidup dari kontribusi sukarela. Pedoman ini menjaga kualitas materi dan suasana yang aman bagi semua mahasiswa."

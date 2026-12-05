@@ -1,27 +1,35 @@
 import Link from "next/link";
+import { Compass, Search } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { PageContainer } from "@/components/shell/page-container";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-24 text-center sm:px-6">
-      <p className="text-sm font-semibold text-primary">404</p>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">Halaman tidak ditemukan</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Mungkin tautannya salah, atau materinya sudah diturunkan.
-      </p>
-      <div className="mt-6 flex justify-center gap-3">
-        <Link
-          href="/"
-          className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-        >
-          Ke beranda
-        </Link>
-        <Link
-          href="/materi"
-          className="rounded-lg border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
-        >
-          Cari materi
-        </Link>
+    <PageContainer className="max-w-xl">
+      <div className="rounded-2xl border bg-card p-6 shadow-xs sm:p-8">
+        <span className="grid size-12 place-items-center rounded-2xl bg-primary-soft text-accent-foreground">
+          <Compass className="size-6" aria-hidden />
+        </span>
+        <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-faint">
+          Galat 404
+        </p>
+        <h1 className="mt-1 text-h1 font-extrabold text-foreground">
+          Halaman tidak ditemukan
+        </h1>
+        <p className="mt-2 text-small leading-relaxed text-muted-foreground">
+          Tautan ini mungkin salah, atau materinya sudah diturunkan moderator.
+          Coba cari dari awal.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link href="/materi" className={buttonVariants({ variant: "primary" })}>
+            <Search className="size-4" aria-hidden />
+            Cari materi
+          </Link>
+          <Link href="/" className={buttonVariants({ variant: "secondary" })}>
+            Ke beranda
+          </Link>
+        </div>
       </div>
-    </div>
+    </PageContainer>
   );
 }
