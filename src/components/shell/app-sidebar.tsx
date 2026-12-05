@@ -48,7 +48,7 @@ function NavLink({ item, onNavigate }: { item: Item; onNavigate: () => void }) {
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-small font-semibold transition-[background-color,color,box-shadow] duration-150",
+        "group relative flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-small font-semibold transition-[background-color,color,box-shadow] duration-150 sm:min-h-10",
         active
           ? "bg-background text-accent-foreground shadow-inset-sm"
           : "text-muted-foreground hover:bg-white/50 hover:text-foreground hover:shadow-raised",
@@ -97,7 +97,7 @@ function SearchTrigger() {
       type="button"
       onClick={() => setSearchOpen(true)}
       aria-label="Buka pencarian materi (pintasan Ctrl+K)"
-      className="group mt-3 flex h-10 w-full items-center gap-2.5 rounded-lg bg-background px-3 text-subtle shadow-inset-sm transition-shadow hover:shadow-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-400/70"
+      className="group mt-3 flex h-11 w-full items-center gap-2.5 rounded-lg border border-control-border bg-background px-3 text-subtle shadow-inset-sm transition-[box-shadow,border-color] hover:border-control-border-hover hover:shadow-inset sm:h-10"
     >
       <Search className="size-4 shrink-0" aria-hidden />
       <span className="text-small font-medium">Cari materi…</span>
@@ -247,7 +247,7 @@ function SidebarContent({ onNavigate }: { onNavigate: () => void }) {
               <form action={signOut}>
                 <button
                   type="submit"
-                  className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-[11px] font-semibold text-subtle transition-shadow hover:text-foreground hover:shadow-raised"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[11px] font-semibold text-subtle transition-shadow hover:text-foreground hover:shadow-raised sm:min-h-8"
                 >
                   <LogOut className="size-3.5" aria-hidden />
                   Keluar
@@ -266,7 +266,7 @@ function SidebarContent({ onNavigate }: { onNavigate: () => void }) {
             <Link
               href="/masuk"
               onClick={onNavigate}
-              className="mt-2.5 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-card text-xs font-bold text-accent-foreground shadow-[3px_3px_7px_rgb(163_177_198/0.5),-3px_-3px_7px_rgb(255_255_255/0.95)] transition-shadow hover:text-indigo-600 active:shadow-inset"
+              className="mt-2.5 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-control-border bg-card text-xs font-bold text-accent-foreground shadow-[3px_3px_7px_rgb(163_177_198/0.5),-3px_-3px_7px_rgb(255_255_255/0.95)] transition-[box-shadow,border-color] hover:border-control-border-hover hover:text-indigo-600 active:shadow-inset"
             >
               <LogIn className="size-3.5" aria-hidden />
               Masuk ke akun
@@ -349,7 +349,7 @@ export function AppSidebar() {
             type="button"
             onClick={() => setNavOpen(false)}
             aria-label="Tutup menu"
-            className="absolute right-3 top-5 z-10 grid size-9 place-items-center rounded-lg bg-background text-subtle shadow-[2px_2px_5px_rgb(163_177_198/0.5),-2px_-2px_5px_rgb(255_255_255/0.9)] transition-shadow hover:text-foreground active:shadow-inset"
+            className="absolute right-3 top-5 z-10 grid size-11 place-items-center rounded-lg border border-control-border bg-background text-subtle shadow-[2px_2px_5px_rgb(163_177_198/0.5),-2px_-2px_5px_rgb(255_255_255/0.9)] transition-shadow hover:text-foreground active:shadow-inset sm:size-10"
           >
             <X className="size-5" aria-hidden />
           </button>
@@ -369,11 +369,11 @@ export function AppSidebar() {
           onClick={() => setNavOpen(true)}
           aria-label="Buka menu navigasi"
           aria-expanded={navOpen}
-          className="grid size-10 place-items-center rounded-lg bg-card text-muted-foreground shadow-sm transition-shadow hover:text-foreground active:shadow-inset"
+          className="grid size-11 place-items-center rounded-lg border border-control-border bg-card text-muted-foreground shadow-sm transition-shadow hover:text-foreground active:shadow-inset"
         >
           <Menu className="size-5" aria-hidden />
         </button>
-        <Link href="/" className="flex items-center gap-2 rounded-lg py-1 pr-2">
+        <Link href="/" className="flex min-h-11 items-center gap-2 rounded-lg py-1 pr-2">
           <TidarMark className="size-8 rounded-[10px]" />
           <span className="text-[15px] font-extrabold tracking-tight text-foreground">
             TidarShare
@@ -384,7 +384,7 @@ export function AppSidebar() {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Cari materi"
-            className="grid size-10 place-items-center rounded-lg bg-card text-muted-foreground shadow-sm transition-shadow hover:text-foreground active:shadow-inset"
+            className="grid size-11 place-items-center rounded-lg border border-control-border bg-card text-muted-foreground shadow-sm transition-shadow hover:text-foreground active:shadow-inset"
           >
             <Search className="size-[18px]" aria-hidden />
           </button>
@@ -392,14 +392,14 @@ export function AppSidebar() {
             <Link
               href="/dashboard"
               aria-label="Buka dashboard"
-              className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-extrabold text-white shadow-sm"
+              className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-extrabold text-white shadow-sm"
             >
               {initials(session.displayName)}
             </Link>
           ) : (
             <Link
               href="/masuk"
-              className="inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-sm font-bold text-primary-foreground shadow-primary active:shadow-primary-inset"
+              className="inline-flex min-h-11 items-center rounded-lg bg-primary px-3 text-sm font-bold text-primary-foreground shadow-primary active:shadow-primary-inset"
             >
               Masuk
             </Link>

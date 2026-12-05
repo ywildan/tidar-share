@@ -159,7 +159,7 @@ export function UploadForm({
         </label>
         <label
           htmlFor="file"
-          className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl bg-background px-4 py-7 text-center shadow-inset transition-shadow hover:shadow-inset-deep has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+          className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-control-border bg-background px-4 py-7 text-center shadow-inset transition-[box-shadow,border-color] hover:border-control-border-hover hover:shadow-inset-deep has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
         >
           <span className="grid size-11 place-items-center rounded-full bg-card text-indigo-600 shadow-sm">
             <FileUp className="size-5" aria-hidden />

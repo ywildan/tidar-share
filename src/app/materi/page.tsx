@@ -89,7 +89,7 @@ export default async function SearchPage({ searchParams }: Props) {
               type="search"
               defaultValue={sp.q ?? ""}
               placeholder="Judul, mata kuliah, tag, atau nama dosen"
-              className="h-12 w-full rounded-xl bg-background pl-11 pr-4 text-base text-foreground shadow-inset placeholder:text-subtle transition-shadow hover:shadow-inset-deep focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-400/70"
+              className="h-12 w-full rounded-xl border border-control-border bg-background pl-11 pr-4 text-base text-foreground shadow-inset placeholder:text-subtle transition-[box-shadow,border-color] hover:shadow-inset-deep focus:border-primary"
             />
           </div>
           <Button type="submit" size="lg" className="shrink-0 rounded-xl">
@@ -188,7 +188,7 @@ export default async function SearchPage({ searchParams }: Props) {
               key={chip.key}
               href={chip.href}
               aria-label={`Hapus filter ${chip.label}`}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-primary-soft px-3 text-xs font-semibold text-accent-foreground shadow-[inset_2px_2px_4px_rgb(163_177_198/0.45),inset_-2px_-2px_4px_rgb(255_255_255/0.85)] transition-shadow hover:shadow-inset"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-indigo-300 bg-primary-soft px-3 text-xs font-semibold text-accent-foreground shadow-[inset_2px_2px_4px_rgb(163_177_198/0.45),inset_-2px_-2px_4px_rgb(255_255_255/0.85)] transition-shadow hover:shadow-inset sm:min-h-8"
             >
               {chip.label}
               <X className="size-3.5" aria-hidden />
@@ -247,7 +247,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {page > 1 ? (
             <Link
               href={buildHref(sp, page - 1)}
-              className="inline-flex min-h-11 items-center rounded-lg bg-card px-3.5 font-medium shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-lg border border-control-border bg-card px-3.5 font-medium shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
             >
               Sebelumnya
             </Link>
@@ -269,7 +269,7 @@ export default async function SearchPage({ searchParams }: Props) {
                     "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 font-semibold transition-shadow sm:min-h-9 sm:min-w-9",
                     p === page
                       ? "bg-primary text-primary-foreground shadow-primary"
-                      : "bg-card shadow-raised hover:shadow-md active:shadow-inset",
+                      : "border border-control-border bg-card shadow-raised hover:shadow-md active:shadow-inset",
                   )}
                 >
                   {p}
@@ -279,7 +279,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {page < totalPages ? (
             <Link
               href={buildHref(sp, page + 1)}
-              className="inline-flex min-h-11 items-center rounded-lg bg-card px-3.5 font-medium shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-lg border border-control-border bg-card px-3.5 font-medium shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
             >
               Berikutnya
             </Link>

@@ -13,11 +13,15 @@ const SUPABASE_ORIGIN =
 
 const nextConfig: NextConfig = {
   /*
-   * Pratinjau berjalan di domain sandbox (bukan localhost), jadi HMR dan
-   * aset /_next/* datang dari origin lain. Izinkan host pratinjau agar
-   * peringatan cross-origin tidak memblokir apa pun di mode dev.
+   * Origin tambahan untuk aset /_next/* saat mode dev di belakang proxy
+   * (tunnel/pratinjau). SENGAJA lewat variabel lingkungan: jangan tanam
+   * domain sandbox di repositori. Contoh:
+   *   NEXT_DEV_ORIGINS="abc123.e2b.app,tunnel.example " npm run dev
    */
-  allowedDevOrigins: ["*.e2b.app", "localhost", "127.0.0.1"],
+  allowedDevOrigins: (process.env.NEXT_DEV_ORIGINS ?? "")
+    .split(",")
+    .map((host) => host.trim())
+    .filter(Boolean),
   async rewrites() {
     return [
       {

@@ -424,7 +424,7 @@ function ReportList({ reports }: { reports: ReportItem[] }) {
                     href={`/materi/${r.materialId}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-card px-4 text-sm font-semibold shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-control-border bg-card px-4 text-sm font-semibold shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
                   >
                     <ExternalLink className="size-4" aria-hidden />
                     Lihat materi

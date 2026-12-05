@@ -18,8 +18,11 @@
  * Aksen tetap indigo untuk tindakan dan tautan; amber sangat hemat untuk
  * sorotan. Tipografi: Manrope Variable (self-host lewat Fontsource).
  *
- * Kontras: teks ≥ 4.5:1 di atas kanvas dan permukaan cekung; indikator fokus
- * cincin indigo 2px di luar bayangan sehingga tetap terlihat.
+ * Kontras: teks ≥ 4.5:1 di atas kanvas dan permukaan cekung. Nuansa empuk
+ * dipertahankan lewat bayangan, tetapi SETIAP kontrol interaktif (input,
+ * select, textarea, tombol sekunder) tetap punya border 1px
+ * --color-control-border (≥3:1) agar batasnya lolos WCAG 1.4.11.
+ * Indikator fokus memakai outline 2px (bukan ring/box-shadow).
  */
 @theme {
   /* ---------------------------------------------------------------- font */
@@ -96,6 +99,14 @@
   /* Garis "rambut" hanya untuk pemisah tipis di dalam cekungan. */
   --color-border: #d3dce7;
   --color-border-strong: #c4cfdc;
+  /*
+   * Batas kontrol interaktif wajib ≥3:1 terhadap kanvas (WCAG 1.4.11).
+   * #64748b = 4.08:1 di kanvas #e9eef5 dan 3.79:1 di atas permukaan
+   * cekung #dfe6ef. Warna "rambut" di atas jauh di bawah ambang itu,
+   * jadi kontrol memakai token ini, bukan --color-border.
+   */
+  --color-control-border: #64748b;
+  --color-control-border-hover: #475569;
 
   --color-primary: #4f46e5;
   --color-primary-foreground: #ffffff;
@@ -183,6 +194,29 @@
   * {
     border-color: var(--color-border);
   }
+  /*
+   * Satu sistem fokus global: outline indigo 2px di luar bayangan.
+   * Sengaja outline, BUKAN ring: `ring` di Tailwind adalah box-shadow,
+   * sehingga utility shadow-* kustom (soft UI) menimpanya dan indikator
+   * fokus hilang. Outline tidak terpengaruh box-shadow.
+   *
+   * Diletakkan setelah reset utility Tailwind dan dengan kekhususan
+   * :focus-visible, jadi `focus:outline-none` pada satu komponen pun tidak
+   * bisa mematikan indikator fokus keyboard.
+   */
+  :focus-visible,
+  .on-dark :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  /*
+   * Di panel gelap (hero) cincin indigo-600 hanya 2,98:1 di atas
+   * navy-900 — di bawah ambang 3:1. Pakai indigo-300 (9,39:1).
+   */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-indigo-300);
+  }
   html {
     -webkit-text-size-adjust: 100%;
   }
@@ -206,11 +240,6 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-  /* Satu sistem fokus global: cincin indigo 2px di luar bayangan. */
-  :focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
   }
   ::selection {
     background: var(--color-indigo-200);

@@ -98,7 +98,7 @@ function ShellFooter() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-8 items-center hover:text-foreground hover:underline"
+                className="inline-flex min-h-11 items-center hover:text-foreground hover:underline sm:min-h-8"
               >
                 {link.label}
               </Link>

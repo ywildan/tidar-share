@@ -58,7 +58,7 @@ export default async function HomePage() {
       {/* ---------------------------------------------- sorotan + pencarian */}
       <section className="grid gap-4 lg:grid-cols-[1fr_320px]">
         {/* Hero: panel gelap yang ditekan ke dalam kanvas, dengan cahaya lembut. */}
-        <div className="bg-aurora relative overflow-hidden rounded-3xl bg-navy-900 px-5 py-8 text-white shadow-inset-deep ring-1 ring-white/40 sm:px-8 sm:py-10">
+        <div className="on-dark bg-aurora relative overflow-hidden rounded-3xl bg-navy-900 px-5 py-8 text-white shadow-inset-deep ring-1 ring-white/40 sm:px-8 sm:py-10">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-indigo-400/20 blur-3xl"
@@ -95,7 +95,7 @@ export default async function HomePage() {
                   name="q"
                   type="search"
                   placeholder="Cari “Statistika”, “soal UAS”, nama dosen…"
-                  className="h-12 w-full rounded-xl bg-white/95 pl-11 pr-4 text-base text-foreground shadow-[inset_3px_3px_8px_rgb(163_177_198/0.45),inset_-3px_-3px_8px_rgb(255_255_255/0.9)] placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-indigo-400/70"
+                  className="h-12 w-full rounded-xl border border-navy-200 bg-white/95 pl-11 pr-4 text-base text-foreground shadow-[inset_3px_3px_8px_rgb(163_177_198/0.45),inset_-3px_-3px_8px_rgb(255_255_255/0.9)] placeholder:text-subtle"
                 />
               </div>
               <button
@@ -115,7 +115,7 @@ export default async function HomePage() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex min-h-8 items-center rounded-full bg-white/[0.06] px-3 text-xs font-semibold text-navy-100 shadow-[inset_1px_1px_2px_rgb(0_0_0/0.3),inset_-1px_-1px_2px_rgb(255_255_255/0.07)] transition-colors hover:bg-white/15 hover:text-white"
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/[0.06] px-3 text-xs font-semibold text-navy-100 shadow-[inset_1px_1px_2px_rgb(0_0_0/0.3),inset_-1px_-1px_2px_rgb(255_255_255/0.07)] transition-colors hover:bg-white/15 hover:text-white sm:min-h-8"
                 >
                   {link.label}
                 </Link>
@@ -176,7 +176,7 @@ export default async function HomePage() {
                 Satu unggahan bisa menyelamatkan satu angkatan.
               </span>
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-700">
+            <span className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-indigo-700 sm:min-h-0">
               Mulai unggah
               <ArrowUpRight
                 className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -200,7 +200,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/fakultas"
-            className="inline-flex min-h-9 items-center gap-1 rounded-md text-small font-bold text-indigo-700 hover:underline"
+            className="inline-flex min-h-11 items-center gap-1 rounded-md text-small font-bold text-indigo-700 hover:underline sm:min-h-9"
           >
             Semua fakultas
             <ArrowRight className="size-4" aria-hidden />
@@ -253,7 +253,7 @@ export default async function HomePage() {
             </h2>
             <Link
               href="/materi"
-              className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline"
+              className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline sm:min-h-8"
             >
               Lihat semua
               <ArrowRight className="size-3.5" aria-hidden />
@@ -284,7 +284,7 @@ export default async function HomePage() {
             </h2>
             <Link
               href="/materi?sort=downloads"
-              className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline"
+              className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline sm:min-h-8"
             >
               Urutkan unduhan
               <ArrowRight className="size-3.5" aria-hidden />
@@ -346,7 +346,7 @@ export default async function HomePage() {
           </p>
           <Link
             href="/kebijakan/hak-cipta"
-            className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-bold text-warning underline"
+            className="mt-3 inline-flex min-h-11 items-center gap-1 text-xs font-bold text-warning underline sm:min-h-9"
           >
             Baca kebijakan
             <ArrowRight className="size-3.5" aria-hidden />

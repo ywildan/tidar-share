@@ -97,7 +97,7 @@ export function AuthStage({
         <div className="mx-auto w-full max-w-sm rounded-3xl bg-card p-6 shadow-lg sm:p-8">
           <Link
             href="/"
-            className="mb-6 inline-flex items-center gap-1.5 text-small font-semibold text-subtle hover:text-foreground"
+            className="mb-6 inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-subtle hover:text-foreground sm:min-h-0"
           >
             <ArrowLeft className="size-4" aria-hidden />
             Kembali ke pustaka

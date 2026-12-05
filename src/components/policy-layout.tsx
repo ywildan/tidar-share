@@ -47,8 +47,8 @@ export function PolicyLayout({
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "flex min-h-10 items-center rounded-lg bg-background px-3 text-small font-semibold text-accent-foreground shadow-inset-sm"
-                          : "flex min-h-10 items-center rounded-lg px-3 text-small font-medium text-muted-foreground transition-[background-color,box-shadow] hover:bg-white/50 hover:text-foreground hover:shadow-raised"
+                          ? "flex min-h-11 items-center rounded-lg bg-background px-3 text-small font-semibold text-accent-foreground shadow-inset-sm sm:min-h-10"
+                          : "flex min-h-11 items-center rounded-lg px-3 text-small font-medium text-muted-foreground transition-[background-color,box-shadow] hover:bg-white/50 hover:text-foreground hover:shadow-raised sm:min-h-10"
                       }
                     >
                       {link.label}

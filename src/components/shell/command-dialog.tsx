@@ -87,7 +87,7 @@ export function CommandDialog() {
           }}
           className="flex items-center gap-3 px-4 pb-1 pt-2"
         >
-          <div className="flex h-12 flex-1 items-center gap-3 rounded-xl bg-background px-3.5 shadow-inset">
+          <div className="flex h-12 flex-1 items-center gap-3 rounded-xl border border-control-border bg-background px-3.5 shadow-inset transition-[border-color,box-shadow] focus-within:border-primary focus-within:shadow-inset-deep">
             <Search className="size-5 shrink-0 text-faint" aria-hidden />
             <input
               ref={inputRef}
@@ -96,14 +96,14 @@ export function CommandDialog() {
               type="search"
               placeholder="Cari judul, mata kuliah, atau dosen…"
               aria-label="Kata kunci pencarian"
-              className="h-full w-full bg-transparent text-base text-foreground placeholder:text-subtle focus:outline-none"
+              className="h-full w-full rounded-lg bg-transparent text-base text-foreground placeholder:text-subtle"
             />
           </div>
           <button
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label="Tutup pencarian"
-            className="grid size-9 shrink-0 place-items-center rounded-lg bg-background text-faint shadow-sm transition-shadow hover:text-foreground active:shadow-inset"
+            className="grid size-11 shrink-0 place-items-center rounded-lg border border-control-border bg-background text-faint shadow-sm transition-shadow hover:text-foreground active:shadow-inset"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -138,7 +138,7 @@ export function CommandDialog() {
                 key={s.href}
                 href={s.href}
                 onClick={() => setSearchOpen(false)}
-                className="inline-flex min-h-9 items-center rounded-full bg-background px-3 text-xs font-semibold text-muted-foreground shadow-inset transition-shadow hover:text-accent-foreground"
+                className="inline-flex min-h-11 items-center rounded-full border border-control-border bg-background px-3 text-xs font-semibold text-muted-foreground shadow-inset transition-shadow hover:text-accent-foreground sm:min-h-9"
               >
                 {s.label}
               </Link>
