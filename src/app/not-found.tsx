@@ -1,24 +1,20 @@
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-24 text-center sm:px-6">
-      <p className="text-sm font-semibold text-primary">404</p>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">Halaman tidak ditemukan</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Mungkin tautannya salah, atau materinya sudah diturunkan.
+    <div className="mx-auto w-full max-w-xl px-4 py-20 sm:px-6">
+      <p className="font-serif text-display font-semibold text-primary-strong">404</p>
+      <h1 className="mt-2 font-serif text-h1 font-semibold">Halaman tidak ditemukan</h1>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        Tautan ini mungkin salah, atau materinya sudah diturunkan oleh
+        moderator. Coba cari dari awal.
       </p>
-      <div className="mt-6 flex justify-center gap-3">
-        <Link
-          href="/"
-          className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-        >
+      <div className="mt-6 flex flex-wrap gap-2">
+        <Link href="/" className={buttonVariants({ variant: "primary" })}>
           Ke beranda
         </Link>
-        <Link
-          href="/materi"
-          className="rounded-lg border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
-        >
+        <Link href="/materi" className={buttonVariants({ variant: "secondary" })}>
           Cari materi
         </Link>
       </div>

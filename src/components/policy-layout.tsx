@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PageHeader } from "@/components/ui/page-header";
 
 export function PolicyLayout({
   title,
@@ -13,21 +13,17 @@ export function PolicyLayout({
 }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{title}</span>
-      </nav>
+      <PageHeader
+        breadcrumbs={[
+          { label: "Beranda", href: "/" },
+          { label: title },
+        ]}
+        title={title}
+        description={`Terakhir diperbarui: ${updated}`}
+      />
+      <p className="mt-4 text-base leading-relaxed text-muted-foreground">{intro}</p>
 
-      <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
-      </h1>
-      <p className="mt-1 text-xs text-muted-foreground">Terakhir diperbarui: {updated}</p>
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{intro}</p>
-
-      <div className="prose-tidar mt-6 space-y-4 text-sm leading-relaxed [&_h2]:mt-8 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-foreground [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&_p]:text-muted-foreground">
+      <div className="mt-6 border-t pt-6 text-sm leading-relaxed [&_a]:font-medium [&_a]:text-primary-strong [&_a]:underline [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-h2 [&_h2]:font-semibold [&_h2]:text-foreground [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_p]:text-muted-foreground [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
         {children}
       </div>
 
