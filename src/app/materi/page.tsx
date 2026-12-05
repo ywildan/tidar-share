@@ -332,7 +332,10 @@ async function searchMaterialsExtended(
   let query = supabase
     .from("materials")
     .select(
-      "id, title, description, type, academic_year, semester, lecturer_name, download_count, like_count, created_at, course:courses(id, name, prodi_id), uploader:users(display_name, angkatan)",
+      // Sama seperti searchMaterials: `users` ditolak RLS untuk pengunjung
+      // (nama pengunggah jadi null), dan embed tanpa petunjuk FK ambigu
+      // karena `materials` punya dua foreign key ke users.
+      "id, title, description, type, academic_year, semester, lecturer_name, download_count, like_count, created_at, course:courses(id, name, prodi_id), uploader:public_profiles!materials_uploader_id_fkey(display_name, angkatan)",
       { count: "exact" },
     )
     .eq("status", "published");
