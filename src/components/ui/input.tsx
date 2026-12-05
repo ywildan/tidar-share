@@ -5,8 +5,12 @@ type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   icon?: React.ReactNode;
 };
 
+/**
+ * Kolom input cekung: medan tertekan ke dalam kanvas, tanpa garis tepi.
+ * Saat fokus, cincin indigo tipis muncul di dalam cekungan.
+ */
 const inputClass =
-  "h-11 w-full rounded-md border border-border-strong bg-card px-3.5 text-base text-foreground shadow-xs placeholder:text-subtle transition-[border-color,box-shadow] hover:border-slate-300 focus:border-primary focus:shadow-[0_0_0_3px_var(--color-indigo-100)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger aria-invalid:focus:shadow-[0_0_0_3px_var(--color-danger-bg)] sm:text-sm";
+  "h-11 w-full rounded-md bg-background px-3.5 text-base text-foreground shadow-inset-sm placeholder:text-subtle transition-shadow hover:shadow-inset focus:shadow-inset focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-400/70 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-inset aria-invalid:ring-danger/70 sm:text-sm";
 
 function Input({ className, icon, ...props }: InputProps) {
   if (!icon) {

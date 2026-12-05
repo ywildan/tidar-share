@@ -168,7 +168,7 @@ export default async function MaterialDetailPage({ params }: Props) {
 
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
-          <article className="rounded-2xl border bg-card p-5 shadow-xs sm:p-7">
+          <article className="rounded-2xl bg-card p-5 shadow-sm sm:p-7">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">{typeLabel}</Badge>
               <span className="text-xs text-subtle">
@@ -197,13 +197,13 @@ export default async function MaterialDetailPage({ params }: Props) {
               ) : null}
             </p>
 
-            <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-xl border bg-border">
+            <div className="mt-4 grid grid-cols-3 gap-2">
               {[
                 { icon: Download, label: "Unduhan", value: formatCount(material.download_count) },
                 { icon: Eye, label: "Dilihat", value: formatCount(material.view_count) },
                 { icon: Heart, label: "Suka", value: formatCount(material.like_count) },
               ].map((stat) => (
-                <div key={stat.label} className="flex flex-col items-center gap-0.5 bg-card px-2 py-3">
+                <div key={stat.label} className="flex flex-col items-center gap-0.5 rounded-xl bg-background px-2 py-3 shadow-inset">
                   <stat.icon className="size-4 text-faint" aria-hidden />
                   <span className="text-[15px] font-extrabold tabular-nums text-foreground">
                     {stat.value}
@@ -245,7 +245,7 @@ export default async function MaterialDetailPage({ params }: Props) {
             </p>
           </Alert>
 
-          <section className="rounded-2xl border bg-card p-5 shadow-xs">
+          <section className="rounded-2xl bg-card p-5 shadow-sm">
             <h2 className="text-[11px] font-bold uppercase tracking-wider text-faint">
               Meta materi
             </h2>
@@ -262,8 +262,8 @@ export default async function MaterialDetailPage({ params }: Props) {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
-          <div className="rounded-2xl border border-indigo-200 bg-primary-soft p-5">
-            <span className="grid size-10 place-items-center rounded-xl bg-card text-indigo-600 shadow-xs">
+          <div className="rounded-2xl bg-primary-soft p-5 shadow-sm">
+            <span className="grid size-10 place-items-center rounded-xl bg-card text-indigo-600 shadow-raised">
               <FileText className="size-5" aria-hidden />
             </span>
             <p className="mt-3 break-all text-sm font-bold leading-snug text-foreground">
@@ -274,7 +274,7 @@ export default async function MaterialDetailPage({ params }: Props) {
             </p>
             <a
               href={`/api/materials/${material.id}/download`}
-              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary-strong active:scale-[0.99]"
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground shadow-primary transition-[background-color,box-shadow] hover:bg-indigo-500 active:shadow-primary-inset"
             >
               <Download className="size-4" aria-hidden />
               Unduh berkas
@@ -285,7 +285,7 @@ export default async function MaterialDetailPage({ params }: Props) {
             </p>
           </div>
 
-          <div className="rounded-2xl border bg-card p-5 shadow-xs">
+          <div className="rounded-2xl bg-card p-5 shadow-sm">
             <h2 className="text-[11px] font-bold uppercase tracking-wider text-faint">
               Kontributor
             </h2>
@@ -302,7 +302,7 @@ export default async function MaterialDetailPage({ params }: Props) {
                 </p>
               </div>
             </div>
-            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-teal-bg px-2.5 py-1 text-[11px] font-bold text-teal">
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-teal-bg px-2.5 py-1 text-[11px] font-bold text-teal shadow-[inset_1.5px_1.5px_3px_rgb(163_177_198/0.45),inset_-1.5px_-1.5px_3px_rgb(255_255_255/0.85)]">
               {uploader?.published_count ?? 0} materi tayang
             </p>
           </div>
@@ -314,7 +314,7 @@ export default async function MaterialDetailPage({ params }: Props) {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-3 border-b py-2.5 last:border-b-0 last:pb-0">
+    <div className="flex items-start justify-between gap-3 border-b border-white/60 py-2.5 last:border-b-0 last:pb-0">
       <dt className="text-subtle">{label}</dt>
       <dd className="text-right font-semibold text-foreground">{value}</dd>
     </div>

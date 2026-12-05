@@ -22,8 +22,8 @@ export default function HomeLoading() {
       </div>
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         {[0, 1].map((col) => (
-          <div key={col} className="overflow-hidden rounded-2xl border bg-card">
-            <div className="border-b px-5 py-4">
+          <div key={col} className="overflow-hidden rounded-2xl bg-card shadow-sm">
+            <div className="px-5 pb-2 pt-4">
               <Skeleton className="h-4 w-32" />
             </div>
             <RowsSkeleton count={4} />

@@ -105,7 +105,7 @@ export default async function DashboardPage() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl border bg-card px-4 py-3.5 shadow-xs"
+            className="rounded-xl bg-card px-4 py-3.5 shadow-sm"
           >
             <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">
               {stat.label}
@@ -119,8 +119,8 @@ export default async function DashboardPage() {
 
       <div className="mt-6 grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
-          <section className="overflow-hidden rounded-2xl border bg-card shadow-xs">
-            <div className="flex items-center justify-between gap-3 border-b px-5 py-3.5">
+          <section className="overflow-hidden rounded-2xl bg-card shadow-sm">
+            <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-4">
               <h2 className="text-[15px] font-bold text-foreground">Materi saya</h2>
               <span className="text-xs text-subtle">{rows.length} total</span>
             </div>
@@ -139,7 +139,7 @@ export default async function DashboardPage() {
                 </EmptyState>
               </div>
             ) : (
-              <ul className="divide-y divide-border/80">
+              <ul className="mx-2 mb-2 rounded-xl bg-background py-1 shadow-inset">
                 {rows.map((m) => {
                   const meta = STATUS_META[m.status] ?? {
                     variant: "secondary" as const,
@@ -148,7 +148,7 @@ export default async function DashboardPage() {
                   };
                   const StatusIcon = meta.Icon;
                   return (
-                    <li key={m.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
+                    <li key={m.id} className="flex flex-wrap items-center gap-3 rounded-lg px-3 py-3 transition-shadow hover:bg-card hover:shadow-raised">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-foreground">
                           {m.title}
@@ -190,9 +190,9 @@ export default async function DashboardPage() {
 
           <section
             id="disimpan"
-            className="scroll-mt-20 overflow-hidden rounded-2xl border bg-card shadow-xs"
+            className="scroll-mt-20 overflow-hidden rounded-2xl bg-card shadow-sm"
           >
-            <div className="flex items-center gap-2 border-b px-5 py-3.5">
+            <div className="flex items-center gap-2 px-5 pb-2 pt-4">
               <Bookmark className="size-4 text-indigo-600" aria-hidden />
               <h2 className="text-[15px] font-bold text-foreground">Disimpan</h2>
             </div>
@@ -203,14 +203,14 @@ export default async function DashboardPage() {
                 pada halaman materi untuk menemukannya kembali di sini.
               </p>
             ) : (
-              <ul className="divide-y divide-border/80">
+              <ul className="mx-2 mb-2 rounded-xl bg-background py-1 shadow-inset">
                 {(saved ?? []).map((b) => {
                   const m = b.material as unknown as
                     | { id: string; title: string; type: string; status: string }
                     | null;
                   if (!m) return null;
                   return (
-                    <li key={m.id} className="flex items-center gap-3 px-5 py-3">
+                    <li key={m.id} className="flex items-center gap-3 rounded-lg px-3 py-3 transition-shadow hover:bg-card hover:shadow-raised">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-foreground">
                           {m.title}
@@ -238,8 +238,8 @@ export default async function DashboardPage() {
         </div>
 
         <aside className="space-y-4">
-          <section className="overflow-hidden rounded-2xl border bg-card shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5">
+          <section className="overflow-hidden rounded-2xl bg-card shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 pb-2 pt-4">
               <h2 className="text-[15px] font-bold text-foreground">Notifikasi</h2>
               {(notifs ?? []).some((n) => !n.is_read) ? (
                 <form action={markNotificationsRead}>
@@ -258,11 +258,11 @@ export default async function DashboardPage() {
                 sini.
               </p>
             ) : (
-              <ul className="divide-y divide-border/80">
+              <ul className="mx-2 mb-2 space-y-1 rounded-xl bg-background py-1 shadow-inset">
                 {(notifs ?? []).map((n) => {
                   const p = (n.payload ?? {}) as Record<string, unknown>;
                   return (
-                    <li key={n.id} className="px-5 py-3">
+                    <li key={n.id} className="rounded-lg px-3 py-2.5 transition-shadow hover:bg-card hover:shadow-raised">
                       <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-foreground">
                         {NOTIF_LABEL[n.type] ?? n.type}
                         {!n.is_read ? <Badge variant="primary">Baru</Badge> : null}
@@ -287,7 +287,7 @@ export default async function DashboardPage() {
             )}
           </section>
 
-          <div className="rounded-2xl border border-indigo-200 bg-primary-soft p-5">
+          <div className="rounded-2xl bg-primary-soft p-5 shadow-sm">
             <p className="text-sm font-bold text-accent-foreground">
               Punya rangkuman yang belum dibagikan?
             </p>

@@ -1,6 +1,6 @@
 import * as React from "react";
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export type Crumb = { label: string; href?: string };
@@ -40,8 +40,8 @@ function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string 
 }
 
 /**
- * Kepala halaman: remah roti opsional, label kecil, judul besar, deskripsi
- * satu-dua baris, dan tindakan di kanan. Hierarki dari tipografi & spasi.
+ * Kepala halaman: remah roti opsional, label kecil berbentuk pil cekung,
+ * judul besar, deskripsi satu-dua baris, dan tindakan di kanan.
  */
 function PageHeader({
   title,
@@ -64,7 +64,7 @@ function PageHeader({
       <div className="mt-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0 max-w-2xl">
           {eyebrow ? (
-            <p className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-caption font-bold uppercase tracking-wider text-accent-foreground">
+            <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-background px-3 py-1 text-caption font-bold uppercase tracking-wider text-accent-foreground shadow-inset">
               {eyebrow}
             </p>
           ) : null}

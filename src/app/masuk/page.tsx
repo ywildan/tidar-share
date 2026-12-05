@@ -35,7 +35,7 @@ export default async function MasukPage({ searchParams }: Props) {
         </p>
       }
     >
-      <div className="rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+      <div>
         <LoginForm defaultMode={mode === "sandi" ? "sandi" : "tautan"} />
       </div>
     </AuthStage>

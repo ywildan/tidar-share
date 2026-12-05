@@ -7,7 +7,7 @@ export default function GlobalError() {
     <html lang="id">
       <body className="bg-background font-sans text-foreground antialiased">
         <main className="mx-auto w-full max-w-xl px-4 py-20 sm:px-6">
-          <div className="rounded-2xl border bg-card p-6 shadow-xs sm:p-8">
+          <div className="rounded-2xl bg-card p-6 shadow-md sm:p-8">
             <h1 className="text-h1 font-extrabold text-foreground">
               Terjadi kesalahan fatal
             </h1>
@@ -19,7 +19,7 @@ export default function GlobalError() {
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href="/"
-              className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary-strong"
+              className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-primary hover:bg-indigo-500 active:shadow-primary-inset"
             >
               Ke beranda
             </a>

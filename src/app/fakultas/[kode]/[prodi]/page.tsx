@@ -109,7 +109,7 @@ export default async function ProdiPage({ params }: Props) {
               return (
                 <div key={semester}>
                   <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-faint">
-                    <span className="h-px w-4 bg-border-strong" aria-hidden />
+                    <span className="h-[3px] w-6 rounded-full bg-background shadow-inset" aria-hidden />
                     Semester {semester}
                   </h3>
                   <ul className="mt-2 grid gap-3 sm:grid-cols-2">
@@ -137,7 +137,7 @@ function CourseRow({ course }: { course: CourseRow }) {
   return (
     <Link
       href={`/materi?matkul=${course.id}`}
-      className="group flex min-h-[64px] items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
+      className="group flex min-h-[64px] items-center gap-3 rounded-2xl bg-card px-4 py-3 shadow-sm transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-inset"
     >
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium group-hover:text-primary-strong group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">

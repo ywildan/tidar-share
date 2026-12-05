@@ -23,7 +23,7 @@ export function MagicLinkForm() {
         hint={
           <>
             Hanya email{" "}
-            <code className="rounded bg-muted px-1">@students.untidar.ac.id</code>{" "}
+            <code className="rounded bg-background px-1.5 py-0.5 shadow-[inset_1px_1px_3px_rgb(163_177_198/0.45),inset_-1px_-1px_3px_rgb(255_255_255/0.8)]">@students.untidar.ac.id</code>{" "}
             yang diterima. Buat lewat portal SMART bila belum punya.
           </>
         }

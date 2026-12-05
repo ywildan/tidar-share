@@ -71,7 +71,7 @@ export default async function SearchPage({ searchParams }: Props) {
         action="/materi"
         method="get"
         role="search"
-        className="mt-5 rounded-2xl border bg-card p-4 shadow-xs sm:p-5"
+        className="mt-5 rounded-2xl bg-card p-4 shadow-sm sm:p-5"
       >
         {sp.matkul ? <input type="hidden" name="matkul" value={sp.matkul} /> : null}
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -89,7 +89,7 @@ export default async function SearchPage({ searchParams }: Props) {
               type="search"
               defaultValue={sp.q ?? ""}
               placeholder="Judul, mata kuliah, tag, atau nama dosen"
-              className="h-12 w-full rounded-xl border border-border-strong bg-card pl-11 pr-4 text-base text-foreground shadow-xs placeholder:text-subtle transition-[border-color,box-shadow] focus:border-primary focus:outline-none focus:ring-4 focus:ring-indigo-100"
+              className="h-12 w-full rounded-xl bg-background pl-11 pr-4 text-base text-foreground shadow-inset placeholder:text-subtle transition-shadow hover:shadow-inset-deep focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-400/70"
             />
           </div>
           <Button type="submit" size="lg" className="shrink-0 rounded-xl">
@@ -98,7 +98,8 @@ export default async function SearchPage({ searchParams }: Props) {
           </Button>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 border-t pt-4 lg:grid-cols-5">
+        <div className="soft-divider mt-4" aria-hidden />
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Field id="fakultas" label="Fakultas">
             <Select id="fakultas" name="fakultas" defaultValue={sp.fakultas ?? ""}>
               <option value="">Semua fakultas</option>
@@ -187,7 +188,7 @@ export default async function SearchPage({ searchParams }: Props) {
               key={chip.key}
               href={chip.href}
               aria-label={`Hapus filter ${chip.label}`}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-indigo-200 bg-primary-soft px-3 text-xs font-semibold text-accent-foreground transition-colors hover:bg-indigo-100"
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-primary-soft px-3 text-xs font-semibold text-accent-foreground shadow-[inset_2px_2px_4px_rgb(163_177_198/0.45),inset_-2px_-2px_4px_rgb(255_255_255/0.85)] transition-shadow hover:shadow-inset"
             >
               {chip.label}
               <X className="size-3.5" aria-hidden />
@@ -231,7 +232,7 @@ export default async function SearchPage({ searchParams }: Props) {
           </EmptyState>
         )
       ) : (
-        <ul className="mt-4 divide-y overflow-hidden rounded-2xl border bg-card shadow-xs">
+        <ul className="mt-4 overflow-hidden rounded-2xl bg-card py-1.5 shadow-sm">
           {rows.map((m) => (
             <MaterialRow key={m.id} material={m} />
           ))}
@@ -246,7 +247,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {page > 1 ? (
             <Link
               href={buildHref(sp, page - 1)}
-              className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-card px-3.5 font-medium shadow-xs hover:bg-muted sm:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-lg bg-card px-3.5 font-medium shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
             >
               Sebelumnya
             </Link>
@@ -265,10 +266,10 @@ export default async function SearchPage({ searchParams }: Props) {
                   aria-current={p === page ? "page" : undefined}
                   aria-label={`Halaman ${p}`}
                   className={cn(
-                    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 font-semibold sm:min-h-9 sm:min-w-9",
+                    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 font-semibold transition-shadow sm:min-h-9 sm:min-w-9",
                     p === page
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "border border-border-strong bg-card hover:bg-muted",
+                      ? "bg-primary text-primary-foreground shadow-primary"
+                      : "bg-card shadow-raised hover:shadow-md active:shadow-inset",
                   )}
                 >
                   {p}
@@ -278,7 +279,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {page < totalPages ? (
             <Link
               href={buildHref(sp, page + 1)}
-              className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-card px-3.5 font-medium shadow-xs hover:bg-muted sm:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-lg bg-card px-3.5 font-medium shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
             >
               Berikutnya
             </Link>

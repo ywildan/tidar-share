@@ -40,16 +40,16 @@ export default function DaftarPage() {
       <ul className="space-y-2">
         {BENEFITS.map((item) => (
           <li key={item} className="flex items-start gap-2 text-small text-muted-foreground">
-            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-teal-bg text-teal">
+            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-teal-bg text-teal shadow-[inset_1.5px_1.5px_3px_rgb(163_177_198/0.4),inset_-1.5px_-1.5px_3px_rgb(255_255_255/0.8)]">
               <Check className="size-3" aria-hidden strokeWidth={3} />
             </span>
             {item}
           </li>
         ))}
       </ul>
-      <div className="mt-5 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+      <div className="mt-5 rounded-2xl bg-background p-5 shadow-inset sm:p-6">
         <p className="mb-4 flex items-center gap-2 text-sm font-bold">
-          <span className="grid size-6 place-items-center rounded-full bg-primary text-[11px] text-white">
+          <span className="grid size-6 place-items-center rounded-full bg-primary text-[11px] text-white shadow-primary">
             1
           </span>
           Verifikasi email kampus

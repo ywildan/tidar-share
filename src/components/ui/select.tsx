@@ -5,6 +5,7 @@ import { inputClass } from "./input";
 
 type SelectProps = React.SelectHTMLAttributes<HTMLSelectElement>;
 
+/** Pemilih cekung dengan chevron di sisi kanan. */
 function Select({ className, children, ...props }: SelectProps) {
   return (
     <div className="relative">

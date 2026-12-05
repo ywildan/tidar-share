@@ -6,8 +6,8 @@ import { PageContainer } from "@/components/shell/page-container";
 export default function NotFound() {
   return (
     <PageContainer className="max-w-xl">
-      <div className="rounded-2xl border bg-card p-6 shadow-xs sm:p-8">
-        <span className="grid size-12 place-items-center rounded-2xl bg-primary-soft text-accent-foreground">
+      <div className="rounded-2xl bg-card p-6 shadow-md sm:p-8">
+        <span className="grid size-12 place-items-center rounded-2xl bg-background text-accent-foreground shadow-inset">
           <Compass className="size-6" aria-hidden />
         </span>
         <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-faint">

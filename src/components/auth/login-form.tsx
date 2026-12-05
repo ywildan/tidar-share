@@ -40,7 +40,7 @@ export function LoginForm({ defaultMode = "tautan" }: { defaultMode?: Mode }) {
     cn(
       "inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold transition-colors",
       active
-        ? "bg-card text-foreground shadow-sm"
+        ? "bg-card text-foreground shadow-raised"
         : "text-muted-foreground hover:text-foreground",
     );
 
@@ -49,7 +49,7 @@ export function LoginForm({ defaultMode = "tautan" }: { defaultMode?: Mode }) {
       <div
         role="tablist"
         aria-label="Cara masuk"
-        className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1"
+        className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-background p-1 shadow-inset"
       >
         <button
           type="button"
@@ -92,7 +92,7 @@ export function LoginForm({ defaultMode = "tautan" }: { defaultMode?: Mode }) {
             mode === "tautan" ? (
               <>
                 Kami kirim tautan sekali pakai ke email{" "}
-                <code className="rounded bg-muted px-1">@students.untidar.ac.id</code>.
+                <code className="rounded bg-background px-1.5 py-0.5 shadow-[inset_1px_1px_3px_rgb(163_177_198/0.45),inset_-1px_-1px_3px_rgb(255_255_255/0.8)]">@students.untidar.ac.id</code>.
                 Tanpa kata sandi.
               </>
             ) : undefined

@@ -78,7 +78,7 @@ export function ModerationQueue({
   return (
     <div className="mt-6">
       <div
-        className="flex gap-1 overflow-x-auto rounded-xl border bg-card p-1 shadow-xs"
+        className="flex gap-1 overflow-x-auto rounded-xl bg-card p-1.5 shadow-sm"
         role="tablist"
         aria-label="Jenis antrean"
       >
@@ -91,10 +91,10 @@ export function ModerationQueue({
             aria-controls={`panel-${t.key}`}
             onClick={() => setTab(t.key)}
             className={cn(
-              "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-semibold transition-colors",
+              "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-semibold transition-[background-color,box-shadow,color]",
               tab === t.key
-                ? "bg-primary-soft text-accent-foreground"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                ? "bg-background text-accent-foreground shadow-inset-sm"
+                : "text-muted-foreground hover:bg-white/50 hover:text-foreground hover:shadow-raised",
             )}
           >
             <t.icon className="size-4" aria-hidden />
@@ -103,10 +103,10 @@ export function ModerationQueue({
               className={cn(
                 "inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums",
                 t.count === 0
-                  ? "bg-muted text-faint"
+                  ? "bg-background text-faint"
                   : tab === t.key
                     ? "bg-primary text-white"
-                    : "bg-muted text-muted-foreground",
+                    : "bg-background text-muted-foreground",
               )}
             >
               {t.count}
@@ -155,7 +155,7 @@ function QueueList({ items }: { items: QueueItem[] }) {
       ) : null}
       <ul className="space-y-3">
         {items.map((item) => (
-          <li key={item.id} className="rounded-2xl border bg-card p-4 shadow-xs sm:p-5">
+          <li key={item.id} className="rounded-2xl bg-card p-4 shadow-sm sm:p-5">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="teal">{item.type}</Badge>
               <span className="text-xs text-muted-foreground">
@@ -184,7 +184,8 @@ function QueueList({ items }: { items: QueueItem[] }) {
               <span className="truncate">{item.fileName}</span>
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+            <div className="soft-divider mt-4" aria-hidden />
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               <Button
                 type="button"
                 disabled={pending}
@@ -255,7 +256,7 @@ function RejectForm({
 
   return (
     <form
-      className="mt-4 space-y-3 border-t pt-4"
+      className="mt-4 space-y-3"
       action={(formData) => {
         startTransition(async () => {
           const res = await rejectMaterial(materialId, { ok: false, message: "" }, formData);
@@ -267,6 +268,7 @@ function RejectForm({
         });
       }}
     >
+      <div className="soft-divider" aria-hidden />
       <div>
         <h4 className="text-sm font-semibold">Tolak materi ini</h4>
         <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
@@ -350,7 +352,7 @@ function ReportList({ reports }: { reports: ReportItem[] }) {
       ) : null}
       <ul className="space-y-3">
         {reports.map((r) => (
-          <li key={r.id} className="rounded-2xl border bg-card p-4 shadow-xs sm:p-5">
+          <li key={r.id} className="rounded-2xl bg-card p-4 shadow-sm sm:p-5">
             <div className="flex items-start gap-2.5">
               <Flag className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden />
               <div className="min-w-0">
@@ -369,7 +371,7 @@ function ReportList({ reports }: { reports: ReportItem[] }) {
             </div>
 
             {confirmingId === r.id ? (
-              <div className="mt-4 border-t pt-4">
+              <div className="mt-4">
                 <Alert variant="warning">
                   Turunkan materi ini dari perpustakaan? Materi tidak lagi
                   dapat diunduh mahasiswa.
@@ -416,13 +418,13 @@ function ReportList({ reports }: { reports: ReportItem[] }) {
                 </div>
               </div>
             ) : (
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/70 pt-4">
                 {r.materialId ? (
                   <a
                     href={`/materi/${r.materialId}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-card px-4 text-sm font-semibold shadow-xs hover:bg-muted sm:min-h-9"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-card px-4 text-sm font-semibold shadow-raised transition-shadow hover:shadow-md active:shadow-inset sm:min-h-9"
                   >
                     <ExternalLink className="size-4" aria-hidden />
                     Lihat materi
@@ -494,9 +496,9 @@ function CourseList({ courses }: { courses: PendingCourse[] }) {
           {notice.text}
         </Alert>
       ) : null}
-      <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-xs">
+      <ul className="overflow-hidden rounded-2xl bg-card shadow-sm">
         {courses.map((c) => (
-          <li key={c.id} className="flex flex-wrap items-center gap-3 p-4">
+          <li key={c.id} className="flex flex-wrap items-center gap-3 px-4 py-4 transition-shadow hover:bg-background/60">
             <div className="min-w-0 flex-1">
               <p className="font-medium">{c.name}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">

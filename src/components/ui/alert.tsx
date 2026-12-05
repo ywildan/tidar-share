@@ -9,16 +9,20 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Kotak pesan soft-UI: permukaan bernada yang sedikit terangkat dengan
+ * garis aksen tipis di tepi kiri berupa cincin dalam.
+ */
 const alertVariants = cva(
-  "flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm leading-relaxed",
+  "flex items-start gap-2.5 rounded-lg px-3.5 py-3 text-sm leading-relaxed shadow-[3px_3px_8px_rgb(163_177_198/0.4),-3px_-3px_8px_rgb(255_255_255/0.8)]",
   {
     variants: {
       variant: {
-        success: "border-success-border bg-success-bg text-success",
-        warning: "border-warning-border bg-warning-bg text-warning",
-        danger: "border-danger-border bg-danger-bg text-danger",
-        info: "border-info-border bg-info-bg text-info",
-        neutral: "border-border bg-muted text-muted-foreground",
+        success: "bg-success-bg text-success",
+        warning: "bg-warning-bg text-warning",
+        danger: "bg-danger-bg text-danger",
+        info: "bg-info-bg text-info",
+        neutral: "bg-background text-muted-foreground",
       },
     },
     defaultVariants: { variant: "info" },

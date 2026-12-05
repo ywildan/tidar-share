@@ -44,7 +44,7 @@ export default async function ProposeCoursePage() {
         description="Gunakan bila matkul yang ingin kamu unggahi belum terdaftar. Moderator prodi meninjau usulan sebelum materi bisa menempel."
       />
 
-      <div className="mt-6 rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
+      <div className="mt-6 rounded-2xl bg-card p-5 shadow-sm sm:p-6">
         <ProposeCourseForm prodiOptions={prodiOptions} />
       </div>
     </PageContainer>

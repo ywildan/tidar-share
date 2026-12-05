@@ -1,18 +1,25 @@
 @import "tailwindcss";
 
 /**
- * Token desain TidarShare v3 — "clean app".
+ * Token desain TidarShare v4 — "soft UI / neumorphism".
  *
- * Arah: aplikasi modern yang terasa ringan dipakai tiap hari. Kanvas abu
- * sejuk, permukaan putih dengan sudut membulat dan bayangan lembut, satu
- * aksen indigo untuk tindakan/tautan, plus aksen amber sangat hemat untuk
- * sorotan. Tidak ada pita institusional, garis emas, atau serif.
+ * Arah: antarmuka terasa seperti satu lempeng bahan empuk. Semua permukaan
+ * memakai warna kanvas yang sama (#e9eef5) dan dibentuk oleh dua bayangan:
+ * cahaya putih dari kiri-atas, bayangan biru-abu dari kanan-bawah. Tidak ada
+ * garis tegas; pemisah dibuat dengan cekungan (inset) dan perbedaan elevasi.
  *
- * Tipografi: Manrope Variable (self-host lewat Fontsource) untuk judul
- * maupun antarmuka — tegas di bobot 800, tetap bersahabat di 400–500.
+ * Tangga elevasi (semua bernuansa biru-abu, bukan hitam pekat):
+ *   naik-1  kartu diam            (mengambang pelan)
+ *   naik-2  kartu sorotan / hover (mengambang lebih jauh)
+ *   naik-3  mesin / dialog        (paling tinggi, selalu di atas overlay)
+ *   turun-1 input & kolom cekung  (tertekan ke dalam)
+ *   turun-2 tombol ditekan / tab aktif / lencana
  *
- * Kontras: semua pasangan teks ≥ 4.5:1, indikator fokus ≥ 3:1
- * (angka terukur ada di REDESIGN-REPORT.md).
+ * Aksen tetap indigo untuk tindakan dan tautan; amber sangat hemat untuk
+ * sorotan. Tipografi: Manrope Variable (self-host lewat Fontsource).
+ *
+ * Kontras: teks ≥ 4.5:1 di atas kanvas dan permukaan cekung; indikator fokus
+ * cincin indigo 2px di luar bayangan sehingga tetap terlihat.
  */
 @theme {
   /* ---------------------------------------------------------------- font */
@@ -45,7 +52,7 @@
   --text-display: 2.5rem;
   --text-display--line-height: 1.1;
   --text-display--letter-spacing: -0.025em;
-  --text-hero: clamp(2.125rem, 1.35rem + 3.2vw, 3.375rem);
+  --text-hero: clamp(1.875rem, 1.2rem + 3vw, 3.25rem);
   --text-hero--line-height: 1.05;
   --text-hero--letter-spacing: -0.03em;
 
@@ -62,7 +69,7 @@
   --color-indigo-900: #312e81;
   --color-indigo-950: #1e1b4b;
 
-  /* ------------------------------------------- gelap untuk panel/sidebar */
+  /* ------------------------------------------- gelap untuk panel/hero */
   --color-navy-50: #f1f5f9;
   --color-navy-100: #e2e8f0;
   --color-navy-200: #cbd5e1;
@@ -76,61 +83,100 @@
   --color-navy-950: #070b14;
 
   /* --------------------------------------------------- netral / permukaan */
-  --color-background: #f6f7fb;
-  --color-foreground: #0f172a;
-  --color-card: #ffffff;
-  --color-card-foreground: #0f172a;
-  --color-muted: #f2f4f7;
-  --color-muted-foreground: #475467;
-  --color-subtle: #667085;
-  --color-faint: #98a2b3;
-  --color-border: #e4e7ec;
-  --color-border-strong: #d0d5dd;
+  /* Semua permukaan memakai kanvas yang sama; bentuknya dari bayangan. */
+  --color-background: #e9eef5;
+  --color-background-deep: #dfe6ef;
+  --color-foreground: #121c2b;
+  --color-card: #e9eef5;
+  --color-card-foreground: #121c2b;
+  --color-muted: #e3e9f1;
+  --color-muted-foreground: #46566a;
+  --color-subtle: #566579;
+  --color-faint: #5b6a7e;
+  /* Garis "rambut" hanya untuk pemisah tipis di dalam cekungan. */
+  --color-border: #d3dce7;
+  --color-border-strong: #c4cfdc;
 
   --color-primary: #4f46e5;
   --color-primary-foreground: #ffffff;
   --color-primary-strong: #4338ca;
-  --color-primary-soft: #eef2ff;
-  --color-accent: #eef2ff;
+  --color-primary-soft: #e2e7f8;
+  --color-accent: #e2e7f8;
   --color-accent-foreground: #3730a3;
   --color-ring: #4f46e5;
 
   /* ----------------------------------------------------------- semantik */
-  --color-success: #067647;
-  --color-success-bg: #ecfdf3;
+  --color-success: #06663c;
+  --color-success-bg: #d9efe2;
   --color-success-border: #abefc6;
   --color-success-solid: #067647;
   --color-success-strong: #05603a;
-  --color-warning: #b54708;
-  --color-warning-bg: #fffaeb;
+  --color-warning: #96400a;
+  --color-warning-bg: #f7e8cd;
   --color-warning-border: #fedf89;
-  --color-danger: #b42318;
-  --color-danger-bg: #fef3f2;
+  --color-danger: #a4241b;
+  --color-danger-bg: #f6dcdb;
   --color-danger-border: #fecdca;
   --color-danger-solid: #b42318;
   --color-danger-strong: #912018;
   --color-info: #0b4a6f;
-  --color-info-bg: #f0f9ff;
+  --color-info-bg: #d9eaf5;
   --color-info-border: #b9e6fe;
-  --color-teal: #0f766e;
-  --color-teal-bg: #f0fdfa;
+  --color-teal: #0c655e;
+  --color-teal-bg: #d4ebe8;
   --color-teal-border: #99f6e4;
 
   /* ------------------------------------------------------------- bentuk */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 20px;
-  --radius-3xl: 24px;
+  /* Neumorphism hidup dari sudut besar yang konsisten. */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-3xl: 30px;
 
-  /* Bayangan lembut bernuansa biru-abu, bukan hitam pekat. */
-  --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
-  --shadow-sm: 0 1px 3px 0 rgb(16 24 40 / 0.08), 0 1px 2px -1px rgb(16 24 40 / 0.04);
-  --shadow-md: 0 4px 12px -2px rgb(16 24 40 / 0.08), 0 2px 4px -2px rgb(16 24 40 / 0.04);
-  --shadow-lg: 0 12px 24px -6px rgb(16 24 40 / 0.1), 0 4px 8px -4px rgb(16 24 40 / 0.05);
-  --shadow-xl: 0 24px 48px -12px rgb(16 24 40 / 0.18);
+  /* ------------------------------------------- elevasi soft-UI */
+  /* Terang dari kiri-atas, gelap dari kanan-bawah, keduanya biru-abu. */
+  --shadow-xs: 2px 2px 5px rgb(163 177 198 / 0.42),
+    -2px -2px 5px rgb(255 255 255 / 0.9);
+  --shadow-sm: 4px 4px 10px rgb(163 177 198 / 0.5),
+    -4px -4px 10px rgb(255 255 255 / 0.92);
+  --shadow-md: 7px 7px 16px rgb(163 177 198 / 0.55),
+    -7px -7px 16px rgb(255 255 255 / 0.95);
+  --shadow-lg: 12px 12px 26px rgb(163 177 198 / 0.6),
+    -12px -12px 26px rgb(255 255 255 / 0.98);
+  --shadow-xl: 20px 20px 44px rgb(150 165 188 / 0.6),
+    -20px -20px 44px rgb(255 255 255 / 1);
+
+  /* Cekungan tipis untuk input, chip, dan baris aktif. */
+  --shadow-inset-sm: inset 2px 2px 5px rgb(163 177 198 / 0.5),
+    inset -2px -2px 5px rgb(255 255 255 / 0.85);
+  /* Cekungan (tekanan): bayangan terang di dalam kanan-bawah, gelap kiri-atas. */
+  --shadow-inset: inset 3px 3px 7px rgb(163 177 198 / 0.55),
+    inset -3px -3px 7px rgb(255 255 255 / 0.92);
+  --shadow-inset-deep: inset 6px 6px 14px rgb(163 177 198 / 0.6),
+    inset -6px -6px 14px rgb(255 255 255 / 0.95);
+  /* Tepi tombol terangkat: pijakan tipis di bawah kanan. */
+  --shadow-raised: 4px 4px 10px rgb(163 177 198 / 0.5),
+    -4px -4px 10px rgb(255 255 255 / 0.92),
+    inset 1px 1px 1px rgb(255 255 255 / 0.75);
+
+  /* ------------------------------------- bayangan berwarna (aksi utama) */
+  --shadow-primary: 4px 4px 10px rgb(163 177 198 / 0.55),
+    -4px -4px 10px rgb(255 255 255 / 0.9),
+    inset 1px 1px 1px rgb(255 255 255 / 0.25);
+  --shadow-primary-inset: inset 3px 3px 7px rgb(30 27 75 / 0.4),
+    inset -3px -3px 7px rgb(255 255 255 / 0.15);
+  --shadow-danger: 4px 4px 10px rgb(163 177 198 / 0.55),
+    -4px -4px 10px rgb(255 255 255 / 0.85),
+    inset 1px 1px 1px rgb(255 255 255 / 0.2);
+  --shadow-danger-inset: inset 3px 3px 7px rgb(60 10 8 / 0.45),
+    inset -3px -3px 7px rgb(255 255 255 / 0.12);
+  --shadow-soft-inset: inset 3px 3px 7px rgb(129 140 248 / 0.35),
+    inset -3px -3px 7px rgb(255 255 255 / 0.6);
+  --shadow-inverse: 4px 4px 12px rgb(3 7 18 / 0.35),
+    -4px -4px 12px rgb(255 255 255 / 0.18);
 }
 
 @layer base {
@@ -161,7 +207,7 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  /* Satu sistem fokus global: cincin indigo 2px. */
+  /* Satu sistem fokus global: cincin indigo 2px di luar bayangan. */
   :focus-visible {
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
@@ -176,28 +222,126 @@
       animation: none;
     }
   }
+  /* Sorotan sorotan silau: hindari garis fokus gelap saat klik mouse. */
+  @media (hover: hover) and (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-background);
+    }
+    ::-webkit-scrollbar-thumb {
+      border: 3px solid var(--color-background);
+      border-radius: 999px;
+      background: #c3cedd;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #aebbcb;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilitas soft-UI yang dipakai lintas halaman.                       */
+/* ------------------------------------------------------------------ */
+@utility soft {
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+}
+@utility soft-lg {
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+  box-shadow: var(--shadow-lg);
+}
+@utility soft-xl {
+  border-radius: var(--radius-3xl);
+  background: var(--color-card);
+  box-shadow: var(--shadow-xl);
+}
+@utility soft-raise {
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+  box-shadow: var(--shadow-md);
+}
+@utility soft-sink {
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-inset);
+}
+@utility soft-sink-deep {
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-inset-deep);
+}
+@utility soft-press {
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  box-shadow: var(--shadow-inset);
+}
+@utility soft-chip {
+  border-radius: 999px;
+  background: var(--color-background);
+  box-shadow: inset 2px 2px 4px rgb(163 177 198 / 0.5),
+    inset -2px -2px 4px rgb(255 255 255 / 0.85);
+}
+@utility soft-track {
+  border-radius: var(--radius-xl);
+  background: var(--color-background);
+  box-shadow: inset 4px 4px 9px rgb(163 177 198 / 0.5),
+    inset -4px -4px 9px rgb(255 255 255 / 0.9);
+}
+/* Tombol ditekan: transisi cepat dari terangkat ke cekung. */
+@utility soft-active {
+  &:active {
+    box-shadow: var(--shadow-inset);
+  }
+}
+/* Pemisah tanpa garis: cekungan tipis 1px. */
+@utility soft-divider {
+  height: 1px;
+  background: var(--color-border);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
 @layer utilities {
-  /* Latar dekoratif hero & panel auth: kisi titik + dua cahaya redup. */
+  /* Latar dekoratif hero & panel auth: dua cahaya redup di kanvas. */
   .bg-aurora {
     background-image:
       radial-gradient(
         ellipse 55% 60% at 78% 0%,
-        rgb(99 102 241 / 0.22),
+        rgb(99 102 241 / 0.24),
         transparent 70%
       ),
       radial-gradient(
-        ellipse 45% 50% at 8% 100%,
-        rgb(251 191 36 / 0.14),
-        transparent 70%
+        ellipse 50% 55% at 6% 100%,
+        rgb(139 92 246 / 0.14),
+        transparent 72%
+      );
+  }
+  /* Varian terang untuk panel di atas kanvas (tanpa panel gelap). */
+  .bg-aurora-soft {
+    background-image:
+      radial-gradient(
+        ellipse 60% 55% at 82% 0%,
+        rgb(99 102 241 / 0.1),
+        transparent 72%
       ),
-      radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
-    background-size: auto, auto, 18px 18px;
+      radial-gradient(
+        ellipse 50% 45% at 4% 98%,
+        rgb(251 191 36 / 0.08),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 45% 40% at 50% 100%,
+        rgb(99 102 241 / 0.05),
+        transparent 72%
+      );
   }
   /* Kisi titik halus untuk panel gelap (sidebar & panggung auth). */
   .bg-dots {
-    background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
     background-size: 18px 18px;
   }
   /* Teks gradien indigo→ungu untuk satu sorotan judul. */
@@ -211,5 +355,12 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  /* Cekungan skala besar (mis. panel input/hero) tanpa border. */
+  .soft-well {
+    border-radius: var(--radius-3xl);
+    background: var(--color-background);
+    box-shadow: inset 8px 8px 18px rgb(163 177 198 / 0.5),
+      inset -8px -8px 18px rgb(255 255 255 / 0.9);
   }
 }

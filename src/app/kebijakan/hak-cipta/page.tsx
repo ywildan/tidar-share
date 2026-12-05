@@ -70,7 +70,7 @@ export default function CopyrightPolicyPage() {
         dengan menyertakan bukti izin atau kepemilikan.
       </p>
 
-      <div className="not-prose mt-8 rounded-xl border border-indigo-200 bg-primary-soft p-4 text-sm">
+      <div className="not-prose mt-8 rounded-xl bg-primary-soft p-4 text-sm shadow-[inset_3px_3px_7px_rgb(163_177_198/0.4),inset_-3px_-3px_7px_rgb(255_255_255/0.7)]">
         <p className="font-bold text-accent-foreground">Catatan non-afiliasi</p>
         <p className="mt-1 text-accent-foreground/80">
           TidarShare adalah inisiatif komunitas mahasiswa dan tidak berafiliasi

@@ -17,7 +17,7 @@ export function TidarMark({
   return (
     <span
       className={cn(
-        "relative inline-grid shrink-0 place-items-center overflow-hidden rounded-[10px] text-white shadow-sm ring-1 ring-inset ring-white/20",
+        "relative inline-grid shrink-0 place-items-center overflow-hidden rounded-[10px] text-white shadow-[3px_3px_8px_rgb(120_138_165/0.55),-2px_-2px_6px_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/25",
         className,
       )}
       aria-hidden

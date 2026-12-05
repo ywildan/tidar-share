@@ -34,6 +34,7 @@ const TYPE_TONE: Record<string, "primary" | "teal" | "warning" | "success" | "da
 /**
  * Satu baris materi yang padat dan mudah dipindai: judul, jenis, matkul,
  * semester, tahun ajaran, dosen, pengunggah, dan statistik unduhan/suka.
+ * Baris biasanya duduk di dalam cekungan; saat disentuh ia sedikit terangkat.
  * `compact` dipakai di panel beranda — metadata lebih ringkas.
  */
 function MaterialRow({
@@ -47,10 +48,10 @@ function MaterialRow({
   const tone = TYPE_TONE[m.type] ?? "secondary";
 
   return (
-    <li>
+    <li className="px-1.5">
       <Link
         href={`/materi/${m.id}`}
-        className="group flex gap-3 px-4 py-3.5 transition-colors hover:bg-muted/60 sm:px-5"
+        className="group flex gap-3 rounded-lg px-2.5 py-3 transition-[background-color,box-shadow] hover:bg-card hover:shadow-raised sm:px-3"
       >
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-semibold leading-snug text-foreground group-hover:text-indigo-700 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">

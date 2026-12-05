@@ -33,7 +33,7 @@ export function PolicyLayout({
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-6 lg:self-start">
-          <nav aria-label="Kebijakan lain" className="rounded-xl border bg-card p-2 shadow-xs">
+          <nav aria-label="Kebijakan lain" className="rounded-2xl bg-card p-2 shadow-sm">
             <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-faint">
               Kebijakan
             </p>
@@ -47,8 +47,8 @@ export function PolicyLayout({
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "flex min-h-10 items-center rounded-lg bg-primary-soft px-3 text-small font-semibold text-accent-foreground"
-                          : "flex min-h-10 items-center rounded-lg px-3 text-small font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                          ? "flex min-h-10 items-center rounded-lg bg-background px-3 text-small font-semibold text-accent-foreground shadow-inset-sm"
+                          : "flex min-h-10 items-center rounded-lg px-3 text-small font-medium text-muted-foreground transition-[background-color,box-shadow] hover:bg-white/50 hover:text-foreground hover:shadow-raised"
                       }
                     >
                       {link.label}
@@ -60,9 +60,10 @@ export function PolicyLayout({
           </nav>
         </aside>
 
-        <div className="rounded-2xl border bg-card p-5 shadow-xs sm:p-7">
+        <div className="rounded-2xl bg-card p-5 shadow-sm sm:p-7">
           <p className="text-body leading-relaxed text-muted-foreground">{intro}</p>
-          <div className="mt-5 border-t pt-5 text-small leading-relaxed [&_a]:font-semibold [&_a]:text-indigo-700 [&_a]:underline [&_h2]:mt-7 [&_h2]:text-h3 [&_h2]:font-bold [&_h2]:text-foreground [&_h2:first-child]:mt-0 [&_li]:text-muted-foreground [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+          <div className="soft-divider mt-5" aria-hidden />
+          <div className="mt-5 text-small leading-relaxed [&_a]:font-semibold [&_a]:text-indigo-700 [&_a]:underline [&_h2]:mt-7 [&_h2]:text-h3 [&_h2]:font-bold [&_h2]:text-foreground [&_h2:first-child]:mt-0 [&_li]:text-muted-foreground [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_p]:text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
             {children}
           </div>
         </div>

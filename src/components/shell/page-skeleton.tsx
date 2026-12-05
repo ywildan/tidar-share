@@ -23,7 +23,7 @@ export function StatSkeleton({ count = 4 }: { count?: number }) {
   return (
     <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="rounded-xl border bg-card px-4 py-3.5">
+        <div key={i} className="rounded-xl bg-card px-4 py-3.5 shadow-sm">
           <Skeleton className="h-2.5 w-20" />
           <Skeleton className="mt-2 h-6 w-10" />
         </div>
@@ -35,7 +35,7 @@ export function StatSkeleton({ count = 4 }: { count?: number }) {
 /** Daftar baris di dalam kartu. */
 export function RowsSkeleton({ count = 5 }: { count?: number }) {
   return (
-    <ul className="mt-4 divide-y overflow-hidden rounded-2xl border bg-card">
+    <ul className="mt-4 overflow-hidden rounded-2xl bg-card shadow-sm">
       {Array.from({ length: count }).map((_, i) => (
         <li key={i} className="flex items-center gap-3 px-5 py-4">
           <div className="flex-1">

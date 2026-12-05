@@ -10,7 +10,7 @@ export default function MaterialDetailLoading() {
       <Skeleton className="h-3 w-48" />
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-4">
-          <div className="rounded-2xl border bg-card p-5 sm:p-7">
+          <div className="rounded-2xl bg-card p-5 shadow-sm sm:p-7">
             <Skeleton className="h-5 w-24 rounded-full" />
             <Skeleton className="mt-4 h-8 w-4/5" />
             <Skeleton className="mt-2 h-4 w-2/3" />

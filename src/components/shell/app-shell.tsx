@@ -11,8 +11,8 @@ import { AppSidebar } from "@/components/shell/app-sidebar";
 import { CommandDialog } from "@/components/shell/command-dialog";
 
 /**
- * Kerangka aplikasi: sidebar kiri, top bar di layar kecil, dan dialog
- * pencarian global. Halaman di dalamnya dirender di kolom kanan.
+ * Kerangka aplikasi soft-UI: satu kanvas abu sejuk, sidebar terangkat di
+ * kiri, dan kolom konten di kanan. Top bar hanya di layar kecil.
  */
 export function AppShell({
   session,
@@ -54,7 +54,7 @@ export function AppShell({
 
   return (
     <ShellContext.Provider value={value}>
-      <div className="min-h-dvh">
+      <div className="min-h-dvh bg-background">
         <a
           href="#konten"
           className="sr-only z-[80] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
@@ -64,7 +64,7 @@ export function AppShell({
 
         <AppSidebar />
 
-        <div className="lg:pl-[264px]">
+        <div className="lg:pl-[288px]">
           <main id="konten" className="min-h-[calc(100dvh-56px)] lg:min-h-dvh">
             {children}
           </main>
@@ -79,30 +79,32 @@ export function AppShell({
 
 function ShellFooter() {
   return (
-    <footer className="border-t bg-card/50">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-subtle sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <p className="max-w-xl leading-relaxed">
-          <span className="font-semibold text-muted-foreground">TidarShare</span>{" "}
-          adalah inisiatif komunitas mahasiswa dan tidak berafiliasi resmi dengan
-          Universitas Tidar. Materi diunggah oleh mahasiswa.
-        </p>
-        <nav aria-label="Tautan kaki halaman" className="flex flex-wrap gap-x-4 gap-y-1">
-          {[
-            { href: "/kebijakan/hak-cipta", label: "Hak cipta" },
-            { href: "/kebijakan/privasi", label: "Privasi" },
-            { href: "/kebijakan/pedoman", label: "Pedoman" },
-            { href: "/kebijakan/pelaporan", label: "Lapor konten" },
-            { href: "/tentang", label: "Tentang" },
-          ].map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-8 items-center hover:text-foreground hover:underline"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+    <footer className="px-4 pb-8 pt-2 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl rounded-2xl bg-background px-5 py-5 shadow-inset">
+        <div className="flex flex-col gap-3 text-xs text-subtle lg:flex-row lg:items-center lg:justify-between">
+          <p className="max-w-xl leading-relaxed">
+            <span className="font-semibold text-muted-foreground">TidarShare</span>{" "}
+            adalah inisiatif komunitas mahasiswa dan tidak berafiliasi resmi dengan
+            Universitas Tidar. Materi diunggah oleh mahasiswa.
+          </p>
+          <nav aria-label="Tautan kaki halaman" className="flex flex-wrap gap-x-4 gap-y-1">
+            {[
+              { href: "/kebijakan/hak-cipta", label: "Hak cipta" },
+              { href: "/kebijakan/privasi", label: "Privasi" },
+              { href: "/kebijakan/pedoman", label: "Pedoman" },
+              { href: "/kebijakan/pelaporan", label: "Lapor konten" },
+              { href: "/tentang", label: "Tentang" },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-8 items-center hover:text-foreground hover:underline"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

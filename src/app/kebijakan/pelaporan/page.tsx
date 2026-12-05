@@ -46,7 +46,7 @@ export default function ReportPolicyPage() {
         akan memprioritaskan.
       </p>
 
-      <p className="not-prose mt-6 rounded-lg border bg-muted/50 p-4 text-xs">
+      <p className="not-prose mt-6 rounded-lg bg-background p-4 text-xs shadow-inset">
         Fitur formulir laporan publik (tanpa login) tersedia pada fase berikutnya.
         Untuk MVP, pelaporan dilakukan oleh pengguna terverifikasi lewat tombol
         Lapor; pemilik hak cipta eksternal dapat menghubungi admin lewat kanal

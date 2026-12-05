@@ -21,9 +21,9 @@ const POINTS = [
 ];
 
 /**
- * Panggung halaman masuk/gabung: panel gelap berisi nilai produk di kiri,
- * formulir di kanan. Di layar kecil panel disembunyikan agar formulir
- * langsung terlihat.
+ * Panggung halaman masuk/gabung: panel nilai produk yang terangkat di kiri,
+ * formulir di kanan — dua lempeng soft-UI di atas kanvas yang sama.
+ * Di layar kecil panel disembunyikan agar formulir langsung terlihat.
  */
 export function AuthStage({
   title,
@@ -37,34 +37,47 @@ export function AuthStage({
   aside?: React.ReactNode;
 }) {
   return (
-    <div className="grid min-h-[calc(100dvh-56px)] lg:min-h-[calc(100dvh-64px)] lg:grid-cols-[1fr_minmax(420px,520px)]">
-      <section className="bg-aurora relative hidden overflow-hidden bg-navy-900 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
+    <div className="grid min-h-[calc(100dvh-56px)] gap-4 px-4 py-6 sm:px-6 lg:min-h-dvh lg:grid-cols-[1fr_minmax(420px,520px)] lg:px-8 lg:py-8">
+      {/* ------------------------------------------- panel nilai (kiri) */}
+      <section className="bg-aurora-soft relative hidden overflow-hidden rounded-3xl bg-card p-10 shadow-md lg:flex lg:flex-col lg:justify-between xl:p-14">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-indigo-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-28 -left-16 size-72 rounded-full bg-amber-200/20 blur-3xl"
+        />
+
         <Link
           href="/"
-          className="inline-flex w-fit items-center gap-2 rounded-lg text-small font-semibold text-navy-200 hover:text-white"
+          className="relative inline-flex w-fit items-center gap-2 rounded-lg text-small font-semibold text-muted-foreground hover:text-foreground"
         >
-          <TidarMark className="size-8" />
+          <TidarMark className="size-9" />
           TidarShare
         </Link>
 
-        <div className="max-w-md">
-          <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-200">
+        <div className="relative max-w-md">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-background px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-accent-foreground shadow-inset">
             <Sparkles className="size-3.5" aria-hidden />
             Pustaka materi mahasiswa
           </p>
-          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight">
+          <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground">
             Simpan sekali, dipakai{" "}
-            <span className="text-indigo-300">seluruh angkatan.</span>
+            <span className="text-gradient">seluruh angkatan.</span>
           </h2>
-          <ul className="mt-8 space-y-5">
+          <ul className="mt-8 space-y-4">
             {POINTS.map((point) => (
-              <li key={point.title} className="flex gap-3.5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.06] text-indigo-300">
+              <li
+                key={point.title}
+                className="flex gap-3.5 rounded-2xl bg-card/60 p-3.5 shadow-sm backdrop-blur-sm"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-background text-indigo-600 shadow-inset">
                   <point.icon className="size-[18px]" aria-hidden />
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-white">{point.title}</p>
-                  <p className="mt-0.5 text-small leading-relaxed text-navy-300">
+                  <p className="text-sm font-bold text-foreground">{point.title}</p>
+                  <p className="mt-0.5 text-small leading-relaxed text-muted-foreground">
                     {point.body}
                   </p>
                 </div>
@@ -73,14 +86,15 @@ export function AuthStage({
           </ul>
         </div>
 
-        <p className="text-xs leading-relaxed text-navy-400">
+        <p className="relative text-xs leading-relaxed text-subtle">
           Inisiatif komunitas mahasiswa. Tidak berafiliasi resmi dengan
           Universitas Tidar.
         </p>
       </section>
 
-      <section className="flex flex-col justify-center px-5 py-10 sm:px-10 lg:px-12">
-        <div className="mx-auto w-full max-w-sm">
+      {/* ------------------------------------------------ formulir (kanan) */}
+      <section className="flex flex-col justify-center">
+        <div className="mx-auto w-full max-w-sm rounded-3xl bg-card p-6 shadow-lg sm:p-8">
           <Link
             href="/"
             className="mb-6 inline-flex items-center gap-1.5 text-small font-semibold text-subtle hover:text-foreground"

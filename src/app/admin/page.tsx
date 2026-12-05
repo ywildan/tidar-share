@@ -88,7 +88,7 @@ export default async function AdminPage() {
           { label: "Menunggu review", value: String(pending ?? 0) },
           { label: "Laporan terbuka", value: String(reports ?? 0) },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-xl border bg-card px-4 py-3.5 shadow-xs">
+          <div key={stat.label} className="rounded-xl bg-card px-4 py-3.5 shadow-sm">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">
               {stat.label}
             </p>
@@ -118,9 +118,9 @@ export default async function AdminPage() {
             {faculties.length} fakultas ·{" "}
             {faculties.reduce((a, f) => a + f.prodis.length, 0)} prodi
           </p>
-          <ul className="mt-3 divide-y text-sm">
+          <ul className="mt-3 text-sm">
             {faculties.map((f) => (
-              <li key={f.code} className="flex items-center justify-between gap-2 py-2.5">
+              <li key={f.code} className="flex items-center justify-between gap-2 border-b border-white/60 py-2.5 last:border-b-0">
                 <span className="font-medium">{f.name}</span>
                 <span className="shrink-0 text-muted-foreground">{f.prodis.length} prodi</span>
               </li>
@@ -134,9 +134,9 @@ export default async function AdminPage() {
 
         <Card className="p-5 sm:p-6">
           <h2 className="text-[15px] font-bold text-foreground">Moderator &amp; admin</h2>
-          <ul className="mt-3 divide-y text-sm">
+          <ul className="mt-3 text-sm">
             {(moderators ?? []).map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-2 py-2.5">
+              <li key={m.id} className="flex items-center justify-between gap-2 border-b border-white/60 py-2.5 last:border-b-0">
                 <span className="font-medium">{m.display_name}</span>
                 <span className="shrink-0 text-xs text-muted-foreground">
                   {(m.prodi as unknown as { name: string } | null)?.name ?? "—"} · {m.role}
