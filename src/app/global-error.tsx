@@ -14,6 +14,8 @@ export default function GlobalError() {
             Aplikasi gagal dimuat. Muat ulang halaman; bila berlanjut,
             coba beberapa saat lagi.
           </p>
+          {/* Navigasi penuh disengaja: router mungkin ikut rusak di global-error. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/"
             className="mt-6 inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-strong"
