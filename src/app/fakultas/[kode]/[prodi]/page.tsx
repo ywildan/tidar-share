@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen } from "lucide-react";
+import { BookOpen, ChevronRight } from "lucide-react";
 import {
   getCoursesByProdi,
   getFaculty,
@@ -9,6 +9,9 @@ import {
   type CourseRow,
 } from "@/lib/queries";
 import { JENJANG_LABEL } from "@/lib/catalog";
+import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
 
 type Props = { params: Promise<{ kode: string; prodi: string }> };
 
@@ -43,46 +46,30 @@ export default async function ProdiPage({ params }: Props) {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/fakultas" className="hover:text-foreground hover:underline">
-          Fakultas
-        </Link>
-        <span className="mx-2">/</span>
-        <Link
-          href={`/fakultas/${faculty.code.toLowerCase()}`}
-          className="hover:text-foreground hover:underline"
-        >
-          {faculty.shortName}
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{found.name}</span>
-      </nav>
-
-      <header className="mt-4">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          {found.name}
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {faculty.name} · Jenjang {JENJANG_LABEL[found.jenjang]}
-        </p>
-      </header>
+      <PageHeader
+        breadcrumbs={[
+          { label: "Beranda", href: "/" },
+          { label: "Fakultas", href: "/fakultas" },
+          {
+            label: faculty.shortName,
+            href: `/fakultas/${faculty.code.toLowerCase()}`,
+          },
+          { label: found.name },
+        ]}
+        title={found.name}
+        description={`${faculty.name} · Jenjang ${JENJANG_LABEL[found.jenjang]}`}
+      />
 
       {general.length > 0 && (
-        <section className="mt-8">
-          <h2 className="text-base font-semibold tracking-tight">
-            Mata kuliah umum
-          </h2>
+        <section className="mt-10">
+          <h2 className="font-serif text-h2 font-semibold">Mata kuliah umum</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Berlaku lintas program studi.
           </p>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {general.map((course) => (
               <li key={course.id}>
-                <CourseCard course={course} />
+                <CourseRow course={course} />
               </li>
             ))}
           </ul>
@@ -90,26 +77,36 @@ export default async function ProdiPage({ params }: Props) {
       )}
 
       <section className="mt-10">
-        <h2 className="text-base font-semibold tracking-tight">
-          Mata kuliah per semester
-        </h2>
+        <h2 className="font-serif text-h2 font-semibold">Mata kuliah per semester</h2>
 
         {!hasAnyCourse ? (
-          <EmptyCourses prodiName={found.name} />
+          <EmptyState
+            className="mt-4"
+            icon={BookOpen}
+            title="Katalog mata kuliah belum diisi"
+            description={`Mata kuliah ${found.name} belum didaftarkan oleh moderator. Kamu bisa mengusulkan mata kuliah saat mengunggah materi pertama.`}
+          >
+            <Link
+              href="/usulkan-matkul"
+              className={buttonVariants({ variant: "primary" })}
+            >
+              Usulkan mata kuliah
+            </Link>
+          </EmptyState>
         ) : (
-          <div className="mt-4 space-y-6">
+          <div className="mt-4 space-y-8">
             {Array.from({ length: 8 }, (_, i) => i + 1).map((semester) => {
               const rows = courses[semester] ?? [];
               if (rows.length === 0) return null;
               return (
                 <div key={semester}>
-                  <h3 className="mb-2 text-sm font-semibold text-muted-foreground">
+                  <h3 className="text-sm font-semibold text-muted-foreground">
                     Semester {semester}
                   </h3>
-                  <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                     {rows.map((course) => (
                       <li key={course.id}>
-                        <CourseCard course={course} />
+                        <CourseRow course={course} />
                       </li>
                     ))}
                   </ul>
@@ -123,48 +120,28 @@ export default async function ProdiPage({ params }: Props) {
   );
 }
 
-function CourseCard({ course }: { course: CourseRow }) {
+function CourseRow({ course }: { course: CourseRow }) {
   return (
     <Link
       href={`/materi?matkul=${course.id}`}
-      className="flex h-full items-start gap-3 rounded-lg border bg-card p-3.5 shadow-sm transition-colors hover:border-primary/40 hover:bg-muted/40"
+      className="group flex min-h-11 items-center gap-3 rounded-lg border bg-card px-4 py-3.5 transition-colors hover:bg-muted/60"
     >
-      <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
-        <BookOpen className="size-4" aria-hidden />
-      </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium leading-snug">
+        <span className="block truncate text-sm font-medium group-hover:text-primary-strong group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">
           {course.name}
         </span>
-        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
-          <span>Semester {course.semester}</span>
-          {course.sks ? <span>· {course.sks} SKS</span> : null}
-          <span>
-            · {course.material_count > 0
-              ? `${course.material_count} materi`
-              : "belum ada materi"}
-          </span>
+        <span className="mt-0.5 block text-xs text-muted-foreground">
+          Semester {course.semester}
+          {course.sks ? ` · ${course.sks} SKS` : ""}
+          {course.material_count > 0
+            ? ` · ${course.material_count} materi`
+            : " · belum ada materi"}
         </span>
       </span>
+      <ChevronRight
+        className="size-4 shrink-0 text-muted-foreground"
+        aria-hidden
+      />
     </Link>
-  );
-}
-
-function EmptyCourses({ prodiName }: { prodiName: string }) {
-  return (
-    <div className="mt-4 rounded-xl border border-dashed bg-card p-8 text-center">
-      <BookOpen className="mx-auto size-8 text-muted-foreground/60" aria-hidden />
-      <h3 className="mt-3 font-semibold">Katalog mata kuliah belum diisi</h3>
-      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-        Mata kuliah {prodiName} belum didaftarkan oleh moderator. Kamu bisa
-        mengusulkan mata kuliah saat mengunggah materi pertama.
-      </p>
-      <Link
-        href="/usulkan-matkul"
-        className="mt-4 inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-      >
-        Usulkan mata kuliah
-      </Link>
-    </div>
   );
 }

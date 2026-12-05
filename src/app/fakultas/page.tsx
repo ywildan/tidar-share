@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { getFaculties } from "@/lib/queries";
-import { FACULTY_ACCENT, JENJANG_LABEL } from "@/lib/catalog";
+import { JENJANG_LABEL } from "@/lib/catalog";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
   title: "Jelajahi Fakultas",
@@ -14,62 +17,54 @@ export default async function FacultiesPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">Fakultas</span>
-      </nav>
+      <PageHeader
+        breadcrumbs={[
+          { label: "Beranda", href: "/" },
+          { label: "Fakultas" },
+        ]}
+        title="Fakultas & program studi"
+        description={`${faculties.length} fakultas, ${faculties.reduce(
+          (acc, f) => acc + f.prodis.length,
+          0,
+        )} program studi. Pilih prodi untuk melihat mata kuliah per semester, atau gunakan pencarian untuk langsung menemukan materi.`}
+      />
 
-      <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-        Fakultas &amp; Program Studi
-      </h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        {faculties.length} fakultas,{" "}
-        {faculties.reduce((acc, f) => acc + f.prodis.length, 0)} program studi.
-        Pilih prodi untuk melihat mata kuliah per semester.
-      </p>
-
-      <div className="mt-8 space-y-6">
+      <div className="mt-8 space-y-10">
         {faculties.map((faculty) => (
-          <section
-            key={faculty.code}
-            aria-labelledby={`fakultas-${faculty.code}`}
-            className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
-          >
+          <section key={faculty.code} aria-labelledby={`fakultas-${faculty.code}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <h2
                   id={`fakultas-${faculty.code}`}
-                  className="text-lg font-semibold tracking-tight"
+                  className="font-serif text-h2 font-semibold"
                 >
                   {faculty.name}
                 </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                   {faculty.description}
                 </p>
               </div>
-              <span
-                className={`rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ${
-                  FACULTY_ACCENT[faculty.code] ??
-                  "bg-muted text-foreground ring-border"
-                }`}
-              >
-                {faculty.shortName}
-              </span>
+              <Badge variant="secondary">{faculty.shortName}</Badge>
             </div>
 
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-3 divide-y rounded-lg border bg-card">
               {faculty.prodis.map((prodi) => (
                 <li key={prodi.code}>
                   <Link
                     href={`/fakultas/${faculty.code.toLowerCase()}/${prodi.code.toLowerCase()}`}
-                    className="flex items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2.5 text-sm transition-colors hover:border-primary/40 hover:bg-muted/60"
+                    className="group flex min-h-11 items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-muted/60 sm:px-5"
                   >
-                    <span className="font-medium">{prodi.name}</span>
-                    <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
-                      {JENJANG_LABEL[prodi.jenjang]}
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium group-hover:text-primary-strong group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">
+                        {prodi.name}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2">
+                      <Badge variant="outline">{JENJANG_LABEL[prodi.jenjang]}</Badge>
+                      <ChevronRight
+                        className="size-4 text-muted-foreground"
+                        aria-hidden
+                      />
                     </span>
                   </Link>
                 </li>

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ChevronRight } from "lucide-react";
 import { getFaculty } from "@/lib/queries";
-import { FACULTY_ACCENT, JENJANG_LABEL, catalog } from "@/lib/catalog";
+import { JENJANG_LABEL, catalog } from "@/lib/catalog";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
 
 type Props = { params: Promise<{ kode: string }> };
 
@@ -27,63 +30,38 @@ export default async function FacultyPage({ params }: Props) {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-foreground hover:underline">
-          Beranda
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/fakultas" className="hover:text-foreground hover:underline">
-          Fakultas
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{faculty.shortName}</span>
-      </nav>
+      <PageHeader
+        breadcrumbs={[
+          { label: "Beranda", href: "/" },
+          { label: "Fakultas", href: "/fakultas" },
+          { label: faculty.shortName },
+        ]}
+        eyebrow={faculty.shortName}
+        title={faculty.name}
+        description={faculty.description}
+      />
 
-      <header className="mt-4 flex flex-wrap items-start gap-4">
-        <span
-          className={`rounded-lg px-3 py-1.5 text-sm font-semibold ring-1 ${
-            FACULTY_ACCENT[faculty.code] ?? "bg-muted text-foreground ring-border"
-          }`}
-        >
-          {faculty.shortName}
-        </span>
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {faculty.name}
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            {faculty.description}
-          </p>
-        </div>
-      </header>
-
-      <h2 className="mt-10 text-lg font-semibold tracking-tight">
-        Program studi
-      </h2>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 className="mt-10 font-serif text-h2 font-semibold">Program studi</h2>
+      <ul className="mt-4 divide-y rounded-lg border bg-card">
         {faculty.prodis.map((prodi) => (
           <li key={prodi.code}>
             <Link
               href={`/fakultas/${faculty.code.toLowerCase()}/${prodi.code.toLowerCase()}`}
-              className="group flex h-full flex-col rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
+              className="group flex min-h-11 items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-muted/60 sm:px-5"
             >
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-semibold leading-snug group-hover:text-primary">
-                  {prodi.name}
-                </h3>
-                <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
-                  {JENJANG_LABEL[prodi.jenjang]}
-                </span>
-              </div>
-              <p className="mt-3 text-xs font-medium text-muted-foreground">
-                Lihat mata kuliah →
-              </p>
+              <span className="min-w-0 truncate font-medium group-hover:text-primary-strong group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">
+                {prodi.name}
+              </span>
+              <span className="flex shrink-0 items-center gap-2">
+                <Badge variant="outline">{JENJANG_LABEL[prodi.jenjang]}</Badge>
+                <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+              </span>
             </Link>
           </li>
         ))}
       </ul>
 
-      <p className="mt-10 text-xs text-muted-foreground">
+      <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
         Daftar prodi di atas mengikuti struktur resmi universitas; materi
         kuliahnya diisi oleh mahasiswa.
       </p>
