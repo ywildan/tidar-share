@@ -158,7 +158,12 @@ export async function searchMaterials(params: SearchParams): Promise<{
   let query = supabase
     .from("materials")
     .select(
-      "id, title, description, type, academic_year, semester, lecturer_name, download_count, like_count, created_at, course:courses(id, name, prodi_id), uploader:users(display_name, angkatan)",
+      // `public_profiles`, bukan `users`: RLS pada `users` hanya mengizinkan
+      // membaca baris sendiri, sehingga pengunjung akan melihat uploader: null.
+      // Petunjuk `!materials_uploader_id_fkey` wajib karena `materials` punya
+      // DUA foreign key ke users (uploader_id dan reviewed_by) — tanpa itu
+      // PostgREST menolak dengan PGRST201 dan daftar materi tampil kosong.
+      "id, title, description, type, academic_year, semester, lecturer_name, download_count, like_count, created_at, course:courses(id, name, prodi_id), uploader:public_profiles!materials_uploader_id_fkey(display_name, angkatan)",
       { count: "exact" },
     )
     .eq("status", "published");
