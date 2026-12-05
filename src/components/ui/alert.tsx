@@ -10,7 +10,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
-  "flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm leading-relaxed",
+  "flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm leading-relaxed",
   {
     variants: {
       variant: {
@@ -18,6 +18,7 @@ const alertVariants = cva(
         warning: "border-warning-border bg-warning-bg text-warning",
         danger: "border-danger-border bg-danger-bg text-danger",
         info: "border-info-border bg-info-bg text-info",
+        neutral: "border-border bg-muted text-muted-foreground",
       },
     },
     defaultVariants: { variant: "info" },
@@ -29,6 +30,7 @@ const ICONS: Record<string, LucideIcon> = {
   warning: AlertTriangle,
   danger: CircleAlert,
   info: Info,
+  neutral: Info,
 };
 
 type AlertProps = React.HTMLAttributes<HTMLDivElement> &
@@ -46,7 +48,7 @@ function Alert({ className, variant, title, children, role, ...props }: AlertPro
     >
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
       <div className="min-w-0">
-        {title ? <p className="font-semibold">{title}</p> : null}
+        {title ? <p className="font-bold">{title}</p> : null}
         {children ? <div className={title ? "mt-0.5" : undefined}>{children}</div> : null}
       </div>
     </div>

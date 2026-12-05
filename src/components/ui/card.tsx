@@ -1,11 +1,14 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** Panel datar: garis batas tipis + latar kartu, tanpa bayangan. */
+/** Permukaan putih membulat dengan garis rambut + bayangan lembut. */
 function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("rounded-lg border bg-card text-card-foreground", className)}
+      className={cn(
+        "rounded-xl border bg-card text-card-foreground shadow-xs",
+        className,
+      )}
       {...props}
     />
   );
@@ -21,7 +24,7 @@ function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-h3 font-semibold tracking-tight", className)}
+      className={cn("text-h3 font-bold tracking-tight text-foreground", className)}
       {...props}
     />
   );
@@ -32,7 +35,10 @@ function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={cn("mt-1 text-sm text-muted-foreground", className)} {...props} />
+    <p
+      className={cn("mt-1 text-small leading-relaxed text-muted-foreground", className)}
+      {...props}
+    />
   );
 }
 
@@ -40,4 +46,10 @@ function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return <div className={cn("px-5 py-5 sm:px-6", className)} {...props} />;
 }
 
-export { Card, CardHeader, CardTitle, CardDescription, CardContent };
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+};

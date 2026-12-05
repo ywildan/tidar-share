@@ -10,7 +10,7 @@ function Textarea({
   return (
     <textarea
       rows={rows}
-      className={cn(inputClass, "h-auto min-h-11 py-2 leading-relaxed", className)}
+      className={cn(inputClass, "h-auto min-h-11 py-2.5 leading-relaxed", className)}
       {...props}
     />
   );

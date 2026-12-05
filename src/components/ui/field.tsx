@@ -45,7 +45,10 @@ function Field({
 
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={id} className="block text-sm font-medium text-foreground">
+      <label
+        htmlFor={id}
+        className="block text-sm font-semibold text-foreground"
+      >
         {label}
         {required ? (
           <>
@@ -56,7 +59,7 @@ function Field({
       </label>
       {control}
       {hint ? (
-        <p id={hintId} className="text-xs leading-relaxed text-muted-foreground">
+        <p id={hintId} className="text-xs leading-relaxed text-subtle">
           {hint}
         </p>
       ) : null}
