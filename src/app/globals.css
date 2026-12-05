@@ -1,54 +1,145 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-}
+/**
+ * Token desain TidarShare — katalog akademik yang tenang.
+ *
+ * Palet: kertas krem hangat (stone) + satu aksen teal. Warna lain hanya
+ * untuk keadaan semantik (sukses/peringatan/bahaya/info) dan dipakai hemat.
+ * Radius maksimal 10px; elevasi memakai garis batas, bukan bayangan.
+ * Kontras teks isi ≥ 4.5:1, teks besar ≥ 3:1 (dibuktikan di REDESIGN-REPORT.md).
+ */
+@theme {
+  /* Tipografi — di-host sendiri lewat Fontsource (bukan Google Fonts). */
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
 
-:root {
-  --background: #fbfaf8;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f5f4;
-  --muted-foreground: #57534e;
-  --primary: #0f766e;
-  --primary-foreground: #f0fdfa;
-  --accent: #fff7ed;
-  --accent-foreground: #9a3412;
-  --border: #e7e5e4;
-  --ring: #0d9488;
+  /* Skala tipografi eksplisit (7 tingkat). Bobot diatur lewat kelas font-*. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0.01em;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-h3: 1rem;
+  --text-h3--line-height: 1.5;
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.35;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 1.25;
+  --text-h1--letter-spacing: -0.01em;
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.015em;
+
+  /* Netral hangat (stone) 50–950. */
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  --color-stone-950: #0c0a09;
+
+  /* Aksen tunggal (teal) 50–950, jangkar teal-700 #0f766e. */
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
+  --color-teal-950: #042f2e;
+
+  /* Token permukaan & teks. */
+  --color-background: #fbfaf8;
+  --color-foreground: #1c1917;
+  --color-card: #ffffff;
+  --color-card-foreground: #1c1917;
+  --color-muted: #f5f5f4;
+  --color-muted-foreground: #57534e;
+  --color-primary: #0f766e;
+  --color-primary-foreground: #ffffff;
+  --color-primary-strong: #115e59;
+  --color-accent: #f0fdfa;
+  --color-accent-foreground: #134e4a;
+  --color-border: #e7e5e4;
+  --color-border-strong: #d6d3d1;
+  --color-ring: #0f766e;
+
+  /* Semantik — teks di atas *-bg, bingkai *-border, tombol solid *-solid. */
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-success-solid: #047857;
+  --color-success-strong: #065f46;
+  --color-warning: #92400e;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-solid: #b91c1c;
+  --color-danger-strong: #991b1b;
+  --color-info: #075985;
+  --color-info-bg: #f0f9ff;
+  --color-info-border: #bae6fd;
+
+  /* Radius: sedang (maks 10px), bukan gelembung. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  /* Bayangan: nyaris datar — hierarki lahir dari garis & latar, bukan elevasi. */
+  --shadow-sm: 0 1px 2px 0 rgb(28 25 23 / 0.05);
+  --shadow-md: 0 2px 8px 0 rgb(28 25 23 / 0.08);
 }
 
 @layer base {
   * {
-    border-color: var(--border);
+    border-color: var(--color-border);
   }
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, sans-serif;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+  /* Satu sistem fokus untuk semua elemen interaktif: garis luar teal 2px.
+     Kontras terhadap latar ≈ 4.7:1 (teal-700 di atas kertas). */
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--color-ring);
     outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-teal-100);
+    color: var(--color-teal-950);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pulse,
+    .animate-spin {
+      animation: none;
+    }
   }
 }
