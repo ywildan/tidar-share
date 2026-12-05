@@ -60,7 +60,7 @@ const AKUN = [
     nama: "Moderator MNJ",
     halaman: ["/moderasi"],
     harusAda: ["Moderasi", "Ringkasan Manajemen Keuangan untuk Kuis"],
-    harusTidakAda: ["Laporan Praktikum Basis Data Modul 3", "Panel Admin"],
+    harusTidakAda: ["Laporan Praktikum Basis Data Modul 3", "Panel admin"],
   },
   {
     email: "admin@students.untidar.ac.id",
