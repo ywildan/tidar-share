@@ -159,7 +159,7 @@ export function UploadForm({
         </label>
         <label
           htmlFor="file"
-          className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-border-strong bg-muted/40 px-4 py-6 text-center transition-colors hover:bg-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+          className="flex min-h-28 cursor-pointer flex-col items-start justify-center gap-1.5 rounded-lg border-2 border-dashed border-border-strong bg-muted/40 px-4 py-6 text-left transition-colors hover:bg-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
         >
           <FileUp className="size-6 text-muted-foreground" aria-hidden />
           <span className="text-sm font-medium">{fileName ?? "Klik untuk memilih berkas"}</span>
