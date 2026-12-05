@@ -69,7 +69,7 @@ export default async function HomePage() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-9 items-center rounded-md border border-border-strong bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted sm:min-h-8"
+                className="inline-flex min-h-11 items-center rounded-md border border-border-strong bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted sm:min-h-8"
               >
                 {link.label}
               </Link>

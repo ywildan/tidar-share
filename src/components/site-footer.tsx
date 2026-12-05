@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const linkClass =
-  "inline-flex min-h-8 items-center rounded-md text-muted-foreground hover:text-foreground hover:underline sm:min-h-0";
+  "inline-flex min-h-11 items-center rounded-md text-muted-foreground hover:text-foreground hover:underline sm:min-h-0";
 
 export function SiteFooter() {
   return (

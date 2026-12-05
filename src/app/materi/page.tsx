@@ -153,7 +153,7 @@ export default async function SearchPage({ searchParams }: Props) {
               key={chip.key}
               href={chip.href}
               aria-label={`Hapus filter ${chip.label}`}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border-strong bg-card px-2.5 py-1 text-xs font-medium hover:bg-muted sm:min-h-8"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border-strong bg-card px-2.5 py-1 text-xs font-medium hover:bg-muted sm:min-h-8"
             >
               {chip.label}
               <X className="size-3.5" aria-hidden />
@@ -161,7 +161,7 @@ export default async function SearchPage({ searchParams }: Props) {
           ))}
           <Link
             href="/materi"
-            className="inline-flex min-h-9 items-center rounded-md px-2 text-xs font-semibold text-primary-strong hover:underline sm:min-h-8"
+            className="inline-flex min-h-11 items-center rounded-md px-2 text-xs font-semibold text-primary-strong hover:underline sm:min-h-8"
           >
             Hapus semua filter
           </Link>
