@@ -1,0 +1,77 @@
+{
+  "faculties": [
+    {
+      "code": "FE",
+      "name": "Fakultas Ekonomi",
+      "shortName": "FE",
+      "description": "Manajemen, akuntansi, ekonomi pembangunan, pariwisata, dan perpajakan.",
+      "prodis": [
+        { "code": "MNJ", "name": "Manajemen", "jenjang": "S1" },
+        { "code": "EKP", "name": "Ekonomi Pembangunan", "jenjang": "S1" },
+        { "code": "AKT", "name": "Akuntansi", "jenjang": "S1" },
+        { "code": "PRW", "name": "Pariwisata", "jenjang": "S1" },
+        { "code": "APJ", "name": "Akuntansi Perpajakan", "jenjang": "D4" },
+        { "code": "D3AKT", "name": "Akuntansi", "jenjang": "D3" }
+      ]
+    },
+    {
+      "code": "FKIP",
+      "name": "Fakultas Keguruan dan Ilmu Pendidikan",
+      "shortName": "FKIP",
+      "description": "Pendidikan matematika, IPA, biologi, bahasa, dan kewarganegaraan.",
+      "prodis": [
+        { "code": "PMT", "name": "Pendidikan Matematika", "jenjang": "S1" },
+        { "code": "PIPA", "name": "Pendidikan IPA", "jenjang": "S1" },
+        { "code": "PBIO", "name": "Pendidikan Biologi", "jenjang": "S1" },
+        { "code": "PBI", "name": "Pendidikan Bahasa Inggris", "jenjang": "S1" },
+        { "code": "PBSI", "name": "Pendidikan Bahasa dan Sastra Indonesia", "jenjang": "S1" },
+        { "code": "PPKN", "name": "Pendidikan Pancasila dan Kewarganegaraan", "jenjang": "S1" },
+        { "code": "S2PBI", "name": "Pendidikan Bahasa Inggris", "jenjang": "S2" },
+        { "code": "S2PBSI", "name": "Pendidikan Bahasa Indonesia", "jenjang": "S2" },
+        { "code": "PPG", "name": "Pendidikan Profesi Guru", "jenjang": "PROFESI" }
+      ]
+    },
+    {
+      "code": "FISIP",
+      "name": "Fakultas Ilmu Sosial dan Ilmu Politik",
+      "shortName": "FISIP",
+      "description": "Ilmu komunikasi, administrasi negara, hukum, dan administrasi publik.",
+      "prodis": [
+        { "code": "ILKOM", "name": "Ilmu Komunikasi", "jenjang": "S1" },
+        { "code": "IAN", "name": "Ilmu Administrasi Negara", "jenjang": "S1" },
+        { "code": "HKM", "name": "Hukum", "jenjang": "S1" },
+        { "code": "S2AP", "name": "Administrasi Publik", "jenjang": "S2" }
+      ]
+    },
+    {
+      "code": "FAPERTA",
+      "name": "Fakultas Pertanian",
+      "shortName": "Faperta",
+      "description": "Agroteknologi, agribisnis, peternakan, akuakultur, teknologi pangan, gizi, dan farmasi.",
+      "prodis": [
+        { "code": "AGT", "name": "Agroteknologi", "jenjang": "S1" },
+        { "code": "AGB", "name": "Agribisnis", "jenjang": "S1" },
+        { "code": "PTK", "name": "Peternakan", "jenjang": "S1" },
+        { "code": "AKU", "name": "Akuakultur", "jenjang": "S1" },
+        { "code": "TPG", "name": "Teknologi Pangan", "jenjang": "S1" },
+        { "code": "GZI", "name": "Gizi", "jenjang": "S1" },
+        { "code": "D3FAR", "name": "Farmasi", "jenjang": "D3" }
+      ]
+    },
+    {
+      "code": "FT",
+      "name": "Fakultas Teknik",
+      "shortName": "FT",
+      "description": "Teknologi informasi, sipil, mesin, elektro, mekatronika, industri, dan manufaktur.",
+      "prodis": [
+        { "code": "TI", "name": "Teknologi Informasi", "jenjang": "S1" },
+        { "code": "TS", "name": "Teknik Sipil", "jenjang": "S1" },
+        { "code": "TM", "name": "Teknik Mesin", "jenjang": "S1" },
+        { "code": "TE", "name": "Teknik Elektro", "jenjang": "S1" },
+        { "code": "TME", "name": "Teknik Mekatronika", "jenjang": "S1" },
+        { "code": "TIN", "name": "Teknik Industri", "jenjang": "S1" },
+        { "code": "TRPM", "name": "Teknologi Rekayasa Perancangan Manufaktur", "jenjang": "D4" }
+      ]
+    }
+  ]
+}
