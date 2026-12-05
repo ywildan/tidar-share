@@ -4,6 +4,33 @@ Cabang: `arena/0feee6db-tidar-share` (13 commit kecil, urut: token → komponen
 dasar → chrome → materi → moderasi/dashboard/admin → beranda → formulir →
 fakultas → sisa halaman → loading/error → perbaikan aksesibilitas).
 
+## Rombakan gaya kedua — institusional (menggantikan gaya v1 di atas)
+
+Atas permintaan pemilik produk (PR #1 belum di-merge): gaya v1 yang krem-teal
+editorial dibuang total dan diganti **formal institusional**. Struktur,
+komponen, dan perbaikan kegunaan v1 dipertahankan; yang berubah adalah
+sistem visualnya.
+
+- **Palet dari logo Universitas Tidar** (hanya warnanya; logo/lambang tidak
+  ditampilkan). Warna dominan diukur dari berkas logo dengan skrip piksel:
+  biru `#365E95`, emas `#CD9934`, hitam `#050708`, putih. Skala navy
+  dibangun dari biru itu (primary `#2C4E7A` agar teks tombol ≥ AA), skala
+  gold dari emas logo. Emas dipakai hemat: garis tepi header/footer, garis
+  judul halaman, tombol "Gabung"/"Cari materi" di atas biru.
+- **Tipografi:** Plus Jakarta Sans Variable untuk semuanya (self-host
+  Fontsource); judul extrabold tracking-tight navy — tidak ada serif lagi.
+  Paket Source Sans/Serif v1 dicabut.
+- **Bentuk:** radius dipertajam 2/4/6/8px; latar abu kebiruan `#F2F4F7`,
+  kartu putih, teks tinta `#14181D` (dari hitam logo).
+- **Struktur khas:** header pita navy-700 + garis emas 3px di bawahnya;
+  hero beranda pita navy-800 dengan tombol emas; footer navy-900; judul
+  halaman diberi garis emas 56px di bawahnya (`PageHeader`).
+- **Kontras v2 terukur:** teks isi 16.18:1, teks sekunder 6.13:1, putih di
+  atas primary 8.47:1, navy-950 di atas emas 6.06:1, emas-700 di atas putih
+  5.30:1, semua pasangan semantik ≥ 5.40:1.
+- Build v2: lint + typecheck + build hijau; First Load JS tidak berubah
+  (shared 103 kB, `/moderasi` 120 kB).
+
 ## Langkah A — Audit (sebelum mengubah kode)
 
 Metode: inspeksi seluruh 19 rute dan 11 komponen di kode, ditambah render
