@@ -33,11 +33,11 @@ Verifikasi cepat: buka <http://127.0.0.1:54323> untuk Supabase Studio, dan
 <http://127.0.0.1:54324> untuk kotak surat lokal (Mailpit) bila ingin mencoba
 tautan masuk lewat email.
 
-Bila `npm run db:start` gagal karena kehabisan disk, jalankan dulu:
-
-```bash
-npm run db:start -- -x studio,logflare,vector,realtime,edge-runtime,imgproxy,postgres-meta,supavisor
-```
+> Studio dimatikan di `supabase/config.jsonc` supaya stack lokal ringan
+> (sekitar 3,4 GB image dan 6 container, bukan 8,4 GB). Kalau butuh Studio,
+> ubah `"studio": { "enabled": false }` menjadi `true` lalu jalankan
+> `npm run db:start` sekali lagi. Layanan lain yang juga dimatikan: realtime,
+> edge runtime, analytics, dan vector — tidak ada yang dipakai aplikasi ini.
 
 Untuk menghentikan: `npx supabase stop`.
 
