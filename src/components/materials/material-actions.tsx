@@ -43,11 +43,11 @@ export function MaterialActions({
 
   const toggleClass = (active: boolean) =>
     active
-      ? "border-primary bg-accent text-accent-foreground hover:bg-navy-100"
+      ? "border-indigo-200 bg-primary-soft text-accent-foreground hover:bg-indigo-100"
       : undefined;
 
   return (
-    <section aria-label="Tindakan pada materi" className="mt-8">
+    <section aria-label="Tindakan pada materi">
       <div className="flex flex-wrap items-center gap-2">
         <Button
           type="button"
@@ -112,6 +112,7 @@ export function MaterialActions({
           type="button"
           variant="ghost"
           disabled={pending}
+          className="sm:ml-auto"
           aria-expanded={showReport}
           onClick={() => {
             if (!requireAuth("melaporkan materi")) return;
@@ -131,7 +132,7 @@ export function MaterialActions({
 
       {showReport ? (
         <form
-          className="mt-4 space-y-3 border-t pt-4"
+          className="mt-4 space-y-3 rounded-xl border bg-muted/40 p-4"
           action={(formData) => {
             startTransition(async () => {
               const res = await reportMaterial(materialId, { ok: false, message: "" }, formData);

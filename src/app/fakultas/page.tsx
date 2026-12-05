@@ -1,68 +1,75 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { getFaculties } from "@/lib/queries";
 import { JENJANG_LABEL } from "@/lib/catalog";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 
 export const metadata: Metadata = {
-  title: "Jelajahi Fakultas",
+  title: "Fakultas & Program Studi",
   description:
     "Daftar fakultas dan program studi Universitas Tidar beserta struktur materi kuliahnya.",
 };
 
 export default async function FacultiesPage() {
   const faculties = await getFaculties();
+  const prodiTotal = faculties.reduce((acc, f) => acc + f.prodis.length, 0);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <PageContainer>
       <PageHeader
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Fakultas" },
-        ]}
+        breadcrumbs={[{ label: "Beranda", href: "/" }, { label: "Fakultas" }]}
+        eyebrow="Struktur akademik"
         title="Fakultas & program studi"
-        description={`${faculties.length} fakultas, ${faculties.reduce(
-          (acc, f) => acc + f.prodis.length,
-          0,
-        )} program studi. Pilih prodi untuk melihat mata kuliah per semester, atau gunakan pencarian untuk langsung menemukan materi.`}
+        description={`${faculties.length} fakultas · ${prodiTotal} program studi. Pilih prodi untuk melihat mata kuliah per semester, atau langsung cari materi.`}
       />
 
-      <div className="mt-8 space-y-10">
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
         {faculties.map((faculty) => (
-          <section key={faculty.code} aria-labelledby={`fakultas-${faculty.code}`}>
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0">
+          <section
+            key={faculty.code}
+            aria-labelledby={`fakultas-${faculty.code}`}
+            className="overflow-hidden rounded-2xl border bg-card shadow-xs"
+          >
+            <div className="flex items-start gap-3 border-b bg-muted/40 px-5 py-4">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-xs font-extrabold text-accent-foreground">
+                {faculty.shortName.slice(0, 4)}
+              </span>
+              <div className="min-w-0 flex-1">
                 <h2
                   id={`fakultas-${faculty.code}`}
-                  className="font-sans text-h2 font-extrabold tracking-tight text-primary"
+                  className="text-[15px] font-bold leading-snug text-foreground"
                 >
                   {faculty.name}
                 </h2>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-subtle">
                   {faculty.description}
                 </p>
               </div>
-              <Badge variant="secondary">{faculty.shortName}</Badge>
+              <Badge variant="outline" className="shrink-0">
+                {faculty.shortName}
+              </Badge>
             </div>
 
-            <ul className="mt-3 divide-y rounded-lg border bg-card">
+            <ul className="divide-y divide-border/80">
               {faculty.prodis.map((prodi) => (
                 <li key={prodi.code}>
                   <Link
                     href={`/fakultas/${faculty.code.toLowerCase()}/${prodi.code.toLowerCase()}`}
-                    className="group flex min-h-11 items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-muted/60 sm:px-5"
+                    className="group flex min-h-11 items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-muted/60"
                   >
-                    <span className="min-w-0">
-                      <span className="block truncate font-medium group-hover:text-primary-strong group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <GraduationCap className="size-4 shrink-0 text-faint" aria-hidden />
+                      <span className="truncate text-sm font-medium text-foreground group-hover:text-indigo-700 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">
                         {prodi.name}
                       </span>
                     </span>
                     <span className="flex shrink-0 items-center gap-2">
-                      <Badge variant="outline">{JENJANG_LABEL[prodi.jenjang]}</Badge>
-                      <ChevronRight
-                        className="size-4 text-muted-foreground"
+                      <Badge variant="secondary">{JENJANG_LABEL[prodi.jenjang]}</Badge>
+                      <ArrowUpRight
+                        className="size-3.5 text-faint transition-colors group-hover:text-indigo-600"
                         aria-hidden
                       />
                     </span>
@@ -73,6 +80,6 @@ export default async function FacultiesPage() {
           </section>
         ))}
       </div>
-    </div>
+    </PageContainer>
   );
 }

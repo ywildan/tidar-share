@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen, ChevronRight } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import {
   getCoursesByProdi,
   getFaculty,
@@ -9,9 +9,11 @@ import {
   type CourseRow,
 } from "@/lib/queries";
 import { JENJANG_LABEL } from "@/lib/catalog";
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 
 type Props = { params: Promise<{ kode: string; prodi: string }> };
 
@@ -45,7 +47,7 @@ export default async function ProdiPage({ params }: Props) {
     Object.keys(courses).length > 0 || general.length > 0;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <PageContainer>
       <PageHeader
         breadcrumbs={[
           { label: "Beranda", href: "/" },
@@ -56,17 +58,23 @@ export default async function ProdiPage({ params }: Props) {
           },
           { label: found.name },
         ]}
+        eyebrow={faculty.shortName}
         title={found.name}
-        description={`${faculty.name} · Jenjang ${JENJANG_LABEL[found.jenjang]}`}
+        description={`${faculty.name} · Jenjang ${JENJANG_LABEL[found.jenjang]} · ${coursesCount(courses) + general.length} mata kuliah terdaftar`}
+        actions={
+          <Link href={`/materi?matkul=&fakultas=${faculty.code.toLowerCase()}`} className={buttonVariants({ variant: "secondary" })}>
+            Cari materi prodi ini
+          </Link>
+        }
       />
 
       {general.length > 0 && (
-        <section className="mt-10">
-          <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Mata kuliah umum</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+        <section className="mt-8">
+          <h2 className="text-[15px] font-bold text-foreground">Mata kuliah umum</h2>
+          <p className="mt-0.5 text-xs text-subtle">
             Berlaku lintas program studi.
           </p>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {general.map((course) => (
               <li key={course.id}>
                 <CourseRow course={course} />
@@ -76,8 +84,8 @@ export default async function ProdiPage({ params }: Props) {
         </section>
       )}
 
-      <section className="mt-10">
-        <h2 className="font-sans text-h2 font-extrabold tracking-tight text-primary">Mata kuliah per semester</h2>
+      <section className="mt-8">
+        <h2 className="text-[15px] font-bold text-foreground">Mata kuliah per semester</h2>
 
         {!hasAnyCourse ? (
           <EmptyState
@@ -94,16 +102,17 @@ export default async function ProdiPage({ params }: Props) {
             </Link>
           </EmptyState>
         ) : (
-          <div className="mt-4 space-y-8">
+          <div className="mt-4 space-y-6">
             {Array.from({ length: 8 }, (_, i) => i + 1).map((semester) => {
               const rows = courses[semester] ?? [];
               if (rows.length === 0) return null;
               return (
                 <div key={semester}>
-                  <h3 className="text-sm font-semibold text-muted-foreground">
+                  <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-faint">
+                    <span className="h-px w-4 bg-border-strong" aria-hidden />
                     Semester {semester}
                   </h3>
-                  <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                  <ul className="mt-2 grid gap-3 sm:grid-cols-2">
                     {rows.map((course) => (
                       <li key={course.id}>
                         <CourseRow course={course} />
@@ -116,30 +125,38 @@ export default async function ProdiPage({ params }: Props) {
           </div>
         )}
       </section>
-    </div>
+    </PageContainer>
   );
+}
+
+function coursesCount(courses: Record<number, CourseRow[]>): number {
+  return Object.values(courses).reduce((acc, rows) => acc + rows.length, 0);
 }
 
 function CourseRow({ course }: { course: CourseRow }) {
   return (
     <Link
       href={`/materi?matkul=${course.id}`}
-      className="group flex min-h-11 items-center gap-3 rounded-lg border bg-card px-4 py-3.5 transition-colors hover:bg-muted/60"
+      className="group flex min-h-[64px] items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
     >
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium group-hover:text-primary-strong group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">
           {course.name}
         </span>
-        <span className="mt-0.5 block text-xs text-muted-foreground">
-          Semester {course.semester}
-          {course.sks ? ` · ${course.sks} SKS` : ""}
-          {course.material_count > 0
-            ? ` · ${course.material_count} materi`
-            : " · belum ada materi"}
+        <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-subtle">
+          <Badge variant="secondary">Sem {course.semester}</Badge>
+          {course.sks ? <span>{course.sks} SKS</span> : null}
+          {course.material_count > 0 ? (
+            <span className="font-semibold text-teal">
+              {course.material_count} materi
+            </span>
+          ) : (
+            <span className="text-faint">belum ada materi</span>
+          )}
         </span>
       </span>
-      <ChevronRight
-        className="size-4 shrink-0 text-muted-foreground"
+      <ArrowUpRight
+        className="size-4 shrink-0 text-faint transition-colors group-hover:text-indigo-600"
         aria-hidden
       />
     </Link>

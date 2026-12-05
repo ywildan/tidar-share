@@ -5,11 +5,11 @@ import { getFaculties, searchMaterials, type MaterialRow as MaterialRowData } fr
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { MATERIAL_TYPES, MATERIAL_TYPE_LABEL, type MaterialType } from "@/lib/catalog";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Field } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 import { MaterialRow } from "@/components/materials/material-row";
 import { cn } from "@/lib/utils";
 
@@ -58,39 +58,47 @@ export default async function SearchPage({ searchParams }: Props) {
   const activeChips = buildChips(sp, faculties);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <PageContainer>
       <PageHeader
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Cari materi" },
-        ]}
+        breadcrumbs={[{ label: "Beranda", href: "/" }, { label: "Pustaka materi" }]}
+        eyebrow="Pustaka"
         title="Cari materi"
-        description="Slide, rangkuman, soal ujian, dan laporan praktikum. Cari berdasarkan judul, mata kuliah, tag, atau nama dosen — lalu saring menurut fakultas, semester, dan tahun ajaran."
+        description="Slide, rangkuman, soal ujian, dan laporan praktikum dari mahasiswa. Cari berdasarkan judul, mata kuliah, tag, atau nama dosen."
       />
 
-      <form action="/materi" method="get" role="search" className="mt-6 rounded-lg border bg-card p-4 sm:p-5">
+      {/* -------------------------------------------------- kotak pencarian */}
+      <form
+        action="/materi"
+        method="get"
+        role="search"
+        className="mt-5 rounded-2xl border bg-card p-4 shadow-xs sm:p-5"
+      >
         {sp.matkul ? <input type="hidden" name="matkul" value={sp.matkul} /> : null}
         <div className="flex flex-col gap-2 sm:flex-row">
-          <div className="flex-1">
+          <div className="relative flex-1">
             <label htmlFor="q" className="sr-only">
               Kata kunci pencarian
             </label>
-            <Input
+            <Search
+              className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-faint"
+              aria-hidden
+            />
+            <input
               id="q"
               name="q"
               type="search"
               defaultValue={sp.q ?? ""}
               placeholder="Judul, mata kuliah, tag, atau nama dosen"
-              icon={<Search aria-hidden />}
+              className="h-12 w-full rounded-xl border border-border-strong bg-card pl-11 pr-4 text-base text-foreground shadow-xs placeholder:text-subtle transition-[border-color,box-shadow] focus:border-primary focus:outline-none focus:ring-4 focus:ring-indigo-100"
             />
           </div>
-          <Button type="submit" size="lg" className="shrink-0">
+          <Button type="submit" size="lg" className="shrink-0 rounded-xl">
             <Search aria-hidden />
             Cari materi
           </Button>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-3 border-t pt-4 lg:grid-cols-5">
           <Field id="fakultas" label="Fakultas">
             <Select id="fakultas" name="fakultas" defaultValue={sp.fakultas ?? ""}>
               <option value="">Semua fakultas</option>
@@ -145,34 +153,48 @@ export default async function SearchPage({ searchParams }: Props) {
         </div>
       </form>
 
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-small text-muted-foreground" aria-live="polite">
+          {configured ? (
+            <>
+              <span className="font-bold text-foreground">{total}</span> materi
+              ditemukan
+              {sp.q ? (
+                <>
+                  {" "}untuk <span className="font-semibold text-foreground">“{sp.q}”</span>
+                </>
+              ) : null}
+            </>
+          ) : (
+            "Pencarian aktif setelah database Supabase terhubung."
+          )}
+        </p>
+        {activeChips.length > 0 ? (
+          <Link
+            href="/materi"
+            className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline"
+          >
+            <X className="size-3.5" aria-hidden />
+            Hapus semua filter
+          </Link>
+        ) : null}
+      </div>
+
       {activeChips.length > 0 ? (
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Filter aktif:</span>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
           {activeChips.map((chip) => (
             <Link
               key={chip.key}
               href={chip.href}
               aria-label={`Hapus filter ${chip.label}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border-strong bg-card px-2.5 py-1 text-xs font-medium hover:bg-muted sm:min-h-8"
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-indigo-200 bg-primary-soft px-3 text-xs font-semibold text-accent-foreground transition-colors hover:bg-indigo-100"
             >
               {chip.label}
               <X className="size-3.5" aria-hidden />
             </Link>
           ))}
-          <Link
-            href="/materi"
-            className="inline-flex min-h-11 items-center rounded-md px-2 text-xs font-semibold text-primary-strong hover:underline sm:min-h-8"
-          >
-            Hapus semua filter
-          </Link>
         </div>
       ) : null}
-
-      <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">
-        {configured
-          ? `${total} materi ditemukan${sp.q ? ` untuk “${sp.q}”` : ""}.`
-          : "Pencarian aktif setelah database Supabase terhubung."}
-      </p>
 
       {!configured ? (
         <EmptyState
@@ -209,7 +231,7 @@ export default async function SearchPage({ searchParams }: Props) {
           </EmptyState>
         )
       ) : (
-        <ul className="mt-4 divide-y rounded-lg border bg-card">
+        <ul className="mt-4 divide-y overflow-hidden rounded-2xl border bg-card shadow-xs">
           {rows.map((m) => (
             <MaterialRow key={m.id} material={m} />
           ))}
@@ -219,12 +241,12 @@ export default async function SearchPage({ searchParams }: Props) {
       {configured && totalPages > 1 ? (
         <nav
           aria-label="Navigasi halaman"
-          className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm"
+          className="mt-6 flex flex-wrap items-center justify-center gap-1.5 text-sm"
         >
           {page > 1 ? (
             <Link
               href={buildHref(sp, page - 1)}
-              className="inline-flex min-h-11 items-center rounded-md border border-border-strong bg-card px-4 font-medium hover:bg-muted sm:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-card px-3.5 font-medium shadow-xs hover:bg-muted sm:min-h-9"
             >
               Sebelumnya
             </Link>
@@ -232,9 +254,9 @@ export default async function SearchPage({ searchParams }: Props) {
           {Array.from({ length: totalPages }, (_, i) => i + 1)
             .filter((p) => p === 1 || p === totalPages || Math.abs(p - page) <= 1)
             .map((p, idx, arr) => (
-              <span key={p} className="flex items-center gap-2">
+              <span key={p} className="flex items-center gap-1.5">
                 {idx > 0 && arr[idx - 1] !== p - 1 ? (
-                  <span className="text-muted-foreground" aria-hidden>
+                  <span className="text-faint" aria-hidden>
                     …
                   </span>
                 ) : null}
@@ -243,9 +265,9 @@ export default async function SearchPage({ searchParams }: Props) {
                   aria-current={p === page ? "page" : undefined}
                   aria-label={`Halaman ${p}`}
                   className={cn(
-                    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 font-medium sm:min-h-9 sm:min-w-9",
+                    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 font-semibold sm:min-h-9 sm:min-w-9",
                     p === page
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-primary text-primary-foreground shadow-sm"
                       : "border border-border-strong bg-card hover:bg-muted",
                   )}
                 >
@@ -256,14 +278,14 @@ export default async function SearchPage({ searchParams }: Props) {
           {page < totalPages ? (
             <Link
               href={buildHref(sp, page + 1)}
-              className="inline-flex min-h-11 items-center rounded-md border border-border-strong bg-card px-4 font-medium hover:bg-muted sm:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-card px-3.5 font-medium shadow-xs hover:bg-muted sm:min-h-9"
             >
               Berikutnya
             </Link>
           ) : null}
         </nav>
       ) : null}
-    </div>
+    </PageContainer>
   );
 }
 

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { getFaculty } from "@/lib/queries";
 import { JENJANG_LABEL, catalog } from "@/lib/catalog";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 
 type Props = { params: Promise<{ kode: string }> };
 
@@ -29,7 +30,7 @@ export default async function FacultyPage({ params }: Props) {
   if (!faculty) notFound();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <PageContainer>
       <PageHeader
         breadcrumbs={[
           { label: "Beranda", href: "/" },
@@ -41,30 +42,43 @@ export default async function FacultyPage({ params }: Props) {
         description={faculty.description}
       />
 
-      <h2 className="mt-10 font-sans text-h2 font-extrabold tracking-tight text-primary">Program studi</h2>
-      <ul className="mt-4 divide-y rounded-lg border bg-card">
+      <h2 className="mt-8 flex items-center gap-2 text-[15px] font-bold text-foreground">
+        <GraduationCap className="size-4 text-indigo-600" aria-hidden />
+        Program studi
+        <Badge variant="secondary">{faculty.prodis.length}</Badge>
+      </h2>
+
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
         {faculty.prodis.map((prodi) => (
           <li key={prodi.code}>
             <Link
               href={`/fakultas/${faculty.code.toLowerCase()}/${prodi.code.toLowerCase()}`}
-              className="group flex min-h-11 items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-muted/60 sm:px-5"
+              className="group flex min-h-[68px] items-center gap-3 rounded-xl border bg-card px-4 py-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
             >
-              <span className="min-w-0 truncate font-medium group-hover:text-primary-strong group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2">
-                {prodi.name}
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-[11px] font-extrabold text-muted-foreground">
+                {prodi.code.slice(0, 3)}
               </span>
-              <span className="flex shrink-0 items-center gap-2">
-                <Badge variant="outline">{JENJANG_LABEL[prodi.jenjang]}</Badge>
-                <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold text-foreground group-hover:text-indigo-700">
+                  {prodi.name}
+                </span>
+                <span className="mt-0.5 block text-xs text-subtle">
+                  Jenjang {JENJANG_LABEL[prodi.jenjang]}
+                </span>
               </span>
+              <ArrowUpRight
+                className="size-4 shrink-0 text-faint transition-colors group-hover:text-indigo-600"
+                aria-hidden
+              />
             </Link>
           </li>
         ))}
       </ul>
 
-      <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-        Daftar prodi di atas mengikuti struktur resmi universitas; materi
-        kuliahnya diisi oleh mahasiswa.
+      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-subtle">
+        Daftar prodi mengikuti struktur resmi universitas; materi kuliahnya
+        diisi oleh mahasiswa.
       </p>
-    </div>
+    </PageContainer>
   );
 }

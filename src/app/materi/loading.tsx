@@ -1,35 +1,28 @@
-import { Skeleton, LoadingLabel } from "@/components/ui/skeleton";
+import { LoadingLabel, Skeleton } from "@/components/ui/skeleton";
+import { PageSkeleton, RowsSkeleton } from "@/components/shell/page-skeleton";
 
 export default function SearchLoading() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6" aria-busy="true">
+    <div aria-busy="true">
       <LoadingLabel />
-      <Skeleton className="h-3 w-44" />
-      <Skeleton className="mt-3 h-8 w-56" />
-      <div className="mt-6 rounded-lg border bg-card p-4 sm:p-5">
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <Skeleton className="h-11 flex-1" />
-          <Skeleton className="h-11 w-full sm:w-40" />
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i}>
-              <Skeleton className="h-3 w-20" />
-              <Skeleton className="mt-1.5 h-11 w-full" />
-            </div>
-          ))}
-        </div>
-      </div>
-      <Skeleton className="mt-5 h-4 w-52" />
-      <div className="mt-4 divide-y rounded-lg border bg-card px-4 sm:px-5">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="py-4">
-            <Skeleton className="h-4 w-2/3" />
-            <Skeleton className="mt-2 h-3 w-1/2" />
-            <Skeleton className="mt-2 h-3 w-1/3" />
+      <PageSkeleton>
+        <div className="mt-5 rounded-2xl border bg-card p-4 sm:p-5">
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Skeleton className="h-12 flex-1 rounded-xl" />
+            <Skeleton className="h-12 w-full rounded-xl sm:w-36" />
           </div>
-        ))}
-      </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 border-t pt-4 lg:grid-cols-5">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i}>
+                <Skeleton className="h-2.5 w-16" />
+                <Skeleton className="mt-1.5 h-11 w-full rounded-md" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <Skeleton className="mt-4 h-4 w-40" />
+        <RowsSkeleton count={6} />
+      </PageSkeleton>
     </div>
   );
 }
