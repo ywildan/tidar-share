@@ -7,7 +7,7 @@ import { Alert } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
-import { StatStrip } from "@/components/ui/stat-strip";
+import { PageContainer } from "@/components/shell/page-container";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -31,7 +31,7 @@ export default async function AdminPage() {
   if (profile?.role !== "admin") {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
-        <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Akses admin diperlukan</h1>
+        <h1 className="text-h1 font-extrabold text-foreground">Akses admin diperlukan</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Halaman ini hanya untuk admin TidarShare.
         </p>
@@ -69,8 +69,9 @@ export default async function AdminPage() {
     .lt("created_at", agingCutoff);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <PageContainer>
       <PageHeader
+        eyebrow="Kelola"
         title="Panel admin"
         description="Statistik global dan pengelolaan katalog TidarShare."
         actions={
@@ -80,15 +81,23 @@ export default async function AdminPage() {
         }
       />
 
-      <StatStrip
-        className="mt-6"
-        items={[
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
           { label: "Pengguna", value: String(users ?? 0) },
           { label: "Materi tayang", value: String(published ?? 0) },
           { label: "Menunggu review", value: String(pending ?? 0) },
           { label: "Laporan terbuka", value: String(reports ?? 0) },
-        ]}
-      />
+        ].map((stat) => (
+          <div key={stat.label} className="rounded-xl border bg-card px-4 py-3.5 shadow-xs">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">
+              {stat.label}
+            </p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums tracking-tight text-foreground">
+              {stat.value}
+            </p>
+          </div>
+        ))}
+      </div>
 
       {Number(aging ?? 0) > 0 ? (
         <Alert variant="warning" className="mt-4">
@@ -102,9 +111,9 @@ export default async function AdminPage() {
         </Alert>
       ) : null}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <Card className="p-5 sm:p-6">
-          <h2 className="text-h3 font-semibold">Struktur akademik</h2>
+          <h2 className="text-[15px] font-bold text-foreground">Struktur akademik</h2>
           <p className="mt-1 text-xs text-muted-foreground">
             {faculties.length} fakultas ·{" "}
             {faculties.reduce((a, f) => a + f.prodis.length, 0)} prodi
@@ -124,7 +133,7 @@ export default async function AdminPage() {
         </Card>
 
         <Card className="p-5 sm:p-6">
-          <h2 className="text-h3 font-semibold">Moderator &amp; admin</h2>
+          <h2 className="text-[15px] font-bold text-foreground">Moderator &amp; admin</h2>
           <ul className="mt-3 divide-y text-sm">
             {(moderators ?? []).map((m) => (
               <li key={m.id} className="flex items-center justify-between gap-2 py-2.5">
@@ -140,7 +149,7 @@ export default async function AdminPage() {
           </ul>
         </Card>
       </div>
-    </div>
+    </PageContainer>
   );
 }
 

@@ -40,7 +40,7 @@ export function UploadForm({
     <form
       ref={formRef}
       action={formAction}
-      className="space-y-5 rounded-lg border bg-card p-5 sm:p-6"
+      className="space-y-5 rounded-2xl border bg-card p-5 shadow-xs sm:p-6"
     >
       <Field
         id="course_id"
@@ -159,10 +159,12 @@ export function UploadForm({
         </label>
         <label
           htmlFor="file"
-          className="flex min-h-28 cursor-pointer flex-col items-start justify-center gap-1.5 rounded-lg border-2 border-dashed border-border-strong bg-muted/40 px-4 py-6 text-left transition-colors hover:bg-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+          className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border-strong bg-muted/40 px-4 py-7 text-center transition-colors hover:border-indigo-300 hover:bg-primary-soft/60 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
         >
-          <FileUp className="size-6 text-muted-foreground" aria-hidden />
-          <span className="text-sm font-medium">{fileName ?? "Klik untuk memilih berkas"}</span>
+          <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-indigo-600">
+            <FileUp className="size-5" aria-hidden />
+          </span>
+          <span className="mt-1 text-sm font-semibold">{fileName ?? "Klik untuk memilih berkas"}</span>
           <span className="text-xs text-muted-foreground">
             PDF, DOC/DOCX, PPT/PPTX, XLS/XLSX, JPG, PNG, ZIP · maks 25 MB
           </span>
@@ -190,7 +192,7 @@ export function UploadForm({
       </div>
 
       <div className="space-y-1.5">
-        <label className="flex items-start gap-2.5 rounded-lg border bg-muted/50 p-3.5 text-xs leading-relaxed">
+        <label className="flex items-start gap-2.5 rounded-xl border border-warning-border bg-warning-bg/60 p-3.5 text-xs leading-relaxed">
           <input
             type="checkbox"
             name="declaration"

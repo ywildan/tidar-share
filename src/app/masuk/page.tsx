@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LoginForm } from "@/components/auth/login-form";
-import { Card } from "@/components/ui/card";
+import { AuthStage } from "@/components/auth/auth-stage";
 
 export const metadata: Metadata = {
   title: "Masuk",
@@ -13,36 +13,31 @@ type Props = { searchParams: Promise<{ mode?: string }> };
 export default async function MasukPage({ searchParams }: Props) {
   const { mode } = await searchParams;
 
-  return renderPage(mode === "sandi" ? "sandi" : "tautan");
-}
-
-function renderPage(mode: "tautan" | "sandi") {
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-14 sm:px-6">
-      <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Masuk</h1>
-      <p className="mt-1.5 text-sm text-muted-foreground">
-        Masuk dengan tautan sekali pakai ke email kampus, atau dengan kata sandi.
-      </p>
-
-      <Card className="mt-6 p-5 sm:p-6">
-        <LoginForm defaultMode={mode} />
-      </Card>
-
-      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-        Dengan masuk, kamu menyetujui{" "}
-        <Link href="/kebijakan/privasi" className="underline hover:text-foreground">
-          kebijakan privasi
-        </Link>{" "}
-        dan{" "}
-        <Link href="/kebijakan/pedoman" className="underline hover:text-foreground">
-          pedoman komunitas
-        </Link>
-        . Belum punya akun?{" "}
-        <Link href="/daftar" className="font-semibold text-primary-strong hover:underline">
-          Daftar di sini
-        </Link>
-        .
-      </p>
-    </div>
+    <AuthStage
+      title="Masuk"
+      description="Gunakan tautan sekali pakai ke email kampus, atau kata sandi."
+      aside={
+        <p className="mt-6 text-xs leading-relaxed text-subtle">
+          Dengan masuk, kamu menyetujui{" "}
+          <Link href="/kebijakan/privasi" className="font-medium underline hover:text-foreground">
+            kebijakan privasi
+          </Link>{" "}
+          dan{" "}
+          <Link href="/kebijakan/pedoman" className="font-medium underline hover:text-foreground">
+            pedoman komunitas
+          </Link>
+          . Belum punya akun?{" "}
+          <Link href="/daftar" className="font-bold text-indigo-700 hover:underline">
+            Gabung di sini
+          </Link>
+          .
+        </p>
+      }
+    >
+      <div className="rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+        <LoginForm defaultMode={mode === "sandi" ? "sandi" : "tautan"} />
+      </div>
+    </AuthStage>
   );
 }

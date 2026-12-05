@@ -38,10 +38,10 @@ export function LoginForm({ defaultMode = "tautan" }: { defaultMode?: Mode }) {
 
   const tabClass = (active: boolean) =>
     cn(
-      "inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors",
+      "inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold transition-colors",
       active
-        ? "border border-border bg-card text-foreground"
-        : "border border-transparent text-muted-foreground hover:text-foreground",
+        ? "bg-card text-foreground shadow-sm"
+        : "text-muted-foreground hover:text-foreground",
     );
 
   return (
@@ -49,7 +49,7 @@ export function LoginForm({ defaultMode = "tautan" }: { defaultMode?: Mode }) {
       <div
         role="tablist"
         aria-label="Cara masuk"
-        className="mb-5 grid grid-cols-2 gap-1 rounded-lg border bg-muted/60 p-1"
+        className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1"
       >
         <button
           type="button"

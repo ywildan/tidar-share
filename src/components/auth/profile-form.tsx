@@ -103,7 +103,7 @@ export function ProfileForm({
         </Select>
       </Field>
 
-      <label className="flex items-start gap-2.5 rounded-lg border bg-muted/50 p-3 text-xs leading-relaxed">
+      <label className="flex items-start gap-2.5 rounded-xl border bg-muted/50 p-3 text-xs leading-relaxed">
         <input
           type="checkbox"
           name="consent"
@@ -116,7 +116,7 @@ export function ProfileForm({
         </span>
       </label>
 
-      <label className="flex items-start gap-2.5 rounded-lg border bg-muted/50 p-3 text-xs leading-relaxed">
+      <label className="flex items-start gap-2.5 rounded-xl border bg-muted/50 p-3 text-xs leading-relaxed">
         <input
           type="checkbox"
           name="copyright"

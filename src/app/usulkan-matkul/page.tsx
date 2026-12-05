@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { getFaculties } from "@/lib/queries";
 import { ProposeCourseForm } from "@/components/courses/propose-course-form";
 import { Alert } from "@/components/ui/alert";
-import { Card } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -34,22 +34,19 @@ export default async function ProposeCoursePage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/dashboard" className="hover:text-foreground hover:underline">Dashboard</Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">Usulkan mata kuliah</span>
-      </nav>
+    <PageContainer className="max-w-lg">
+      <PageHeader
+        breadcrumbs={[
+          { label: "Dashboard", href: "/dashboard" },
+          { label: "Usulkan mata kuliah" },
+        ]}
+        title="Usulkan mata kuliah"
+        description="Gunakan bila matkul yang ingin kamu unggahi belum terdaftar. Moderator prodi meninjau usulan sebelum materi bisa menempel."
+      />
 
-      <h1 className="mt-4 font-sans text-h1 font-extrabold tracking-tight text-primary">Usulkan mata kuliah</h1>
-      <p className="mt-1.5 text-sm text-muted-foreground">
-        Gunakan bila matkul yang ingin kamu unggahi belum terdaftar. Moderator
-        prodi meninjau usulan sebelum materi bisa menempel.
-      </p>
-
-      <Card className="mt-6 p-5 sm:p-6">
+      <div className="mt-6 rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
         <ProposeCourseForm prodiOptions={prodiOptions} />
-      </Card>
-    </div>
+      </div>
+    </PageContainer>
   );
 }

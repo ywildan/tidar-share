@@ -70,15 +70,15 @@ export function ModerationQueue({
   const [tab, setTab] = useState<"queue" | "reports" | "courses">("queue");
 
   const tabs = [
-    { key: "queue" as const, label: `Antrean materi (${items.length})` },
-    { key: "reports" as const, label: `Laporan (${reports.length})` },
-    { key: "courses" as const, label: `Usulan matkul (${pendingCourses.length})` },
+    { key: "queue" as const, label: "Antrean materi", count: items.length, icon: Inbox },
+    { key: "reports" as const, label: "Laporan", count: reports.length, icon: Flag },
+    { key: "courses" as const, label: "Usulan matkul", count: pendingCourses.length, icon: BookOpen },
   ];
 
   return (
     <div className="mt-6">
       <div
-        className="flex gap-1 overflow-x-auto rounded-lg border bg-muted/60 p-1"
+        className="flex gap-1 overflow-x-auto rounded-xl border bg-card p-1 shadow-xs"
         role="tablist"
         aria-label="Jenis antrean"
       >
@@ -91,13 +91,26 @@ export function ModerationQueue({
             aria-controls={`panel-${t.key}`}
             onClick={() => setTab(t.key)}
             className={cn(
-              "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-3.5 text-sm font-medium transition-colors",
+              "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-semibold transition-colors",
               tab === t.key
-                ? "border border-border bg-card text-foreground"
-                : "border border-transparent text-muted-foreground hover:text-foreground",
+                ? "bg-primary-soft text-accent-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
+            <t.icon className="size-4" aria-hidden />
             {t.label}
+            <span
+              className={cn(
+                "inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums",
+                t.count === 0
+                  ? "bg-muted text-faint"
+                  : tab === t.key
+                    ? "bg-primary text-white"
+                    : "bg-muted text-muted-foreground",
+              )}
+            >
+              {t.count}
+            </span>
           </button>
         ))}
       </div>
@@ -142,9 +155,9 @@ function QueueList({ items }: { items: QueueItem[] }) {
       ) : null}
       <ul className="space-y-3">
         {items.map((item) => (
-          <li key={item.id} className="rounded-lg border bg-card p-4 sm:p-5">
+          <li key={item.id} className="rounded-2xl border bg-card p-4 shadow-xs sm:p-5">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="primary">{item.type}</Badge>
+              <Badge variant="teal">{item.type}</Badge>
               <span className="text-xs text-muted-foreground">
                 {new Date(item.createdAt).toLocaleString("id-ID", {
                   dateStyle: "medium",
@@ -337,7 +350,7 @@ function ReportList({ reports }: { reports: ReportItem[] }) {
       ) : null}
       <ul className="space-y-3">
         {reports.map((r) => (
-          <li key={r.id} className="rounded-lg border bg-card p-4 sm:p-5">
+          <li key={r.id} className="rounded-2xl border bg-card p-4 shadow-xs sm:p-5">
             <div className="flex items-start gap-2.5">
               <Flag className="mt-0.5 size-4 shrink-0 text-danger" aria-hidden />
               <div className="min-w-0">
@@ -409,7 +422,7 @@ function ReportList({ reports }: { reports: ReportItem[] }) {
                     href={`/materi/${r.materialId}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border-strong bg-card px-4 text-sm font-medium hover:bg-muted sm:min-h-9"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-card px-4 text-sm font-semibold shadow-xs hover:bg-muted sm:min-h-9"
                   >
                     <ExternalLink className="size-4" aria-hidden />
                     Lihat materi
@@ -481,7 +494,7 @@ function CourseList({ courses }: { courses: PendingCourse[] }) {
           {notice.text}
         </Alert>
       ) : null}
-      <ul className="divide-y rounded-lg border bg-card">
+      <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-xs">
         {courses.map((c) => (
           <li key={c.id} className="flex flex-wrap items-center gap-3 p-4">
             <div className="min-w-0 flex-1">

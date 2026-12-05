@@ -7,6 +7,7 @@ import { UploadForm } from "@/components/upload/upload-form";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { PageContainer } from "@/components/shell/page-container";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -34,7 +35,7 @@ export default async function UploadPage() {
   if (!profile.is_verified || profile.status !== "active") {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
-        <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Akun belum aktif</h1>
+        <h1 className="text-h1 font-extrabold text-foreground">Akun belum aktif</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Verifikasi email kampus (@students.untidar.ac.id) diperlukan sebelum
           mengunggah materi. Akun yang ditangguhkan juga tidak dapat mengunggah
@@ -67,17 +68,13 @@ export default async function UploadPage() {
   const courses = [...(generalCourses ?? []), ...(ownCourses ?? [])];
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/dashboard" className="hover:text-foreground hover:underline">
-          Dashboard
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">Bagikan materi</span>
-      </nav>
-
+    <PageContainer className="max-w-2xl">
       <PageHeader
-        className="mt-3"
+        breadcrumbs={[
+          { label: "Dashboard", href: "/dashboard" },
+          { label: "Bagikan materi" },
+        ]}
+        eyebrow="Unggah"
         title="Bagikan materi"
         description="Materi akan ditinjau moderator prodimu sebelum tayang. Pastikan berkas adalah karya sendiri atau yang kamu punya izin membagikannya."
       />
@@ -98,6 +95,6 @@ export default async function UploadPage() {
           <UploadForm courses={courses} />
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }

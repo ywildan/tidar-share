@@ -6,6 +6,7 @@ import { MATERIAL_TYPE_LABEL, type MaterialType } from "@/lib/catalog";
 import { ModerationQueue } from "@/components/moderation/moderation-queue";
 import { PageHeader } from "@/components/ui/page-header";
 import { buttonVariants } from "@/components/ui/button";
+import { PageContainer } from "@/components/shell/page-container";
 
 // Halaman ini bergantung pada sesi pengguna. Paksa render dinamis agar
 // tidak dibekukan sebagai HTML statis saat build berjalan tanpa env.
@@ -29,7 +30,7 @@ export default async function ModerationPage() {
   if (!profile || (profile.role !== "moderator" && profile.role !== "admin")) {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
-        <h1 className="font-sans text-h1 font-extrabold tracking-tight text-primary">Akses terbatas</h1>
+        <h1 className="text-h1 font-extrabold text-foreground">Akses terbatas</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Halaman ini hanya untuk moderator dan admin. Jika kamu moderator
           prodi, masuk dengan akun yang sudah ditetapkan oleh admin.
@@ -73,8 +74,9 @@ export default async function ModerationPage() {
     .order("created_at");
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <PageContainer>
       <PageHeader
+        eyebrow="Kelola"
         title="Moderasi"
         description={`${profile.display_name} · ${profile.role === "admin" ? "Admin" : "Moderator prodi"}. Tinjau materi yang menunggu, tangani laporan, dan setujui usulan mata kuliah.`}
         actions={
@@ -117,6 +119,6 @@ export default async function ModerationPage() {
           createdAt: c.created_at,
         }))}
       />
-    </div>
+    </PageContainer>
   );
 }
