@@ -61,7 +61,7 @@ export default function AboutPage() {
       </Alert>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <section className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
+        <section className="rounded-2xl bg-card p-5 shadow-sm sm:p-6">
           <h2 className="text-[15px] font-bold text-foreground">Masalah yang kami lihat</h2>
           <p className="mt-2 text-small leading-relaxed text-muted-foreground">
             Materi kuliah tersebar di grup WhatsApp per angkatan dan Google Drive
@@ -71,8 +71,8 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="rounded-2xl border border-indigo-200 bg-primary-soft p-5 sm:p-6">
-          <span className="grid size-10 place-items-center rounded-xl bg-card text-indigo-600 shadow-xs">
+        <section className="rounded-2xl bg-primary-soft p-5 shadow-sm sm:p-6">
+          <span className="grid size-10 place-items-center rounded-xl bg-card text-indigo-600 shadow-raised">
             <BookOpen className="size-5" aria-hidden />
           </span>
           <h2 className="mt-3 text-[15px] font-bold text-accent-foreground">
@@ -90,8 +90,8 @@ export default function AboutPage() {
         <h2 className="text-[15px] font-bold text-foreground">Prinsip kami</h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {PRINCIPLES.map((p) => (
-            <li key={p.title} className="flex gap-3 rounded-xl border bg-card p-4 shadow-xs">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
+            <li key={p.title} className="flex gap-3 rounded-2xl bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-background text-muted-foreground shadow-inset">
                 <p.icon className="size-4" aria-hidden />
               </span>
               <div>
@@ -103,7 +103,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mt-4 rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
+      <section className="mt-4 rounded-2xl bg-card p-5 shadow-sm sm:p-6">
         <h2 className="text-[15px] font-bold text-foreground">Kontak & pelaporan</h2>
         <p className="mt-1.5 text-small leading-relaxed text-muted-foreground">
           Kanal kontak resmi (email/Instagram) akan dicantumkan sebelum

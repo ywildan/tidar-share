@@ -53,9 +53,9 @@ export default async function FacultyPage({ params }: Props) {
           <li key={prodi.code}>
             <Link
               href={`/fakultas/${faculty.code.toLowerCase()}/${prodi.code.toLowerCase()}`}
-              className="group flex min-h-[68px] items-center gap-3 rounded-xl border bg-card px-4 py-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
+              className="group flex min-h-[68px] items-center gap-3 rounded-2xl bg-card px-4 py-3.5 shadow-sm transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-inset"
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-[11px] font-extrabold text-muted-foreground">
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-background text-[11px] font-extrabold text-muted-foreground shadow-inset">
                 {prodi.code.slice(0, 3)}
               </span>
               <span className="min-w-0 flex-1">

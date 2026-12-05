@@ -40,7 +40,7 @@ export function UploadForm({
     <form
       ref={formRef}
       action={formAction}
-      className="space-y-5 rounded-2xl border bg-card p-5 shadow-xs sm:p-6"
+      className="space-y-5 rounded-2xl bg-card p-5 shadow-sm sm:p-6"
     >
       <Field
         id="course_id"
@@ -159,9 +159,9 @@ export function UploadForm({
         </label>
         <label
           htmlFor="file"
-          className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border-strong bg-muted/40 px-4 py-7 text-center transition-colors hover:border-indigo-300 hover:bg-primary-soft/60 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+          className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-control-border bg-background px-4 py-7 text-center shadow-inset transition-[box-shadow,border-color] hover:border-control-border-hover hover:shadow-inset-deep has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
         >
-          <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-indigo-600">
+          <span className="grid size-11 place-items-center rounded-full bg-card text-indigo-600 shadow-sm">
             <FileUp className="size-5" aria-hidden />
           </span>
           <span className="mt-1 text-sm font-semibold">{fileName ?? "Klik untuk memilih berkas"}</span>
@@ -192,7 +192,7 @@ export function UploadForm({
       </div>
 
       <div className="space-y-1.5">
-        <label className="flex items-start gap-2.5 rounded-xl border border-warning-border bg-warning-bg/60 p-3.5 text-xs leading-relaxed">
+        <label className="flex items-start gap-2.5 rounded-xl bg-warning-bg p-3.5 text-xs leading-relaxed shadow-[inset_2px_2px_5px_rgb(163_177_198/0.35),inset_-2px_-2px_5px_rgb(255_255_255/0.6)]">
           <input
             type="checkbox"
             name="declaration"

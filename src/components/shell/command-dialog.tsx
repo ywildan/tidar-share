@@ -24,8 +24,7 @@ const SUGGESTIONS = [
 
 /**
  * Dialog pencarian global (⌘K / Ctrl+K). Satu jalur cepat: ketik kata
- * kunci → Enter → halaman hasil. Tautan pintas mengarah ke halaman
- * berikutnya yang paling sering dibutuhkan.
+ * kunci → Enter → halaman hasil. Panel melayang tinggi di atas kanvas.
  */
 export function CommandDialog() {
   const { searchOpen, setSearchOpen, session } = useShell();
@@ -70,7 +69,7 @@ export function CommandDialog() {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-navy-950/40 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-[#1b2536]/30 px-4 pt-[12vh] backdrop-blur-[3px]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) setSearchOpen(false);
       }}
@@ -79,30 +78,32 @@ export function CommandDialog() {
         role="dialog"
         aria-modal="true"
         aria-label="Cari materi"
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/60 bg-card shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-3xl bg-card shadow-xl"
       >
         <form
           onSubmit={(e) => {
             e.preventDefault();
             submit();
           }}
-          className="flex items-center gap-3 border-b px-4"
+          className="flex items-center gap-3 px-4 pb-1 pt-2"
         >
-          <Search className="size-5 shrink-0 text-faint" aria-hidden />
-          <input
-            ref={inputRef}
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            type="search"
-            placeholder="Cari judul, mata kuliah, atau dosen…"
-            aria-label="Kata kunci pencarian"
-            className="h-14 w-full bg-transparent text-base text-foreground placeholder:text-subtle focus:outline-none"
-          />
+          <div className="flex h-12 flex-1 items-center gap-3 rounded-xl border border-control-border bg-background px-3.5 shadow-inset transition-[border-color,box-shadow] focus-within:border-primary focus-within:shadow-inset-deep">
+            <Search className="size-5 shrink-0 text-faint" aria-hidden />
+            <input
+              ref={inputRef}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              type="search"
+              placeholder="Cari judul, mata kuliah, atau dosen…"
+              aria-label="Kata kunci pencarian"
+              className="h-full w-full rounded-lg bg-transparent text-base text-foreground placeholder:text-subtle"
+            />
+          </div>
           <button
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label="Tutup pencarian"
-            className="grid size-8 shrink-0 place-items-center rounded-md text-faint hover:bg-muted hover:text-foreground"
+            className="grid size-11 shrink-0 place-items-center rounded-lg border border-control-border bg-background text-faint shadow-sm transition-shadow hover:text-foreground active:shadow-inset"
           >
             <X className="size-4" aria-hidden />
           </button>
@@ -118,7 +119,7 @@ export function CommandDialog() {
                 <Link
                   href={s.href}
                   onClick={() => setSearchOpen(false)}
-                  className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-foreground hover:bg-muted"
+                  className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-foreground transition-shadow hover:bg-white/50 hover:shadow-raised"
                 >
                   <s.icon className="size-4 text-subtle" aria-hidden />
                   {s.label}
@@ -137,7 +138,7 @@ export function CommandDialog() {
                 key={s.href}
                 href={s.href}
                 onClick={() => setSearchOpen(false)}
-                className="inline-flex min-h-9 items-center rounded-full border bg-card px-3 text-xs font-semibold text-muted-foreground hover:border-indigo-200 hover:bg-primary-soft hover:text-accent-foreground"
+                className="inline-flex min-h-11 items-center rounded-full border border-control-border bg-background px-3 text-xs font-semibold text-muted-foreground shadow-inset transition-shadow hover:text-accent-foreground sm:min-h-9"
               >
                 {s.label}
               </Link>
@@ -145,13 +146,13 @@ export function CommandDialog() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t bg-muted/50 px-4 py-2.5 text-[11px] text-subtle">
+        <div className="mx-2 mb-2 flex items-center justify-between rounded-xl bg-background px-4 py-2.5 text-[11px] text-subtle shadow-inset">
           <span>
-            <kbd className="rounded border bg-card px-1 py-0.5 font-sans font-semibold">Enter</kbd>{" "}
+            <kbd className="rounded bg-card px-1.5 py-0.5 font-sans font-semibold shadow-sm">Enter</kbd>{" "}
             untuk mencari
           </span>
           <span>
-            <kbd className="rounded border bg-card px-1 py-0.5 font-sans font-semibold">Esc</kbd>{" "}
+            <kbd className="rounded bg-card px-1.5 py-0.5 font-sans font-semibold shadow-sm">Esc</kbd>{" "}
             untuk menutup
           </span>
         </div>

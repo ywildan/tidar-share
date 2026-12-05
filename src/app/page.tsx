@@ -56,10 +56,15 @@ export default async function HomePage() {
   return (
     <PageContainer>
       {/* ---------------------------------------------- sorotan + pencarian */}
-      <section className="grid gap-4 lg:grid-cols-[1fr_300px]">
-        <div className="bg-aurora relative overflow-hidden rounded-2xl bg-navy-900 px-5 py-8 text-white shadow-lg sm:px-8 sm:py-10">
+      <section className="grid gap-4 lg:grid-cols-[1fr_320px]">
+        {/* Hero: panel gelap yang ditekan ke dalam kanvas, dengan cahaya lembut. */}
+        <div className="on-dark bg-aurora relative overflow-hidden rounded-3xl bg-navy-900 px-5 py-8 text-white shadow-inset-deep ring-1 ring-white/40 sm:px-8 sm:py-10">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-indigo-400/20 blur-3xl"
+          />
           <div className="relative max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-200">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-200 shadow-[inset_1px_1px_2px_rgb(0_0_0/0.35),inset_-1px_-1px_2px_rgb(255_255_255/0.08)]">
               <Sparkles className="size-3.5" aria-hidden />
               Pustaka mahasiswa · inisiatif komunitas
             </p>
@@ -90,12 +95,12 @@ export default async function HomePage() {
                   name="q"
                   type="search"
                   placeholder="Cari “Statistika”, “soal UAS”, nama dosen…"
-                  className="h-12 w-full rounded-xl border border-white/20 bg-white pl-11 pr-4 text-base text-foreground shadow-lg placeholder:text-subtle focus:outline-none focus:ring-4 focus:ring-indigo-400/40"
+                  className="h-12 w-full rounded-xl border border-navy-200 bg-white/95 pl-11 pr-4 text-base text-foreground shadow-[inset_3px_3px_8px_rgb(163_177_198/0.45),inset_-3px_-3px_8px_rgb(255_255_255/0.9)] placeholder:text-subtle"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-primary-strong active:scale-[0.99]"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white shadow-primary transition-[background-color,box-shadow] hover:bg-indigo-500 active:shadow-primary-inset"
               >
                 Cari materi
                 <ArrowRight className="size-4" aria-hidden />
@@ -110,7 +115,7 @@ export default async function HomePage() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex min-h-8 items-center rounded-full border border-white/15 bg-white/[0.06] px-3 text-xs font-semibold text-navy-100 transition-colors hover:border-white/30 hover:bg-white/15 hover:text-white"
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/25 bg-white/[0.06] px-3 text-xs font-semibold text-navy-100 shadow-[inset_1px_1px_2px_rgb(0_0_0/0.3),inset_-1px_-1px_2px_rgb(255_255_255/0.07)] transition-colors hover:bg-white/15 hover:text-white sm:min-h-8"
                 >
                   {link.label}
                 </Link>
@@ -121,12 +126,15 @@ export default async function HomePage() {
 
         {/* ---------------------------------------------------- ringkasan */}
         <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border bg-card p-5 shadow-xs">
+          <div className="rounded-2xl bg-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-foreground">Ringkasan pustaka</h2>
-              <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
+              <span
+                className="size-2.5 rounded-full bg-emerald-500 shadow-[inset_1px_1px_2px_rgb(0_0_0/0.25),0_0_0_3px_rgb(255_255_255/0.5)]"
+                aria-hidden
+              />
             </div>
-            <dl className="mt-4 space-y-3.5">
+            <dl className="mt-4 space-y-2">
               {[
                 { label: "Materi tayang", value: formatCount(stats.materials), icon: FileText },
                 { label: "Kontributor", value: formatCount(stats.contributors), icon: Users },
@@ -137,8 +145,11 @@ export default async function HomePage() {
                   icon: GraduationCap,
                 },
               ].map((item) => (
-                <div key={item.label} className="flex items-center gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
+                <div
+                  key={item.label}
+                  className="flex items-center gap-3 rounded-xl bg-background px-3 py-2 shadow-inset-sm"
+                >
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-card text-muted-foreground shadow-sm">
                     <item.icon className="size-4" aria-hidden />
                   </span>
                   <dt className="flex-1 text-small text-muted-foreground">{item.label}</dt>
@@ -152,9 +163,9 @@ export default async function HomePage() {
 
           <Link
             href="/unggah"
-            className="group flex flex-1 flex-col justify-between gap-3 rounded-2xl border border-indigo-200 bg-primary-soft p-5 transition-colors hover:border-indigo-300 hover:bg-indigo-100"
+            className="group flex flex-1 flex-col justify-between gap-3 rounded-2xl bg-primary-soft p-5 shadow-sm transition-shadow hover:shadow-md"
           >
-            <span className="grid size-10 place-items-center rounded-xl bg-primary text-white shadow-sm">
+            <span className="grid size-11 place-items-center rounded-xl bg-primary text-white shadow-primary">
               <Upload className="size-5" aria-hidden />
             </span>
             <span>
@@ -165,7 +176,7 @@ export default async function HomePage() {
                 Satu unggahan bisa menyelamatkan satu angkatan.
               </span>
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-bold text-indigo-700">
+            <span className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-indigo-700 sm:min-h-0">
               Mulai unggah
               <ArrowUpRight
                 className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -177,7 +188,7 @@ export default async function HomePage() {
       </section>
 
       {/* --------------------------------------------------- fakultas */}
-      <section className="mt-8" aria-labelledby="fakultas-heading">
+      <section className="mt-10" aria-labelledby="fakultas-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 id="fakultas-heading" className="text-h2 font-extrabold text-foreground">
@@ -189,22 +200,22 @@ export default async function HomePage() {
           </div>
           <Link
             href="/fakultas"
-            className="inline-flex min-h-9 items-center gap-1 rounded-md text-small font-bold text-indigo-700 hover:underline"
+            className="inline-flex min-h-11 items-center gap-1 rounded-md text-small font-bold text-indigo-700 hover:underline sm:min-h-9"
           >
             Semua fakultas
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
 
-        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {faculties.map((faculty) => (
             <li key={faculty.code}>
               <Link
                 href={`/fakultas/${faculty.code.toLowerCase()}`}
-                className="group flex h-full flex-col gap-3 rounded-xl border bg-card p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
+                className="group flex h-full flex-col gap-3 rounded-2xl bg-card p-4 shadow-sm transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-inset"
               >
                 <span className="flex items-start justify-between gap-2">
-                  <span className="grid size-10 place-items-center rounded-lg bg-primary-soft text-accent-foreground">
+                  <span className="grid size-10 place-items-center rounded-xl bg-background text-accent-foreground shadow-inset">
                     <GraduationCap className="size-5" aria-hidden />
                   </span>
                   <ArrowUpRight
@@ -231,25 +242,25 @@ export default async function HomePage() {
       </section>
 
       {/* ------------------------------------------------------ materi */}
-      <section className="mt-8 grid gap-4 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl border bg-card shadow-xs">
-          <div className="flex items-center justify-between gap-3 border-b px-5 py-4">
+      <section className="mt-10 grid gap-4 lg:grid-cols-2">
+        <div className="overflow-hidden rounded-2xl bg-card shadow-sm">
+          <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-5">
             <h2 className="flex items-center gap-2 text-[15px] font-bold text-foreground">
-              <span className="grid size-7 place-items-center rounded-md bg-primary-soft text-accent-foreground">
+              <span className="grid size-8 place-items-center rounded-lg bg-primary-soft text-accent-foreground shadow-sm">
                 <Sparkles className="size-4" aria-hidden />
               </span>
               Baru diunggah
             </h2>
             <Link
               href="/materi"
-              className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline"
+              className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline sm:min-h-8"
             >
               Lihat semua
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </div>
           {latest.configured && latest.rows.length > 0 ? (
-            <ul className="divide-y divide-border/80">
+            <ul className="mx-2 mb-2 rounded-xl bg-background py-1 shadow-inset">
               {latest.rows.slice(0, 5).map((m) => (
                 <MaterialRow key={m.id} material={m} compact />
               ))}
@@ -263,24 +274,24 @@ export default async function HomePage() {
           )}
         </div>
 
-        <div className="overflow-hidden rounded-2xl border bg-card shadow-xs">
-          <div className="flex items-center justify-between gap-3 border-b px-5 py-4">
+        <div className="overflow-hidden rounded-2xl bg-card shadow-sm">
+          <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-5">
             <h2 className="flex items-center gap-2 text-[15px] font-bold text-foreground">
-              <span className="grid size-7 place-items-center rounded-md bg-teal-bg text-teal">
+              <span className="grid size-8 place-items-center rounded-lg bg-teal-bg text-teal shadow-sm">
                 <Download className="size-4" aria-hidden />
               </span>
               Paling diunduh
             </h2>
             <Link
               href="/materi?sort=downloads"
-              className="inline-flex min-h-8 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline"
+              className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-indigo-700 hover:underline sm:min-h-8"
             >
               Urutkan unduhan
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </div>
           {popular.configured && popular.rows.length > 0 ? (
-            <ul className="divide-y divide-border/80">
+            <ul className="mx-2 mb-2 rounded-xl bg-background py-1 shadow-inset">
               {popular.rows.slice(0, 5).map((m) => (
                 <MaterialRow key={m.id} material={m} compact />
               ))}
@@ -296,17 +307,17 @@ export default async function HomePage() {
       </section>
 
       {/* ------------------------------------------------------ cara kerja */}
-      <section className="mt-8 grid gap-4 lg:grid-cols-[1fr_320px]">
-        <div className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
+      <section className="mt-10 grid gap-4 lg:grid-cols-[1fr_320px]">
+        <div className="rounded-2xl bg-card p-5 shadow-sm sm:p-6">
           <h2 className="text-h2 font-extrabold text-foreground">Cara kerjanya</h2>
           <ol className="mt-4 grid gap-3 sm:grid-cols-3">
             {STEPS.map((step, i) => (
               <li
                 key={step.title}
-                className="rounded-xl border bg-muted/40 p-4"
+                className="rounded-xl bg-background p-4 shadow-inset"
               >
                 <span className="flex items-center gap-2">
-                  <span className="grid size-8 place-items-center rounded-lg bg-card text-indigo-600 shadow-xs">
+                  <span className="grid size-8 place-items-center rounded-lg bg-card text-indigo-600 shadow-sm">
                     <step.icon className="size-4" aria-hidden />
                   </span>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-faint">
@@ -324,7 +335,7 @@ export default async function HomePage() {
           </ol>
         </div>
 
-        <div className="rounded-2xl border border-warning-border bg-warning-bg p-5 sm:p-6">
+        <div className="rounded-2xl bg-warning-bg p-5 shadow-sm sm:p-6">
           <Badge variant="warning">Soal hak cipta</Badge>
           <h2 className="mt-2 text-[15px] font-bold text-warning">
             Bukan buku berhak cipta
@@ -335,7 +346,7 @@ export default async function HomePage() {
           </p>
           <Link
             href="/kebijakan/hak-cipta"
-            className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-bold text-warning underline"
+            className="mt-3 inline-flex min-h-11 items-center gap-1 text-xs font-bold text-warning underline sm:min-h-9"
           >
             Baca kebijakan
             <ArrowRight className="size-3.5" aria-hidden />

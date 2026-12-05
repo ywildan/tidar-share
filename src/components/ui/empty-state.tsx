@@ -3,8 +3,8 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Keadaan kosong yang informatif: menjelaskan mengapa kosong dan langkah
- * berikutnya. Rata kiri; ikon diberi panggung lembut, bukan kotak dekoratif.
+ * Keadaan kosong yang informatif: cekungan besar di kanvas, ikon di
+ * podium terangkat. Menjelaskan mengapa kosong dan langkah berikutnya.
  */
 function EmptyState({
   icon: Icon,
@@ -22,12 +22,12 @@ function EmptyState({
   return (
     <div
       className={cn(
-        "rounded-xl border border-dashed bg-card/70 px-6 py-10 text-left sm:px-8",
+        "rounded-2xl bg-background px-6 py-10 text-left shadow-inset sm:px-8",
         className,
       )}
     >
       {Icon ? (
-        <span className="grid size-11 place-items-center rounded-lg bg-primary-soft text-accent-foreground">
+        <span className="grid size-12 place-items-center rounded-2xl bg-card text-accent-foreground shadow-sm">
           <Icon className="size-5" aria-hidden />
         </span>
       ) : null}

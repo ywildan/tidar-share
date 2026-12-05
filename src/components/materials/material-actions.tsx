@@ -43,7 +43,7 @@ export function MaterialActions({
 
   const toggleClass = (active: boolean) =>
     active
-      ? "border-indigo-200 bg-primary-soft text-accent-foreground hover:bg-indigo-100"
+      ? "bg-primary-soft text-accent-foreground shadow-soft-inset hover:bg-indigo-100"
       : undefined;
 
   return (
@@ -132,7 +132,7 @@ export function MaterialActions({
 
       {showReport ? (
         <form
-          className="mt-4 space-y-3 rounded-xl border bg-muted/40 p-4"
+          className="mt-4 space-y-3 rounded-xl bg-background p-4 shadow-inset"
           action={(formData) => {
             startTransition(async () => {
               const res = await reportMaterial(materialId, { ok: false, message: "" }, formData);

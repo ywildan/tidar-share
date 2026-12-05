@@ -55,7 +55,7 @@ export default async function LengkapiProfilPage() {
         Email terverifikasi: <strong className="text-foreground">{user.email}</strong>
       </p>
 
-      <div className="mt-6 rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
+      <div className="mt-6 rounded-2xl bg-card p-5 shadow-sm sm:p-6">
         <ProfileForm prodiOptions={prodiOptions} />
       </div>
 

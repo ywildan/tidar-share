@@ -31,10 +31,10 @@ export default async function FacultiesPage() {
           <section
             key={faculty.code}
             aria-labelledby={`fakultas-${faculty.code}`}
-            className="overflow-hidden rounded-2xl border bg-card shadow-xs"
+            className="overflow-hidden rounded-2xl bg-card shadow-sm"
           >
-            <div className="flex items-start gap-3 border-b bg-muted/40 px-5 py-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-xs font-extrabold text-accent-foreground">
+            <div className="flex items-start gap-3 px-5 pb-4 pt-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-xs font-extrabold text-accent-foreground shadow-sm">
                 {faculty.shortName.slice(0, 4)}
               </span>
               <div className="min-w-0 flex-1">
@@ -53,12 +53,12 @@ export default async function FacultiesPage() {
               </Badge>
             </div>
 
-            <ul className="divide-y divide-border/80">
+            <ul className="mx-2 mb-2 rounded-xl bg-background py-1 shadow-inset">
               {faculty.prodis.map((prodi) => (
                 <li key={prodi.code}>
                   <Link
                     href={`/fakultas/${faculty.code.toLowerCase()}/${prodi.code.toLowerCase()}`}
-                    className="group flex min-h-11 items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-muted/60"
+                    className="group flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-3 transition-[background-color,box-shadow] hover:bg-card hover:shadow-raised"
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <GraduationCap className="size-4 shrink-0 text-faint" aria-hidden />

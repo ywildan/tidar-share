@@ -20,7 +20,7 @@ export default function ErrorPage({
 
   return (
     <PageContainer className="max-w-xl">
-      <div className="rounded-2xl border bg-card p-6 shadow-xs sm:p-8">
+      <div className="rounded-2xl bg-card p-6 shadow-md sm:p-8">
         <h1 className="text-h1 font-extrabold text-foreground">
           Halaman gagal dimuat
         </h1>
